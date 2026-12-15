@@ -93,6 +93,15 @@ export function Hero() {
         className={'hero reveal ' + (start ? 'opening' : 'chapter') + (index === 6 ? ' last' : '')}
       >
         {start && (
+          <div className="school-identity">
+            <img src="/school-logo.webp" alt="" width="54" height="54" />
+            <div>
+              <strong lang="ar" dir="rtl">مدرسة معاذ بن جبل الابتدائية للبنين</strong>
+              <span lang="en" dir="ltr">Muadh Bin Jabal Primary School for Boys</span>
+            </div>
+          </div>
+        )}
+        {start && (
           <div className="eyebrow">
             <QatarFlag />
             <span>{copy.date}</span>
