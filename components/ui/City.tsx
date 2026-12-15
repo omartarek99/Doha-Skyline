@@ -98,6 +98,8 @@ export function Hero() {
             <div>
               <strong lang="ar" dir="rtl">مدرسة معاذ بن جبل الابتدائية للبنين</strong>
               <span lang="en" dir="ltr">Muadh Bin Jabal Primary School for Boys</span>
+              <strong className="school-department" lang="ar" dir="rtl">قسم الرياضيات</strong>
+              <span lang="en" dir="ltr">Mathematics Department</span>
             </div>
           </div>
         )}

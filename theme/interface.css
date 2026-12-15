@@ -4,11 +4,12 @@
 @import './national-day.css';
 @import './keepsake.css';
 .school-identity { display: flex; align-items: center; gap: 10px; color: #fffaf3; text-shadow: 0 2px 8px #120713; margin-bottom: 12px; }
-.school-identity img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; flex: none; }
+.school-identity img { width: clamp(64px, 6vw, 86px); height: clamp(64px, 6vw, 86px); border-radius: 50%; object-fit: cover; flex: none; }
 .school-identity div { display: grid; gap: 3px; }
-.school-identity strong { font-size: 15px; line-height: 1.3; }
-.school-identity span { font-size: 11px; line-height: 1.25; letter-spacing: .015em; }
-@media (max-height: 540px) { .school-identity { margin-bottom: 3px; gap: 7px; } .school-identity img { width: 36px; height: 36px; } .school-identity strong { font-size: 12px; } .school-identity span { font-size: 10px; } }
+.school-identity strong { font-size: clamp(16px, 1.35vw, 20px); line-height: 1.3; }
+.school-identity span { font-size: clamp(12px, 1vw, 15px); line-height: 1.25; letter-spacing: .015em; }
+.school-identity .school-department { color: #f4d39d; }
+@media (max-height: 540px) { .school-identity { margin-bottom: 3px; gap: 7px; } .school-identity img { width: 50px; height: 50px; } .school-identity strong { font-size: 14px; } .school-identity span { font-size: 11px; } }
 @media (max-width: 620px) {
   [dir='rtl'] .cover:not(.baked) {
     top: 41%;
