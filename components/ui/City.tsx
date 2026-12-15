@@ -120,7 +120,7 @@ export function Hero() {
         ) : (
           <h1>{c.chapters[index]}</h1>
         )}
-        {start && <p>{copy.instructions}</p>}
+{start && <p>{copy.instructions}</p>}
         <div className="hero-actions">
           {start || finale ? (
             <button className="primary edition-primary" onClick={() => panel('tribute')}>
@@ -148,6 +148,10 @@ export function Hero() {
         </div>
         {start && (
           <div className="edition-links">
+            <button className="text-link" onClick={() => panel('buildings')}>
+              <ArrowUpRight />
+              {copy.explore}
+            </button>
             <button className="text-link" onClick={() => panel('nationalDay')}>
               <BookOpen />
               {copy.history}

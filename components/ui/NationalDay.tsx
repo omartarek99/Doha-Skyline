@@ -122,10 +122,12 @@ export function TributeForm() {
   return (
     <form className="tribute-form" onSubmit={submit}>
       <p>{copy.tributeIntro}</p>
+      <p className="tribute-steps-intro">{copy.tributeSteps}</p>
       <fieldset className="tribute-fields" disabled={saving}>
-        <label htmlFor="tribute-name">{copy.name}</label>
+        <label htmlFor="tribute-name"><span className="step-number" aria-hidden="true">1</span>{copy.name}</label>
         <input
           id="tribute-name"
+          placeholder={copy.namePlaceholder}
           dir="auto"
           maxLength={nameLimit}
           required
@@ -135,9 +137,10 @@ export function TributeForm() {
             editName(e.target.value)
           }}
         />
-        <label htmlFor="tribute-message">{copy.message}</label>
+        <label htmlFor="tribute-message"><span className="step-number" aria-hidden="true">2</span>{copy.message}</label>
         <input
           id="tribute-message"
+          placeholder={copy.messagePlaceholder}
           dir="auto"
           maxLength={messageLimit}
           required
@@ -165,6 +168,7 @@ export function TributeForm() {
             ))}
           </div>
         </fieldset>
+        <div className="preview-label">{copy.previewLabel}</div>
         <div className="tribute-preview" aria-hidden="true">
           <QatarFlag />
           <span>
@@ -179,12 +183,14 @@ export function TributeForm() {
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
           />
+          <span className="step-number" aria-hidden="true">3</span>
           <span>{copy.consent}</span>
         </label>
       </fieldset>
       {problem && <p role="alert">{copy[problem]}</p>}
       <div className="tribute-form-actions">
         <button className="primary tribute-submit" type="submit" disabled={saving}>
+          <span className="step-number" aria-hidden="true">4</span>
           <Plane />
           {saving ? copy.saving : copy.launch}
         </button>

@@ -169,3 +169,19 @@ test('National Day tribute can fly a preset or custom Arabic text', async ({ pag
   const png = await downloadPromise
   expect(png.suggestedFilename()).toBe('qatar-national-day.png')
 })
+
+test('mobile language switch and visible bilingual tribute steps', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 })
+  await ready(page)
+  await expect(page.locator('.lang')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Explore the buildings' })).toBeVisible()
+  await page.getByRole('button', { name: 'Fly a tribute' }).click()
+  await expect(page.locator('.tribute-fields .step-number')).toHaveCount(3)
+  await expect(page.getByLabel('Your name')).toHaveAttribute('placeholder', 'Enter your name')
+  await page.keyboard.press('Escape')
+  await page.locator('.lang').click()
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
+  await expect(page.getByRole('button', { name: 'استكشف المعالم' })).toBeVisible()
+  await page.getByRole('button', { name: 'حلّق برسالة لقطر' }).click()
+  await expect(page.getByLabel('اسمك')).toHaveAttribute('placeholder', 'اكتب اسمك هنا')
+})
