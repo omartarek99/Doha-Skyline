@@ -68,3 +68,72 @@
     margin: 18px 0;
   }
 }
+
+/* Readable bilingual interface: keep the original scene and navigation. */
+html, body { font-size: 17px; }
+.header { font-size: 16px; }
+.brand span { font-size: 16px; letter-spacing: .075em; }
+.lang { font-size: 18px; font-weight: 600; padding-inline: 8px; min-height: 44px; }
+.pill, .film, .film-footer, .text-link, .row, .site-row,
+.results button, .tabs button, .view-modes button,
+.building-info .primary, .building-info .secondary { font-size: 16px; }
+.primary, .secondary { font-size: 17px; min-height: 48px; }
+.eyebrow, .facts small, .crumbs, .point span, .review,
+.edition-links button, .edition-link, .landmark-story { font-size: 15px; }
+.hero p, .building-info p { font-size: clamp(17px, 1.4vw, 23px); line-height: 1.5; color: #fffaf3; }
+.edition .opening .eyebrow { font-size: 15px; }
+.edition .opening h1 { margin-block: clamp(14px, 2.4vh, 30px); }
+.edition .opening .hero-actions { margin-top: 15px; gap: 12px 20px; flex-wrap: wrap; }
+.edition .opening .hero-actions button { font-size: 17px; min-height: 48px; }
+.quick-start { margin-top: 12px; color: #fff4d6; font-size: 16px; font-weight: 600; }
+.edition-links { margin-top: 12px; gap: 5px 12px; max-width: 46rem; }
+.edition-links button { font-size: 16px; min-height: 44px; border: 1px solid #efca9266; border-radius: 12px; padding: 6px 12px; background: #10172de6; }
+.edition-links button:hover { background: #55304a; }
+.sheet.nationalDay, .sheet.story, .sheet.tribute { width: min(620px, 94vw); }
+.sheet h3, .sheet label, .page label, .tribute-form legend, .tribute-form .tribute-consent,
+.tribute-presets button, .tribute-form-actions .text-link, .preview-label { font-size: 17px; }
+.edition-story p, .tribute-form > p { font-size: 18px; line-height: 1.65; }
+.tribute-form .tribute-fields { gap: 12px; }
+.tribute-form input:not([type='checkbox']) { font-size: 19px; min-height: 52px; }
+.tribute-presets button { min-height: 44px; }
+.tribute-preview strong { font-size: 21px; }
+.tribute-preview small, .tribute-form > small { font-size: 15px; }
+.tribute-form .tribute-consent input { width: 23px; height: 23px; }
+.tribute-form .tribute-submit { font-size: 19px; min-height: 54px; }
+.tribute-steps-intro { padding: 12px; background: #651b3b; border: 1px solid #efca9266; border-radius: 12px; }
+.step-number { display: inline-grid; place-items: center; flex: none; width: 29px; height: 29px; border-radius: 50%; background: #efca92; color: #331327; font-weight: 700; font-size: 16px; margin-inline-end: 6px; }
+.preview-label { color: #f5e1c5; font-weight: 600; }
+[dir='rtl'] .quick-start, [dir='rtl'] .hero p, [dir='rtl'] .building-info p { line-height: 1.65; }
+@media (max-width: 1040px) {
+  .header .tools .lang { display: inline-flex; }
+  .header .tools .lang svg { display: none; }
+}
+@media (max-width: 760px) {
+  .header { margin-inline: 14px; }
+  .brand span { font-size: 13px; letter-spacing: .03em; }
+  .tools .lang { padding-inline: 5px; font-size: 16px; border: 1px solid #efca9266; border-radius: 12px; white-space: nowrap; }
+  .scroll-hint span, .media .audio span { font-size: 15px; }
+  .scroll-hint .finger { display: inline; }
+  .edition .opening .hero-actions button { font-size: 16px; padding-inline: 12px; }
+  .edition-links button { font-size: 15px; padding-inline: 8px; }
+  .building-info p { font-size: 16px; }
+  .sheet h3, .sheet label, .tribute-form legend, .tribute-form .tribute-consent { font-size: 16px; }
+}
+@media (max-width: 480px) { .brand span { display: none; } }
+@media (max-width: 930px) and (orientation: portrait) {
+  .edition .opening { top: calc(var(--bar) + 10px); }
+  .edition .opening h1 { font-size: clamp(48px, 12vw, 82px); margin-block: 12px; }
+  [dir='rtl'] .edition .opening h1 { font-size: clamp(36px, 9.5vw, 63px); margin-block: 9px; }
+  .edition .opening p { font-size: 17px; }
+  .quick-start { margin-top: 8px; font-size: 15px; }
+  .edition-links { margin-top: 8px; gap: 5px; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .edition .opening h1 { font-size: clamp(37px, 11vh, 62px); margin-block: 8px; }
+  [dir='rtl'] .edition .opening h1 { font-size: clamp(28px, 9vh, 48px); }
+  .edition .opening p { font-size: 16px; }
+  .quick-start { margin-top: 5px; font-size: 15px; }
+  .edition .opening .hero-actions { margin-top: 7px; }
+  .edition .opening .hero-actions button, .edition-links button { min-height: 40px; font-size: 15px; }
+  .edition-links { margin-top: 5px; }
+}
