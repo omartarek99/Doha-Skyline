@@ -135,7 +135,17 @@ const formation = [
   { x: 0.36, y: 0.055, scale: 43 },
 ]
 
-function Flight({ tribute, start, slot }: { tribute: TributeMessage; start: number; slot: number }) {
+function Flight({
+  tribute,
+  start,
+  slot,
+  laneIndex,
+}: {
+  tribute: TributeMessage
+  start: number
+  slot: number
+  laneIndex: number
+}) {
   const rig = useRef<T.Group>(null!)
   const cloud = useMemo(() => drawBanner(tribute), [tribute])
   const material = useRef<T.ShaderMaterial>(null!)
@@ -151,7 +161,7 @@ function Flight({ tribute, start, slot }: { tribute: TributeMessage; start: numb
   useFrame(({ camera, size }) => {
     const { reduce } = read()
     const phase = reduce ? 0.52 : tributePhase(start, slot * 135)
-    const lane = formation[slot]
+    const lane = formation[laneIndex]
     const cityCamera = camera as T.PerspectiveCamera
     const depth = 96
     const height = 2 * depth * Math.tan(T.MathUtils.degToRad(cityCamera.fov / 2))
@@ -160,7 +170,14 @@ function Flight({ tribute, start, slot }: { tribute: TributeMessage; start: numb
     const leave = T.MathUtils.smoothstep(phase, 0.68, 1)
     const x = -0.99 + 0.89 * enter + 0.13 * phase + 0.97 * leave
     const horizontal = x + lane.x
-    position.set(width * horizontal, height * (lane.y + 0.015 * Math.sin(phase * Math.PI)), -depth)
+    const view = cityCamera.view
+    const offsetX = view?.enabled ? (view.offsetX + view.width / 2) / view.fullWidth - 0.5 : 0
+    const offsetY = view?.enabled ? 0.5 - (view.offsetY + view.height / 2) / view.fullHeight : 0
+    position.set(
+      width * (horizontal + offsetX),
+      height * (lane.y + offsetY + 0.015 * Math.sin(phase * Math.PI)),
+      -depth,
+    )
     rig.current.visible = horizontal > -0.99 && horizontal < 0.99
     rig.current.position.copy(camera.localToWorld(position))
     rig.current.quaternion.copy(camera.quaternion)
@@ -219,7 +236,22 @@ function Flight({ tribute, start, slot }: { tribute: TributeMessage; start: numb
 
 export default function TributeFlight() {
   const tribute = useApp((s) => s.tribute)
+  const lanes = useMemo(() => {
+    if (!tribute?.start) return [0, 1, 2, 3, 4, 5]
+    const others = [1, 2, 3, 4, 5]
+    for (let i = others.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[others[i], others[j]] = [others[j], others[i]]
+    }
+    return [0, ...others]
+  }, [tribute?.start])
   return tribute?.messages.map((message, slot) => (
-    <Flight key={message.id + ':' + tribute.start} tribute={message} start={tribute.start} slot={slot} />
+    <Flight
+      key={message.id + ':' + tribute.start}
+      tribute={message}
+      start={tribute.start}
+      slot={slot}
+      laneIndex={lanes[slot]}
+    />
   ))
 }

@@ -42,7 +42,10 @@ function keyboard(e: KeyboardEvent) {
   if (s.panel || e.altKey || e.metaKey || e.ctrlKey || e.target instanceof HTMLInputElement) return
   const step = key === 'arrowup' || key === 'arrowleft' ? -1 : 1
   if (key === 'escape') back()
-  else if (key === '?') panel('keys')
+  else if (s.tribute && (key.startsWith('arrow') || key === ' ')) {
+    e.preventDefault()
+    return
+  } else if (key === '?') panel('keys')
   else if (key === 't') tod((Math.round(s.time ?? 1) + 1) % 4)
   else if (key === 'c') go(v.page === 'compare' ? { page: 'city' } : { page: 'compare' })
   else if (v.page === 'city' && key.startsWith('arrow'))
@@ -86,7 +89,7 @@ function controls() {
   }
   const advance = (amount: number) => {
     const s = read()
-    if (s.panel || s.view.page !== 'city') return
+    if (s.panel || s.tribute || s.view.page !== 'city') return
     if (s.reduce) {
       const now = performance.now()
       if (now - last < 380) return
@@ -108,7 +111,7 @@ function controls() {
     const damping = 1 - Math.exp(-8.4 * Math.min(0.08, Math.max(0.001, (now - lastTick) / 1000)))
     lastTick = now
     const s = read()
-    if (s.playing || s.panel || s.view.id || s.view.page !== 'city') {
+    if (s.playing || s.tribute || s.panel || s.view.id || s.view.page !== 'city') {
       frame = 0
       return
     }
@@ -122,6 +125,10 @@ function controls() {
     frame = requestAnimationFrame(tick)
   }
   const wheel = (e: WheelEvent) => {
+    if (read().tribute && !read().panel) {
+      e.preventDefault()
+      return
+    }
     if (read().panel || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return
     if (read().view.id) {
       exteriorStep(e.deltaY)
@@ -132,7 +139,7 @@ function controls() {
     advance(e.deltaY * (e.deltaMode === 1 ? 32 : 1))
   }
   const start = (e: TouchEvent) => {
-    started = e.touches.length === 1 && !(e.target as Element)?.closest('dialog')
+    started = !read().tribute && e.touches.length === 1 && !(e.target as Element)?.closest('dialog')
     contact = e.touches[0].clientY
     scroll = contact
   }
