@@ -1,3 +1,4 @@
+import { siteUrl } from '@/lib/siteUrl'
 import localFont from 'next/font/local'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -38,7 +39,7 @@ const plex = localFont({
   preload: false,
 })
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3200'),
+  metadataBase: new URL(siteUrl),
 }
 export function generateStaticParams() {
   return [{ lang: 'en' }, { lang: 'ar' }]

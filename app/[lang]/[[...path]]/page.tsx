@@ -1,3 +1,4 @@
+import { siteUrl } from '@/lib/siteUrl'
 import { sites, strings, city, byId, catalog, type Lang } from '@/lib/data/load'
 import { levels, highlights, roomIds, floorType } from '@/lib/data/expand'
 import { href, building, parse } from '@/lib/url/sync'
@@ -56,7 +57,7 @@ export default async function Page({ params }: Props) {
             name,
             item: new URL(
               i ? href(building(b.id), lang) : '/',
-              process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3200',
+              siteUrl,
             ),
           })),
         },
