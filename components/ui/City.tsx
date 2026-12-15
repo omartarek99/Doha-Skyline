@@ -18,12 +18,10 @@ import {
 import { nationalDay } from '@/data/national-day'
 import { QatarFlag } from './NationalDay'
 import type { TributeMessage } from '@/lib/tributes/types'
-import { city, byId } from '@/lib/data/load'
-import { building } from '@/lib/url/sync'
+import { city } from '@/lib/data/load'
 import {
   beat,
   flyTributes,
-  go,
   panel,
   play,
   read,
@@ -34,22 +32,13 @@ import {
   useApp,
 } from '@/lib/store/app'
 import { Icon, useText } from './common'
-const points = [
-  ['doha-tower', 71, 36],
-  ['tornado', 84, 46],
-  ['wtc', 56.6, 47],
-  ['burj-al-mana', 94.7, 31],
-] as const
 export function Poster() {
-  const { c, l } = useText()
   const poster = useApp(
     (s) => s.view.page === 'city' && s.progress < 0.042 && (s.time === 1 || s.time === null),
   )
-  const labels = useApp((s) => s.labels)
   const fallback = useApp((s) => s.ready === 'fallback')
   const site = useApp((s) => s.view.id)
   const url = fallback && site ? '/img/fallback/' + site : '/gulf'
-  const [selected, select] = useState<string | null>(null)
   return (
     <div
       aria-hidden={!poster && !fallback}
@@ -60,27 +49,6 @@ export function Poster() {
           <source srcSet={url + '.avif'} type="image/avif" />
           <img alt="" src={url + '.webp'} fetchPriority="high" />
         </picture>
-        {labels &&
-          poster &&
-          points.map(([id, x, y]) => (
-            <button
-              style={{ left: x + '%', top: y + '%' }}
-              key={id}
-              className={'point ' + (selected === id ? 'chosen' : '')}
-              aria-label={c.visit + ' · ' + byId(id)!.name[l]}
-              onClick={(e) => {
-                if ((e.nativeEvent as PointerEvent).pointerType === 'touch' && selected !== id)
-                  select(id)
-                else go(building(id))
-              }}
-            >
-              <i />
-              <span>
-                {byId(id)!.name[l]}
-                <ArrowUpRight size={14} />
-              </span>
-            </button>
-          ))}
       </div>
     </div>
   )

@@ -503,17 +503,17 @@
   }
 }
 
-/* Place the Arabic introduction in the open sky to the left of the skyline. */
-@media (min-width: 931px), (orientation: landscape) {
-  [dir='rtl'] .edition .hero.opening {
-    inset-inline-start: auto;
-    left: var(--intro);
-    right: auto;
-    text-align: right;
-  }
-  [dir='rtl'] .city.edition:has(.opening) .shade {
-    background:
-      linear-gradient(180deg, #140b18a6, transparent 29%, transparent 65%, #090e1cc9),
-      linear-gradient(90deg, #1b0d18ef, #240e1ebf 26%, transparent 67%);
-  }
+/* Gently soften the opening image so the heading remains legible. */
+.city.edition:has(.opening) .poster picture {
+  filter: blur(1.5px);
+}
+.city.edition:has(.opening) .viewport {
+  filter: blur(1px);
+}
+.edition .opening h1,
+.edition .opening p,
+.edition .opening .eyebrow {
+  text-shadow:
+    0 2px 8px #160916,
+    0 5px 32px #100713e8;
 }
