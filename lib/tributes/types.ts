@@ -8,6 +8,7 @@ export type TributeMessage = {
 export type Tribute = {
   messages: TributeMessage[]
   start: number
+  show?: boolean
 }
 
 export const tributeGroupSize = 6

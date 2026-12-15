@@ -91,6 +91,35 @@ export function Hero() {
     playing = useApp((s) => s.playing),
     end = useApp((s) => s.progress >= 0.999)
   const copy = nationalDay[l]
+  const [loadingFinale, setLoadingFinale] = useState(false)
+  async function watchFinale() {
+    if (loadingFinale) return
+    setLoadingFinale(true)
+    try {
+      const messages: TributeMessage[] = []
+      const seen = new Set<string>()
+      let offset: number | null = 0
+      while (offset !== null) {
+        const response = await fetch('/api/tributes?all=1&offset=' + offset, { cache: 'no-store' })
+        if (!response.ok) throw new Error('Tributes unavailable')
+        const page = (await response.json()) as { messages: TributeMessage[]; nextOffset: number | null }
+        for (const message of page.messages) {
+          if (!seen.has(message.id)) {
+            seen.add(message.id)
+            messages.push(message)
+          }
+        }
+        offset = page.nextOffset
+      }
+      if (messages.length) flyTributes(messages, true)
+      else showFinale()
+    } catch {
+      showFinale()
+      toast(copy.unavailable)
+    } finally {
+      setLoadingFinale(false)
+    }
+  }
   const start = index === 0
   const finale = index === 6
   return (
@@ -120,7 +149,7 @@ export function Hero() {
         ) : (
           <h1>{c.chapters[index]}</h1>
         )}
-{start && <p>{copy.instructions}</p>}
+        {start && <p>{copy.instructions}</p>}
         <div className="hero-actions">
           {start || finale ? (
             <button className="primary edition-primary" onClick={() => panel('tribute')}>
@@ -156,50 +185,15 @@ export function Hero() {
               <BookOpen />
               {copy.history}
             </button>
-            <button className="text-link" onClick={showFinale}>
+            <button className="text-link" onClick={watchFinale} disabled={loadingFinale}>
               <Sparkles />
-              {copy.watch}
+              {loadingFinale ? copy.loading : copy.watch}
             </button>
           </div>
         )}
       </section>
-      {start && <RecentTributes />}
       <Footer />
     </>
-  )
-}
-function RecentTributes() {
-  const { l } = useText()
-  const copy = nationalDay[l]
-  const [messages, setMessages] = useState<TributeMessage[]>([])
-  useEffect(() => {
-    const controller = new AbortController()
-    fetch('/api/tributes', { signal: controller.signal, cache: 'no-store' })
-      .then((response) => (response.ok ? response.json() : Promise.reject()))
-      .then((result: { messages: TributeMessage[] }) => setMessages(result.messages))
-      .catch(() => {})
-    return () => controller.abort()
-  }, [])
-  return (
-    <aside className="recent-tributes" aria-label={copy.recentTitle}>
-      <strong>{copy.recentTitle}</strong>
-      <div className="recent-messages">
-        {(messages.length
-          ? messages.slice(0, 3).map((item) => item.message)
-          : copy.words.slice(0, 3)
-        ).map((message, index) => (
-          <span key={index} dir="auto">
-            {message}
-          </span>
-        ))}
-      </div>
-      {messages.length > 0 && (
-        <button onClick={() => flyTributes(messages)}>
-          <Plane />
-          {copy.recentWatch}
-        </button>
-      )}
-    </aside>
   )
 }
 export function Footer() {

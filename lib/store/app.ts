@@ -118,7 +118,7 @@ export function tod(n: number | null) {
 export function seek(p: number) {
   set({ progress: Math.max(0, Math.min(1, p)), playing: false, panel: null, hover: null, tribute: null })
 }
-export function flyTributes(messages: TributeMessage[]) {
+export function flyTributes(messages: TributeMessage[], show = false) {
   if (!messages.length) return
   if (read().view.page !== 'city') go(home)
   set({
@@ -127,7 +127,11 @@ export function flyTributes(messages: TributeMessage[]) {
     panel: null,
     hover: null,
     time: null,
-    tribute: { messages: messages.slice(0, tributeGroupSize), start: performance.now() },
+    tribute: {
+      messages: show ? messages : messages.slice(0, tributeGroupSize),
+      start: performance.now(),
+      show,
+    },
   })
 }
 export function showFinale() {

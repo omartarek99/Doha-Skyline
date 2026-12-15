@@ -64,25 +64,26 @@ function database() {
   return localDb
 }
 
-export async function recentTributes(): Promise<TributeMessage[]> {
+export async function recentTributes(offset = 0, limit = tributeGroupSize): Promise<TributeMessage[]> {
   const connection = redisSettings()
   if (connection) {
     const values = await redis<string[]>(connection, [
       'EVAL',
-      `local ids = redis.call('ZREVRANGE', KEYS[1], 0, tonumber(ARGV[1]) - 1)
+      `local ids = redis.call('ZREVRANGE', KEYS[1], tonumber(ARGV[1]), tonumber(ARGV[1]) + tonumber(ARGV[2]) - 1)
         if #ids == 0 then return {} end
         return redis.call('HMGET', KEYS[2], unpack(ids))`,
       2,
       latestKey,
       messagesKey,
-      tributeGroupSize,
+      offset,
+      limit,
     ])
     return values.filter(Boolean).map((value) => JSON.parse(value) as TributeMessage)
   }
   const db = await database()
   return db
-    .prepare('SELECT * FROM tributes ORDER BY createdAt DESC, id DESC LIMIT ?')
-    .all(tributeGroupSize) as TributeMessage[]
+    .prepare('SELECT * FROM tributes ORDER BY createdAt DESC, id DESC LIMIT ? OFFSET ?')
+    .all(limit, offset) as TributeMessage[]
 }
 
 export async function findTribute(id: string): Promise<TributeMessage | undefined> {

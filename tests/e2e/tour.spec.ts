@@ -31,6 +31,9 @@ test('scroll, pick a tower, history and language preserve the WebGL canvas', asy
   expect(errors).toEqual([])
 })
 test('opening button, directory, portal and height comparison', async ({ page }) => {
+  await page.route('**/api/tributes?all=1&offset=0', (route) =>
+    route.fulfill({ json: { messages: [], nextOffset: null } }),
+  )
   await ready(page)
   await page.getByRole('button', { name: 'Watch the finale' }).click()
   await expect(page.locator('.hero h1')).toHaveText('The skyline')
@@ -54,6 +57,29 @@ test('opening button, directory, portal and height comparison', async ({ page })
     }),
   )
   expect(Math.max(...ratios) - Math.min(...ratios)).toBeLessThan(0.002)
+})
+
+test('the finale loads saved messages from every page', async ({ page }) => {
+  await page.route('**/api/tributes?all=1&offset=*', (route) => {
+    const offset = Number(new URL(route.request().url()).searchParams.get('offset'))
+    const count = offset === 0 ? 50 : 3
+    return route.fulfill({
+      json: {
+        messages: Array.from({ length: count }, (_, index) => ({
+          id: String(offset + index),
+          name: 'Guest',
+          message: 'Tribute ' + (offset + index),
+          createdAt: '2026-12-18T00:00:00.000Z',
+        })),
+        nextOffset: offset === 0 ? 50 : null,
+      },
+    })
+  })
+  await ready(page)
+  await expect(page.locator('.recent-tributes')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Watch the finale' }).click()
+  await expect(page.locator('.tribute-airspace')).toContainText('Tribute 0')
+  await expect(page.locator('.tribute-airspace')).toContainText('Tribute 52')
 })
 test('only landmarks appear in search, controls and shortcuts', async ({ page }) => {
   await ready(page)

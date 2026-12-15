@@ -1,7 +1,12 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as T from 'three'
-import { tributePhase, type TributeMessage } from '@/lib/tributes/types'
+import {
+  tributeDuration,
+  tributeGroupSize,
+  tributePhase,
+  type TributeMessage,
+} from '@/lib/tributes/types'
 import { read, useApp } from '@/lib/store/app'
 
 function drawBanner(tribute: TributeMessage) {
@@ -127,12 +132,12 @@ function Aircraft() {
 }
 
 const formation = [
-  { x: 0, y: 0.3, scale: 17 },
-  { x: -0.23, y: 0.16, scale: 30 },
-  { x: 0.25, y: 0.16, scale: 30 },
-  { x: -0.32, y: 0.055, scale: 43 },
-  { x: 0.02, y: 0.055, scale: 43 },
-  { x: 0.36, y: 0.055, scale: 43 },
+  { x: 0, y: 0.34, scale: 17 },
+  { x: -0.23, y: 0.25, scale: 30 },
+  { x: 0.25, y: 0.25, scale: 30 },
+  { x: -0.32, y: 0.17, scale: 43 },
+  { x: 0.02, y: 0.17, scale: 43 },
+  { x: 0.36, y: 0.17, scale: 43 },
 ]
 
 function Flight({
@@ -163,7 +168,7 @@ function Flight({
     const phase = reduce ? 0.52 : tributePhase(start, slot * 135)
     const lane = formation[laneIndex]
     const cityCamera = camera as T.PerspectiveCamera
-    const depth = 96
+    const depth = 650
     const height = 2 * depth * Math.tan(T.MathUtils.degToRad(cityCamera.fov / 2))
     const width = (height * size.width) / size.height
     const enter = T.MathUtils.smoothstep(phase, 0, 0.35)
@@ -184,7 +189,7 @@ function Flight({
     rig.current.rotateX(0.09)
     rig.current.rotateY(-0.08)
     rig.current.rotateZ(-0.015 + Math.sin(phase * 6.28) * 0.046)
-    rig.current.scale.setScalar(Math.min(width / lane.scale, height / (lane.scale * 0.8)))
+    rig.current.scale.setScalar(Math.min(width / lane.scale, height / (lane.scale * 0.8)) * 0.5)
     material.current.uniforms.clock.value = reduce ? 0 : phase * 13
   }, -1)
   return (
@@ -236,6 +241,17 @@ function Flight({
 
 export default function TributeFlight() {
   const tribute = useApp((s) => s.tribute)
+  const reduce = useApp((s) => s.reduce)
+  const [cycle, setCycle] = useState(0)
+  useEffect(() => {
+    setCycle(0)
+    if (!tribute?.show || tribute.messages.length <= tributeGroupSize) return
+    const timer = setInterval(
+      () => setCycle((current) => current + 1),
+      reduce ? 8000 : tributeDuration + 1500,
+    )
+    return () => clearInterval(timer)
+  }, [tribute, reduce])
   const lanes = useMemo(() => {
     if (!tribute?.start) return [0, 1, 2, 3, 4, 5]
     const others = [1, 2, 3, 4, 5]
@@ -245,11 +261,16 @@ export default function TributeFlight() {
     }
     return [0, ...others]
   }, [tribute?.start])
-  return tribute?.messages.map((message, slot) => (
+  const batch = tribute?.show ? cycle % Math.ceil(tribute.messages.length / tributeGroupSize) : 0
+  const start = tribute ? tribute.start + cycle * (reduce ? 8000 : tributeDuration + 1500) : 0
+  const visible = tribute?.show
+    ? tribute.messages.slice(batch * tributeGroupSize, (batch + 1) * tributeGroupSize)
+    : tribute?.messages
+  return visible?.map((message, slot) => (
     <Flight
-      key={message.id + ':' + tribute.start}
+      key={message.id + ':' + start}
       tribute={message}
-      start={tribute.start}
+      start={start}
       slot={slot}
       laneIndex={lanes[slot]}
     />

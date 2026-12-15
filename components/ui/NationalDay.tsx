@@ -124,7 +124,12 @@ export function TributeForm() {
       <p>{copy.tributeIntro}</p>
       <p className="tribute-steps-intro">{copy.tributeSteps}</p>
       <fieldset className="tribute-fields" disabled={saving}>
-        <label htmlFor="tribute-name"><span className="step-number" aria-hidden="true">1</span>{copy.name}</label>
+        <label htmlFor="tribute-name">
+          <span className="step-number" aria-hidden="true">
+            1
+          </span>
+          {copy.name}
+        </label>
         <input
           id="tribute-name"
           placeholder={copy.namePlaceholder}
@@ -137,7 +142,12 @@ export function TributeForm() {
             editName(e.target.value)
           }}
         />
-        <label htmlFor="tribute-message"><span className="step-number" aria-hidden="true">2</span>{copy.message}</label>
+        <label htmlFor="tribute-message">
+          <span className="step-number" aria-hidden="true">
+            2
+          </span>
+          {copy.message}
+        </label>
         <input
           id="tribute-message"
           placeholder={copy.messagePlaceholder}
@@ -183,14 +193,18 @@ export function TributeForm() {
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
           />
-          <span className="step-number" aria-hidden="true">3</span>
+          <span className="step-number" aria-hidden="true">
+            3
+          </span>
           <span>{copy.consent}</span>
         </label>
       </fieldset>
       {problem && <p role="alert">{copy[problem]}</p>}
       <div className="tribute-form-actions">
         <button className="primary tribute-submit" type="submit" disabled={saving}>
-          <span className="step-number" aria-hidden="true">4</span>
+          <span className="step-number" aria-hidden="true">
+            4
+          </span>
           <Plane />
           {saving ? copy.saving : copy.launch}
         </button>
@@ -238,19 +252,21 @@ export function TributeScreen({ tribute, fallback }: { tribute: Tribute; fallbac
           <X />
           {copy.done}
         </button>
-        <button className="glass secondary" onClick={() => flyTributes(tribute.messages)}>
+        <button className="glass secondary" onClick={() => flyTributes(tribute.messages, tribute.show)}>
           <RotateCcw />
           {copy.replay}
         </button>
-        <a
-          className="glass secondary"
-          href={'/' + l + '/keepsake/' + tribute.messages[0].id}
-          target="_blank"
-          rel="noopener"
-        >
-          <Images />
-          {copy.card}
-        </a>
+        {!tribute.show && (
+          <a
+            className="glass secondary"
+            href={'/' + l + '/keepsake/' + tribute.messages[0].id}
+            target="_blank"
+            rel="noopener"
+          >
+            <Images />
+            {copy.card}
+          </a>
+        )}
         <button className="glass secondary" onClick={() => panel('tribute')}>
           <Plane />
           {copy.tribute}

@@ -19,9 +19,14 @@ function sanitize(input: unknown, max: number) {
   return text
 }
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
-    return respond({ messages: await recentTributes() })
+    const query = new URL(request.url).searchParams
+    const requested = Number(query.get('offset') || 0)
+    const offset = Number.isSafeInteger(requested) && requested >= 0 ? requested : 0
+    const limit = query.get('all') === '1' ? 50 : 6
+    const messages = await recentTributes(offset, limit)
+    return respond({ messages, nextOffset: messages.length === limit ? offset + limit : null })
   } catch {
     return respond({ error: 'unavailable' }, 503)
   }
