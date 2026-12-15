@@ -38,7 +38,6 @@ type App = Prefs & {
   ready: 'boot' | 'webgl' | 'fallback'
   tier: Tier
   hover: string | null
-  sound: boolean
   notice: string
 }
 export const useApp = create<App>()(
@@ -59,7 +58,6 @@ export const useApp = create<App>()(
     reduce: false,
     labels: true,
     hover: null,
-    sound: false,
     notice: '',
   })),
 )

@@ -112,7 +112,7 @@ html, body { font-size: 17px; }
   .header { margin-inline: 14px; }
   .brand span { font-size: 13px; letter-spacing: .03em; }
   .tools .lang { padding-inline: 5px; font-size: 16px; border: 1px solid #efca9266; border-radius: 12px; white-space: nowrap; }
-  .scroll-hint span, .media .audio span { font-size: 15px; }
+  .scroll-hint span { font-size: 15px; }
   .scroll-hint .finger { display: inline; }
   .edition .opening .hero-actions button { font-size: 16px; padding-inline: 12px; }
   .edition-links button { font-size: 15px; padding-inline: 8px; }

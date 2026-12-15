@@ -28,7 +28,6 @@ import { Hero, Poster } from './ui/City'
 import { Building } from './ui/Building'
 import { About, Comparison, Panels } from './ui/Panels'
 import { visitRoom } from './ui/common'
-import { startSound } from './sound'
 const CanvasRoot = dynamic(() => import('./canvas/CanvasRoot'), { ssr: false })
 function keyboard(e: KeyboardEvent) {
   const s = read(),
@@ -279,7 +278,6 @@ function Tour({ initialLang }: { initialLang: Lang }) {
     view = useApp((s) => s.view),
     notice = useApp((s) => s.notice),
     reduce = useApp((s) => s.reduce),
-    sound = useApp((s) => s.sound),
     ready = useApp((s) => s.ready)
   const l = mounted ? lang : initialLang,
     c = strings[l],
@@ -307,9 +305,6 @@ function Tour({ initialLang }: { initialLang: Lang }) {
     document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr'
     if (mounted) document.title = text + (v.page === 'city' ? '' : ' · ' + c.brand)
   }, [l, text, c.brand, mounted, v.page])
-  useEffect(() => {
-    if (sound) return startSound()
-  }, [sound])
   return (
     <main
       className={

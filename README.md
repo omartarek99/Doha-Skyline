@@ -21,7 +21,7 @@ Open [Doha Skyline](http://127.0.0.1:3200). For development, stop the production
 - Scroll or swipe along the waterfront, play the National Day film, or jump to the night finale. **About National Day** opens the bilingual history and flag notes.
 - Select a tower in the scene, directory or search to reveal its facts and architecture story. Drag to orbit, or choose **Signature view**.
 - Choose **Fly a tribute**, enter a name and select a preset or write a message. A 3D plane trails the banner above the skyline. The tribute is displayed in the current browser session. Reduced motion presents a still view.
-- Use the light control to change the time of day. Sound is optional. **Compare** places landmarks on a common height scale. The mobile menu includes language, settings and comparison.
+- Use the light control to change the time of day. **Compare** places landmarks on a common height scale. The mobile menu includes language, settings and comparison.
 
 | Shortcut | Action |
 | --- | --- |

@@ -554,9 +554,6 @@ h1 {
 .media .icon {
   margin-inline: -9px;
 }
-.audio {
-  height: 44px;
-}
 .chapter {
   max-width: min(38vw, 530px);
   top: 50%;

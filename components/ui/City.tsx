@@ -11,8 +11,6 @@ import {
   Minimize,
   Mouse,
   Hand,
-  VolumeX,
-  Volume2,
   RotateCcw,
 } from 'lucide-react'
 import { nationalDay } from '@/data/national-day'
@@ -24,9 +22,7 @@ import {
   flyTributes,
   panel,
   play,
-  read,
   seek,
-  set,
   showFinale,
   toast,
   useApp,
@@ -169,8 +165,7 @@ export function Hero() {
 }
 export function Footer() {
   const { c } = useText()
-  const [full, update] = useState(false),
-    sound = useApp((s) => s.sound)
+  const [full, update] = useState(false)
   const ix = useApp((s) => beat(s.progress))
   useEffect(() => {
     const sync = () => update(!!document.fullscreenElement)
@@ -195,16 +190,6 @@ export function Footer() {
         )}
       </button>
       <div className="media">
-        <button
-          className={'audio ' + (sound ? 'audible' : '')}
-          title={c.sounds}
-          onClick={() => set({ sound: !read().sound })}
-          aria-pressed={sound}
-        >
-          {sound ? <Volume2 /> : <VolumeX />}
-          <span>{sound ? c.unmute : c.muted}</span>
-        </button>
-        <i />
         <Icon
           label={full ? c.exitScreen : c.fullscreen}
           onClick={async () => {

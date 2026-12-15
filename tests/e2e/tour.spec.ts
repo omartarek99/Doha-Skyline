@@ -59,6 +59,12 @@ test('opening button, directory, portal and height comparison', async ({ page })
   expect(Math.max(...ratios) - Math.min(...ratios)).toBeLessThan(0.002)
 })
 
+test('the skyline has no sound control', async ({ page }) => {
+  await ready(page)
+  await expect(page.locator('.audio')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /sound|audio|mute/i })).toHaveCount(0)
+})
+
 test('the finale loads saved messages from every page', async ({ page }) => {
   await page.route('**/api/tributes?all=1&offset=*', (route) => {
     const offset = Number(new URL(route.request().url()).searchParams.get('offset'))
