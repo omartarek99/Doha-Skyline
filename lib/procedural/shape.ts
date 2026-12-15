@@ -1,4 +1,5 @@
 import type { Tower } from '../data/schemas'
+import { sectionAt, outline } from './architecture/sections'
 export type Point = [number, number]
 export const TAU = 2 * Math.PI
 export function elevation(t: Tower, n: number) {
@@ -6,6 +7,8 @@ export function elevation(t: Tower, n: number) {
 }
 export const radial = (t: Tower) => /cylinder|hourglass|torch|palm|plaza/.test(t.archetype)
 export function profile(t: Tower, h: number) {
+  const section = sectionAt(t, h * t.params.height)
+  if (section) return section
   const { w, d, sign } = t.params
   let r = 1,
     offset = 0,
@@ -81,8 +84,8 @@ export function edge(t: Tower, h: number, u: number, scale = 1): Point {
   let x = Math.sin(a),
     z = Math.cos(a)
   if (t.archetype === 'hex-twin-palm') {
-    const f = u * 6,
-      j = (Math.floor(f) * TAU) / 6,
+    const f = (u + (t.model === 'palm' ? 1 / 12 : 0)) * 6,
+      j = ((Math.floor(f) - (t.model === 'palm' ? 0.5 : 0)) * TAU) / 6,
       k = j + TAU / 6
     x = Math.sin(j) + (Math.sin(k) - Math.sin(j)) * (f - Math.floor(f))
     z = Math.cos(j) + (Math.cos(k) - Math.cos(j)) * (f - Math.floor(f))
@@ -104,6 +107,8 @@ export function random(seed: number) {
   }
 }
 export function silhouette(t: Tower) {
+  const contour = outline(t)
+  if (contour) return contour
   const samples = Array.from({ length: 101 }, (_, i) => profile(t, i / 100))
   const side = (s: number) =>
     samples.map(({ offset, w }, i) => [t.offset[0] + offset + s * w, (1 - i / 100) * t.params.height])

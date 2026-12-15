@@ -1,4 +1,5 @@
 'use client'
+import { interiorsEnabled } from '@/lib/tour'
 import { useEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { usePathname } from 'next/navigation'
@@ -45,7 +46,7 @@ function keyboard(e: KeyboardEvent) {
   else if (v.page === 'city' && key.startsWith('arrow'))
     seek(city.beats[Math.max(0, Math.min(6, beat(s.progress) + step))])
   else if (v.page === 'city' && key === ' ' && !(e.target instanceof HTMLButtonElement)) play()
-  else if (!v.id) return
+  else if (!v.id || !interiorsEnabled) return
   else if (key === 'e') panel('lift')
   else if (key === 'v') windowView()
   else if (key === 'arrowup' || key === 'arrowdown') floorStep(-step)
@@ -61,21 +62,26 @@ function controls() {
     started = false,
     frame = 0,
     p = 0,
+    lastTick = 0,
     last = 0
   let sum = 0,
     lastStep = 0
   const exteriorStep = (dy: number) => {
     const a = read(),
       now = performance.now()
-    if (a.panel || !a.view.id || a.view.floor != null || now - lastStep < 540) return
+    if (a.arrival !== null || a.panel || !a.view.id || a.view.floor != null || now - lastStep < 540)
+      return
     sum += dy
     if (Math.abs(sum) < 55) return
-    const order = ['exterior', 'signature', 'xray', 'explode'] as const
+    const order: (typeof a.shell)[] = interiorsEnabled
+      ? ['exterior', 'signature', 'xray', 'explode']
+      : ['exterior', 'signature']
     const k = order.indexOf(a.shell) + Math.sign(sum)
     sum = 0
     lastStep = now
-    if (k >= order.length) panel('lift')
-    else if (k >= 0) set({ shell: order[k] })
+    if (k >= order.length) {
+      if (interiorsEnabled) panel('lift')
+    } else if (k >= 0) set({ shell: order[k] })
   }
   const advance = (amount: number) => {
     const s = read()
@@ -88,13 +94,18 @@ function controls() {
       return
     }
     set({ playing: false })
-    if (!frame) p = s.progress
+    if (!frame) {
+      p = s.progress
+      lastTick = performance.now()
+    }
     p = Math.min(1, Math.max(0, p + amount / 4200))
     if (p > 0.01 && p < 0.085 && amount > 0) p = 0.085
     if (p < 0.08 && amount < 0) p = 0
     if (!frame) frame = requestAnimationFrame(tick)
   }
-  const tick = () => {
+  const tick = (now: number) => {
+    const damping = 1 - Math.exp(-8.4 * Math.min(0.08, Math.max(0.001, (now - lastTick) / 1000)))
+    lastTick = now
     const s = read()
     if (s.playing || s.panel || s.view.id || s.view.page !== 'city') {
       frame = 0
@@ -106,7 +117,7 @@ function controls() {
       frame = 0
       return
     }
-    set({ progress: s.progress + d * 0.13 })
+    set({ progress: s.progress + d * damping })
     frame = requestAnimationFrame(tick)
   }
   const wheel = (e: WheelEvent) => {
@@ -120,7 +131,7 @@ function controls() {
     advance(e.deltaY * (e.deltaMode === 1 ? 32 : 1))
   }
   const start = (e: TouchEvent) => {
-    started = e.touches.length === 1 && !(e.target as Element)?.closest('.carousel,dialog')
+    started = e.touches.length === 1 && !(e.target as Element)?.closest('dialog')
     contact = e.touches[0].clientY
     scroll = contact
   }
@@ -248,6 +259,7 @@ function Veil() {
 export default function Experience({ initialLang }: { initialLang: Lang }) {
   const path = usePathname()
   const [mounted, mount] = useState(false)
+  const entering = useApp((s) => s.arrival !== null)
   const popup = useApp((s) => s.panel),
     lang = useApp((s) => s.lang),
     view = useApp((s) => s.view),
@@ -294,8 +306,8 @@ export default function Experience({ initialLang }: { initialLang: Lang }) {
       <CanvasRoot />
       <HoverName />
       <Poster />
-      <div className="shade" />
-      <Header />
+      {!entering && <div className="shade" />}
+      {!entering && <Header />}
       {v.page === 'city' ? (
         <Hero />
       ) : v.page === 'compare' ? (

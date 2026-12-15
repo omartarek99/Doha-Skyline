@@ -1,3 +1,3 @@
-document.getElementById("ready").textContent="0.87–1.9 s"
-document.getElementById("calls").textContent="26–53"
-document.getElementById("tris").textContent="112.99–172.03 k"
+document.getElementById("ready").textContent="0.73–4.46 s"
+document.getElementById("calls").textContent="11–21"
+document.getElementById("tris").textContent="284.96–364.83 k"

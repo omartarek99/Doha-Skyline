@@ -12,7 +12,7 @@
   "mapPosition": [
     -168,
     0,
-    -74
+    -110
   ],
   "verified": false,
   "facts": {
@@ -45,8 +45,8 @@
       "archetype": "pattern-slab",
       "params": {
         "height": 247,
-        "w": 29,
-        "d": 21,
+        "w": 48,
+        "d": 25,
         "sign": 1
       },
       "offset": [
@@ -58,15 +58,25 @@
       "floorCount": 57,
       "floorToFloor": 4.059,
       "groundHeight": 7,
-      "override": null
+      "override": null,
+      "model": "al-mana"
     }
   ],
   "nightSignature": {
     "type": "zigzag",
-    "color": "#ffbe76"
+    "color": "#c6e5ff"
   },
   "dayLook": {
-    "facadeTint": "#51798b"
+    "facadeTint": "#1b455f",
+    "goldenTint": "#244458",
+    "blueTint": "#203555",
+    "nightTint": "#0b192b",
+    "cladding": [
+      "#aab8c8",
+      "#b9aba3",
+      "#7c86ab",
+      "#495776"
+    ]
   },
   "program": {
     "template": "office-retail-mixed",
@@ -79,8 +89,8 @@
   },
   "interiorTheme": "sand",
   "hero": {
-    "angle": -0.25,
+    "angle": -0.12,
     "sweep": 1.45,
-    "focus": 0.6
+    "focus": 0.53
   }
 }

@@ -34,10 +34,10 @@ test('English and Arabic static site content and social cards resolve for every 
   expect((await request.get('/b/missing-site')).status()).toBe(404)
   expect((await request.get('/b/tornado/9999')).status()).toBe(404)
 })
-test('a link to the second tower restores the right floor and room', async ({ page }) => {
+test('a legacy room URL retains the selected tower without entering the building', async ({ page }) => {
   await page.goto('/b/palm-towers/40?tower=b&room=sky')
-  await expect(page.locator('.room-panel h1')).toHaveText('Sky lobby')
-  await page.locator('.in-tools button').nth(1).click()
+  await expect(page).toHaveURL(/b\/palm-towers\?tower=b$/)
+  await expect(page.locator('.room-panel')).toHaveCount(0)
   await expect(page.locator('.building-info .tabs .selected')).toHaveText('Tower B')
   await page.getByRole('button', { name: 'العربية' }).click()
   await expect(page).toHaveURL(/\/ar\/b\/palm-towers\?tower=b/)

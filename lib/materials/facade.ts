@@ -29,7 +29,7 @@ export const facade = `${common}
 varying vec3 vN;
 varying vec2 panel;
 varying float h;
-uniform vec3 base,accent;
+uniform vec3 base,accent,cladding;
 uniform float selected,dissolve,fade,style,columns,storeys;
 float line(float x,float w){
  float a=min(.5,max(.0001,fwidth(x)*.62));
@@ -55,8 +55,8 @@ void main(){
  vec2 cell=vec2(panel.x*columns,panel.y*storeys);
  float seed=hash(floor(cell)+floor(vP.y*.012));
  vec3 sig=accent;
- if(style==4.)sig=.65+.34*cos(h*7.-uClock*.56+vec3(1.6,3.9,5.9));
- if(style==6.){float s=sin(uClock*.13)*.5+.5;sig=mix(vec3(.28,.99,.64),vec3(1.,.75,.18),smoothstep(.15,.5,s));sig=mix(sig,vec3(1.,.25,.15),smoothstep(.5,.8,s));sig=mix(sig,vec3(.71,.31,1.),smoothstep(.8,1.,s));}
+ if(style==4.)sig=mix(vec3(.16,.23,1.),accent,.5+.5*cos(h*8.-uClock*.55+panel.x*6.283));
+ if(style==6.)sig=accent*(.91+.09*cos(uClock*.36));
  vec3 r=reflect(-v,n);
  float fres=pow(1.-clamp(dot(n,v),0.,1.),3.);
  float diffuse=max(0.,dot(n,normalize(vec3(-.7,.55,.34))));
@@ -65,14 +65,14 @@ void main(){
  float shade=hash(floor(vec2(panel.x*columns*.37,0.)));
  reflected*=.51+.34*shade;
  float edgeLight=pow(max(0.,dot(r,normalize(vec3(-.72,.18,.6)))),30.);
- vec3 glass=mix(base*(.52+.31*diffuse)*(.32+.68*uLight),reflected,.38+.37*fres)+edgeLight*uSun*.77;
+ vec3 glass=mix(base*(.72+.31*diffuse),reflected,.26+.36*fres)+edgeLight*uSun*.77;
  glass*=.78+.22*seed+.08*sin(panel.y*12.);
  float warm=hash(floor(cell*.5)+17.);
  vec3 lamp=mix(vec3(.53,.79,1.),vec3(1.,.69,.32),smoothstep(.16,.47,warm));
  float lit=smoothstep(.95-.36*uGlow,1.,seed)*uGlow;
  float blind=smoothstep(.04,.22,fract(cell.y))*(1.-smoothstep(.84,1.,fract(cell.y)));
  glass+=lit*lamp*(.3+.72*blind);
- vec3 frame=mix(vec3(.08,.11,.16),mix(uHorizon,vec3(.82,.86,.9),.42),(.34+.53*diffuse)*uLight);
+ vec3 frame=cladding*(.68+.42*diffuse);
  float slab=line(cell.y,.063);
  float mullion=line(cell.x,.044);
  float crown=line(panel.y*1.006,.006);
@@ -96,11 +96,11 @@ void main(){
  if(style==2.)pattern=max(pattern,line(cell.y*.1,.009));
  }else if(style==9.){pattern=line(cell.y,.12);}
  else if(style==10.||style==8.||style==11.){
- pattern=line(cell.x*.33,.08);
- frame=mix(frame,vec3(.92,.74,.49),.32);
- }else if(style==6.){pattern=line(cell.y*.22,.054);glass+=sig*uGlow*.14;}
+ pattern=line(cell.x*.33,style==11.?.151:.112);
+ frame+=uSun*edgeLight*.39;
+ }else if(style==6.){pattern=line(cell.y*.22,.054);glass+=sig*uGlow*.14;}else if(style==7.){pattern=max(line(cell.y*.111,.019),line(cell.x*.125,.015));}
  vec3 color=mix(glass,frame*.49,mask*.89);
- color=mix(color,frame*(.86+.56*diffuse)+sig*uGlow*(style==0.?1.19:.89),pattern*.93);
+ color=mix(color,frame*(.86+.56*diffuse)+sig*uGlow*uGlow*(style==11.?.25:style==7.?.32:.84),pattern*.93);
  color+=crown*sig*uGlow*.91;
  if(abs(n.y)>.76)color=frame*.55;
  color+=vec3(.39,.26,.11)*selected;
@@ -108,25 +108,49 @@ void main(){
  gl_FragColor=vec4(air(color),1.);
 }`
 export const fillerVertex = `
+uniform vec3 focus;
 varying vec3 vP,vN;
 varying vec2 panel;
+varying float typeId,level;
 void main(){
- vec4 p=instanceMatrix*vec4(position,1.);
- vP=p.xyz;vN=normal;
- panel=uv*vec2(length(instanceMatrix[0].xyz)*.36,length(instanceMatrix[1].xyz)*.28);
- gl_Position=projectionMatrix*viewMatrix*p;
+ vec3 base=instanceMatrix[3].xyz;
+ vec3 p=(instanceMatrix*vec4(position,1.)).xyz;
+ vec2 target=focus.xz-cameraPosition.xz;
+ vec2 rel=base.xz-cameraPosition.xz;
+ float k=dot(rel,target)/max(1.,dot(target,target));
+ if(focus.y>0. && k<1.22 && k>-.1){
+   float gap=length(rel-k*target)-focus.y*max(.31,k);
+   if(gap<24.){gl_Position=vec4(2.,2.,2.,1.);return;}
+   p.y*=.5+.5*smoothstep(24.,62.,gap);
+ }
+ vP=p;
+ vN=normal;
+ typeId=fract(sin(dot(floor(base.xz),vec2(24.46,116.31)))*174.37);
+ level=position.y+.5;
+ panel=vec2((abs(normal.z)>.1?p.x:p.z)*.392,p.y*.286);
+ gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
 }`
 export const fillerFragment = `${common}
 varying vec3 vN;
 varying vec2 panel;
+varying float typeId,level;
 void main(){
+ float seed=hash(floor(panel)+floor(vP.xz/24.));
  vec2 cell=fract(panel);
- float seed=hash(floor(panel)+floor(vP.xz*.02));
- float hue=hash(floor(vP.xz/28.));
- vec3 c=mix(vec3(.19,.26,.34),vec3(.64,.51,.42),hue);
- c*=.44+.56*uLight;
- float mask=step(.23,cell.x)*step(.28,cell.y);
- c*=.81+.19*dot(vN,vec3(-1.,.8,.18));
- if(vN.y<.5)c=mix(c,c*.53+smoothstep(.62,.98,seed)*uGlow*vec3(.96,.61,.24),mask*.86);
- gl_FragColor=vec4(air(c*.79),1.);
+ float diffuse=max(0.,dot(vN,vec3(-.72,.62,.42)));
+ float glassy=step(.56,typeId);
+ vec3 tint=mix(vec3(.45,.407,.367),vec3(.86,.8,.67),typeId);
+ vec3 wall=tint*(.63+.4*diffuse)*(.19+.81*uLight);
+ vec3 panelColor=mix(vec3(.097,.166,.224),uMid,.12+.46*level);
+ panelColor*=.65+.29*seed+.24*diffuse;
+ float light=smoothstep(.763,.995,seed);
+ panelColor+=uGlow*uGlow*light*mix(vec3(.47,.62,.81),vec3(1.,.68,.32),hash(floor(panel*.5)));
+ float win=step(.28-.22*glassy,cell.x)*step(.38-.19*glassy,cell.y);
+ if(level>.957 || vN.y>.6)win=0.;
+ vec3 col=mix(wall,panelColor,win);
+ col*=.65+.35*smoothstep(0.,.5,level);
+ if(level>.963 && level<.976)col+=uGlow*vec3(.31,.2,.118);
+ float d=distance(vP,cameraPosition);
+ col=mix(col,uMid,.12+.25*smoothstep(200.,1050.,d));
+ gl_FragColor=vec4(air(col),1.);
 }`

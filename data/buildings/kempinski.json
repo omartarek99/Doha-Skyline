@@ -38,8 +38,8 @@
       "archetype": "glass-slab-hotel",
       "params": {
         "height": 253,
-        "w": 28,
-        "d": 22,
+        "w": 21,
+        "d": 18,
         "sign": 1
       },
       "offset": [
@@ -51,15 +51,25 @@
       "floorCount": 62,
       "floorToFloor": 3.825,
       "groundHeight": 7,
-      "override": null
+      "override": null,
+      "model": "kempinski"
     }
   ],
   "nightSignature": {
     "type": "balcony",
-    "color": "#efad67"
+    "color": "#ffe0a5"
   },
   "dayLook": {
-    "facadeTint": "#5f727e"
+    "facadeTint": "#09557e",
+    "goldenTint": "#14455d",
+    "blueTint": "#0c334a",
+    "nightTint": "#071c2a",
+    "cladding": [
+      "#f5e9cf",
+      "#f7d49e",
+      "#cfb487",
+      "#957657"
+    ]
   },
   "program": {
     "template": "hotel-residences",
@@ -73,8 +83,8 @@
   },
   "interiorTheme": "gulf",
   "hero": {
-    "angle": -0.25,
+    "angle": -0.38,
     "sweep": 1.45,
-    "focus": 0.6
+    "focus": 0.52
   }
 }

@@ -1,4 +1,5 @@
 import { siteUrl } from '@/lib/siteUrl'
+import { interiorsEnabled } from '@/lib/tour'
 import { sites, strings, city, byId, catalog, type Lang } from '@/lib/data/load'
 import { levels, highlights, roomIds, floorType } from '@/lib/data/expand'
 import { href, building, parse } from '@/lib/url/sync'
@@ -11,7 +12,7 @@ export function generateStaticParams() {
     ['about'],
     ...sites.flatMap((b) => [
       ['b', b.id],
-      ...highlights(b, b.towers[0]).map((n) => ['b', b.id, String(n)]),
+      ...(interiorsEnabled ? highlights(b, b.towers[0]).map((n) => ['b', b.id, String(n)]) : []),
     ]),
   ].map((path) => ({ path }))
 }
@@ -72,18 +73,19 @@ export default async function Page({ params }: Props) {
           <p>
             {city.districts[b.district][lang]} · {b.facts.heightM} {c.meter} · {c.uses[b.facts.uses[0]]}
           </p>
-          <p>{c.note}</p>
-          {view.floor == null
-            ? levels(b.towers[0]).map((n) => (
-                <a key={n} href={href(building(b.id, 0, n), lang)}>
-                  {n} · {catalog[floorType(b, b.towers[0], n)].name[lang]}
-                </a>
-              ))
-            : roomIds(b, b.towers[0], view.floor).map((id) => (
-                <a key={id} href={href({ ...view, room: id }, lang)}>
-                  {catalog[id].name[lang]}
-                </a>
-              ))}
+          {interiorsEnabled && <p>{c.note}</p>}
+          {interiorsEnabled &&
+            (view.floor == null
+              ? levels(b.towers[0]).map((n) => (
+                  <a key={n} href={href(building(b.id, 0, n), lang)}>
+                    {n} · {catalog[floorType(b, b.towers[0], n)].name[lang]}
+                  </a>
+                ))
+              : roomIds(b, b.towers[0], view.floor).map((id) => (
+                  <a key={id} href={href({ ...view, room: id }, lang)}>
+                    {catalog[id].name[lang]}
+                  </a>
+                )))}
         </>
       )}
       <nav>

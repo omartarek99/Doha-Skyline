@@ -116,10 +116,19 @@
   ],
   "nightSignature": {
     "type": "plaza",
-    "color": "#9ed7fa"
+    "color": "#ffe4b4"
   },
   "dayLook": {
-    "facadeTint": "#466678"
+    "facadeTint": "#578391",
+    "goldenTint": "#57727a",
+    "blueTint": "#2f4c68",
+    "nightTint": "#12273b",
+    "cladding": [
+      "#d2cbbe",
+      "#e7be8d",
+      "#b7b0aa",
+      "#988774"
+    ]
   },
   "program": {
     "template": "office-retail-mixed",

@@ -9,7 +9,7 @@
   "settings": "Settings",
   "search": "Search",
   "searchTitle": "Find a place",
-  "query": "Search buildings, floors and rooms…",
+  "query": "Search buildings and districts…",
   "empty": "No matches. Try a district or room type.",
   "popular": "Suggested visits",
   "results": "Results",
@@ -77,7 +77,7 @@
   "return": "Back inside",
   "inside": "Enter room",
   "note": "A representative interior, imagined for exploration.",
-  "factsNote": "Figures await editorial review. Tour floors are illustrative.",
+  "factsNote": "Heights are approximate.",
   "compareTitle": "Heights at a glance",
   "compareHelp": "Select two buildings to compare their heights.",
   "difference": "Height difference",
@@ -86,16 +86,14 @@
   "aboutTitle": "From the sea to the sky",
   "aboutIntro": "Follow the curve of the Corniche to discover thirteen landmarks across Doha and Lusail. Distances are shortened for the journey. Heights are shown to scale in Compare.",
   "credits": "Building list curated from I Love Qatar’s guide to Doha’s iconic skyscrapers.",
-  "disclaimer": "An independent visualisation. Building forms and interiors are artistic interpretations. Layouts are representative and do not depict official plans. Names are shown for information only and imply no affiliation.",
+  "disclaimer": "An independent visualisation. Building forms are artistic interpretations. Names are shown for information only and imply no affiliation.",
   "list": "List view",
   "help": "Help",
   "menu": "Menu",
   "more": "More options",
   "fallback": "Still views · 3D unavailable",
   "loading": "Preparing the city",
-  "chaptersLabel": "Film chapters",
   "film": "City film",
-  "chapter": "Chapter",
   "nextFloor": "Change floor",
   "nextRoom": "Change room",
   "city": "City",
@@ -131,7 +129,7 @@
     "Four towers mark the boulevard. Two crescents meet the sea.",
     "A flame that once held the Games.",
     "As daylight fades, each tower finds its own colour.",
-    "Pick an icon. Step inside."
+    ""
   ],
   "uses": {
     "office": "Office",
@@ -151,5 +149,7 @@
     "pool": "A strip of blue water catches the changing light.",
     "mat": "A quiet, open space for prayer.",
     "parking": "Parking below the main entrance."
-  }
+  },
+  "arrive": "Enter tower",
+  "outside": "Return outside"
 }

@@ -45,8 +45,8 @@
       "archetype": "hex-twin-palm",
       "params": {
         "height": 245,
-        "w": 26,
-        "d": 26,
+        "w": 25,
+        "d": 25,
         "sign": -1
       },
       "offset": [
@@ -58,15 +58,16 @@
       "floorCount": 57,
       "floorToFloor": 4.025,
       "groundHeight": 7,
-      "override": null
+      "override": null,
+      "model": "palm"
     },
     {
       "id": "b",
       "archetype": "hex-twin-palm",
       "params": {
         "height": 245,
-        "w": 26,
-        "d": 26,
+        "w": 25,
+        "d": 25,
         "sign": 1
       },
       "offset": [
@@ -78,15 +79,25 @@
       "floorCount": 57,
       "floorToFloor": 4.025,
       "groundHeight": 7,
-      "override": null
+      "override": null,
+      "model": "palm"
     }
   ],
   "nightSignature": {
     "type": "palm",
-    "color": "#89ebe6"
+    "color": "#5ab4ff"
   },
   "dayLook": {
-    "facadeTint": "#477883"
+    "facadeTint": "#47678a",
+    "goldenTint": "#445574",
+    "blueTint": "#27385e",
+    "nightTint": "#101d3b",
+    "cladding": [
+      "#98acc4",
+      "#9c9899",
+      "#597fb4",
+      "#245797"
+    ]
   },
   "program": {
     "template": "office-corporate",
@@ -99,8 +110,8 @@
   },
   "interiorTheme": "sand",
   "hero": {
-    "angle": -0.39,
+    "angle": -0.16,
     "sweep": 1.45,
-    "focus": 0.6
+    "focus": 0.72
   }
 }

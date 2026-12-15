@@ -1,3 +1,4 @@
+import { interiorsEnabled } from '@/lib/tour'
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { TAU } from '@/lib/procedural/shape'
@@ -6,6 +7,7 @@ import { useApp, read } from '@/lib/store/app'
 import Landscape from './Landscape'
 import Director from './Director'
 import Metrics from './Metrics'
+import Arrival from './Arrival'
 import Entrance from './Entrance'
 import Inside from './Inside'
 import Towers from './Towers'
@@ -24,8 +26,13 @@ export default function Scene() {
       <Director u={u} rotation={rotation} />
       <Landscape u={u} tier={tier} />
       <Towers u={u} tier={tier} />
-      <Inside rotation={rotation} />
-      <Entrance />
+      <Arrival u={u} />
+      {interiorsEnabled && (
+        <>
+          <Inside rotation={rotation} />
+          <Entrance />
+        </>
+      )}
       <Metrics />
     </>
   )

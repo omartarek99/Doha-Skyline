@@ -38,8 +38,8 @@
       "archetype": "stacked-volumes",
       "params": {
         "height": 241,
-        "w": 27,
-        "d": 22,
+        "w": 20,
+        "d": 18,
         "sign": 1
       },
       "offset": [
@@ -49,17 +49,27 @@
       ],
       "rotationY": 0,
       "floorCount": 50,
-      "floorToFloor": 4.511,
+      "floorToFloor": 4.16,
       "groundHeight": 7,
-      "override": null
+      "override": null,
+      "model": "trade"
     }
   ],
   "nightSignature": {
     "type": "edge",
-    "color": "#429fff"
+    "color": "#2c79ff"
   },
   "dayLook": {
-    "facadeTint": "#305685"
+    "facadeTint": "#1c2d45",
+    "goldenTint": "#242a38",
+    "blueTint": "#182c57",
+    "nightTint": "#0b1945",
+    "cladding": [
+      "#6b7482",
+      "#675d58",
+      "#2c4c95",
+      "#1d408b"
+    ]
   },
   "program": {
     "template": "office-corporate",
@@ -72,8 +82,8 @@
   },
   "interiorTheme": "cool",
   "hero": {
-    "angle": 0.32,
+    "angle": -0.23,
     "sweep": 1.45,
-    "focus": 0.6
+    "focus": 0.81
   }
 }

@@ -242,8 +242,6 @@ small {
 .hero-actions,
 .film-footer,
 .media,
-.timeline,
-.timeline > div,
 .arrows,
 .facts,
 .building-bar,
@@ -259,9 +257,7 @@ small {
 .picks,
 .page-title,
 .lights,
-.view-modes,
-.cards,
-.carousel {
+.view-modes {
   display: flex;
   align-items: center;
 }
@@ -552,59 +548,6 @@ h1 {
   width: 21px;
   height: 25px;
 }
-.timeline {
-  gap: 18px;
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  font-variant-numeric: tabular-nums;
-}
-.timeline span:first-child {
-  color: var(--gold);
-}
-.timeline span:last-child {
-  opacity: 0.83;
-}
-.timeline > div {
-  width: clamp(252px, 26vw, 500px);
-  gap: 6px;
-}
-.timeline button {
-  flex: 1;
-  height: 44px;
-  position: relative;
-}
-.timeline i {
-  width: 100%;
-  height: 2px;
-  border-radius: 4px;
-  background: #f7f4ee50;
-  transition: 0.3s var(--ease);
-}
-.timeline .past i,
-.timeline button:hover i {
-  background: var(--gold);
-}
-.timeline button:hover i {
-  transform: scaleY(2);
-}
-.timeline small {
-  position: absolute;
-  bottom: 90%;
-  white-space: nowrap;
-  opacity: 0;
-  transition: 0.26s;
-  background: var(--glass);
-  border-radius: 16px;
-  padding: 4px 10px;
-  pointer-events: none;
-}
-.timeline button:is(:hover, :focus-visible) small {
-  opacity: 1;
-}
 .media {
   gap: 22px;
 }
@@ -626,49 +569,9 @@ h1 {
 .chapter.last {
   top: 40%;
 }
-.carousel {
-  position: absolute;
-  bottom: calc(12vh + 32px);
-  left: var(--gutter);
-  right: var(--gutter);
-  gap: 12px;
-  z-index: 3;
-}
-.carousel > .icon,
 .arrows > .icon {
   border: 1px solid var(--line);
   background: #0b172c66;
-}
-.cards {
-  gap: 12px;
-  flex: 1;
-  overflow: hidden;
-  padding: 4px;
-}
-.cards button {
-  position: relative;
-  padding: 12px 16px;
-  gap: 14px;
-  justify-content: flex-start;
-  background: var(--glass);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  min-height: 96px;
-  flex: 0 0 calc((100% - 48px) / 5);
-  align-self: stretch;
-  font-size: 14px;
-  line-height: 1.3;
-  backdrop-filter: blur(14px);
-}
-.cards button:hover {
-  border-color: var(--gold);
-}
-.cards small {
-  display: block;
-  margin-top: 6px;
-}
-.cards svg:last-child {
-  margin-inline-start: auto;
 }
 .silhouette {
   height: 58px;

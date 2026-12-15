@@ -1,3 +1,5 @@
+import { arrive, leaveArrival } from '@/lib/store/app'
+import { entryGate, interiorsEnabled } from '@/lib/tour'
 import { useRef, useEffect, useState } from 'react'
 import {
   ArrowRight,
@@ -116,6 +118,7 @@ export function RoomList() {
 }
 function Outside() {
   const { b, k, l, c, t } = useLocation()
+  const ready = useApp((s) => s.ready)
   const shell = useApp((s) => s.shell)
   const mode = (id: Shell) => set({ shell: shell === id ? 'exterior' : id })
   const ix = sites.indexOf(b)
@@ -150,23 +153,36 @@ function Outside() {
               <button
                 key={j}
                 className={k === j ? 'selected' : ''}
-                onClick={() => go(building(b.id, j))}
+                onClick={() => {
+                  go(building(b.id, j))
+                  if (!interiorsEnabled) set({ shell: 'signature' })
+                }}
               >
                 {c.tower} {String.fromCharCode(65 + j)}
               </button>
             ))}
           </div>
         )}
-        <div className="hero-actions">
-          <button className="primary" onClick={() => go(building(b.id, k, 0))}>
-            {c.enter}
-            <ArrowRight />
-          </button>
-          <button className="secondary" onClick={() => panel('lift')}>
-            <Layers3 />
-            {c.floorView}
-          </button>
-        </div>
+        {entryGate(t) && ready === 'webgl' && (
+          <div className="hero-actions">
+            <button className="primary arrival-action" onClick={arrive}>
+              {c.arrive}
+              <ArrowRight />
+            </button>
+          </div>
+        )}
+        {interiorsEnabled && (
+          <div className="hero-actions">
+            <button className="primary" onClick={() => go(building(b.id, k, 0))}>
+              {c.enter}
+              <ArrowRight />
+            </button>
+            <button className="secondary" onClick={() => panel('lift')}>
+              <Layers3 />
+              {c.floorView}
+            </button>
+          </div>
+        )}
         <small className="review">
           {c.factsNote}{' '}
           <a
@@ -181,13 +197,15 @@ function Outside() {
           </a>
         </small>
       </section>
-      <aside className="highlight glass">
-        <h2>{c.highlights}</h2>
-        <FloorList />
-        <button className="text-link" onClick={() => panel('lift')}>
-          {c.allFloors} <span>({t.floorCount})</span> <ArrowUpRight />
-        </button>
-      </aside>
+      {interiorsEnabled && (
+        <aside className="highlight glass">
+          <h2>{c.highlights}</h2>
+          <FloorList />
+          <button className="text-link" onClick={() => panel('lift')}>
+            {c.allFloors} <span>({t.floorCount})</span> <ArrowUpRight />
+          </button>
+        </aside>
+      )}
       <div className="building-bar">
         <Arrows action={(d) => go(building(sites[(ix + sites.length + d) % sites.length].id))}>
           <span dir="ltr">
@@ -202,18 +220,20 @@ function Outside() {
               ['xray', ScanLine],
               ['explode', Layers3],
             ] as const
-          ).map(([key, I]) => (
-            <button
-              key={key}
-              aria-label={c[key]}
-              title={c[key]}
-              className={shell === key ? 'selected' : ''}
-              onClick={() => mode(key)}
-            >
-              <I />
-              <span>{c[key]}</span>
-            </button>
-          ))}
+          )
+            .filter(([key]) => interiorsEnabled || key === 'exterior' || key === 'signature')
+            .map(([key, I]) => (
+              <button
+                key={key}
+                aria-label={c[key]}
+                title={c[key]}
+                className={shell === key ? 'selected' : ''}
+                onClick={() => mode(key)}
+              >
+                <I />
+                <span>{c[key]}</span>
+              </button>
+            ))}
         </div>
         <span className="drag">
           <Move3d />
@@ -285,6 +305,16 @@ function backToFloor() {
 }
 export function Building() {
   const { v, b, l, c, n } = useLocation()
+  const entering = useApp((s) => s.arrival !== null)
+  if (entering)
+    return (
+      <div className="arrival-controls">
+        <button className="secondary glass" autoFocus onClick={leaveArrival}>
+          <ChevronRight />
+          {c.outside}
+        </button>
+      </div>
+    )
   return (
     <>
       <div className="crumbs">

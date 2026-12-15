@@ -1,4 +1,14 @@
 {
+  "katara-entry": {
+    "width": 1920,
+    "height": 1080,
+    "duration": 18.4
+  },
+  "doha-entry": {
+    "width": 1920,
+    "height": 1080,
+    "duration": 18.88
+  },
   "city": {
     "width": 1920,
     "height": 1080,

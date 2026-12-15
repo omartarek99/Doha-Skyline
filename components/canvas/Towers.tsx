@@ -1,14 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as T from 'three'
+import { entryGate } from '@/lib/tour'
 import { sites } from '@/lib/data/load'
 import type { Site, Tower } from '@/lib/data/schemas'
 import { read, set, go } from '@/lib/store/app'
 import { building } from '@/lib/url/sync'
 import type { Tier } from '@/lib/quality/tiers'
 import { tiers } from '@/lib/quality/tiers'
-import { edge, TAU } from '@/lib/procedural/shape'
+import { TAU } from '@/lib/procedural/shape'
 import { distantShell } from '@/lib/procedural/mesh'
+import { architectureVertex, architectureFragment } from '@/lib/materials/architecture'
 import { patterns, shellVertex, facade } from '@/lib/materials/facade'
 import { Batch, colored } from '@/lib/materials/library'
 import type { Sky } from '@/lib/materials/atmosphere'
@@ -19,77 +21,19 @@ function details(t: Tower) {
   const g = new Batch(),
     { w, d, height: h } = t.params
   const brass = '#bc9965',
-    metal = '#597085',
     stone = '#aaa396'
   g.box([0, 0.44, 0], [w * 2.3, 0.84, d * 2.34], stone)
   g.box([0, 5, d], [19, 0.46, 11], brass)
   for (let j = -1; j <= 1; j += 2) g.box([j * 8, 2.8, d + 4], [0.32, 4.6, 0.32], brass)
   switch (t.archetype) {
-    case 'cylinder-mashrabiya':
-      g.cylinder([0, h + 10, 0], 0.43, 21, brass)
-      break
-    case 'hex-twin-palm':
-      for (let j = 0; j < 6; j++) {
-        const [x, z] = edge(t, 0.5, j / 6, 1.035)
-        g.add(new T.BoxGeometry(), [x, h * 0.56, z], [1.7, h * 0.89, 2.4], metal, [
-          0.025,
-          (j * TAU) / 6,
-          0,
-        ])
-        g.add(new T.BoxGeometry(), [x * 1.12, h * 0.92, z * 1.12], [1.7, h * 0.16, 3], brass, [
-          0.21,
-          (j * TAU) / 6,
-          0,
-        ])
-      }
-      break
     case 'art-deco-setback':
       for (let j = -4; j <= 4; j++) {
         const y = h * (1 - Math.abs(j) * 0.025)
         g.box([j * 5, y / 2, 0], [0.96, y, 2 * d * (1 - Math.abs(j) * 0.017)], brass)
       }
       break
-    case 'stacked-volumes':
-      g.box([-w * 1.23, h * 0.135, 0], [w * 0.74, h * 0.27, d * 1.97], metal)
-      break
-    case 'torch-spire':
-      for (let j = 0; j < 22; j++) {
-        const [x, z] = edge(t, 0.93, j / 22, 1)
-        g.cylinder([x, h * 0.924, z], 0.39, h * 0.126, metal, 6)
-      }
-      break
   }
   return g.join()
-}
-function Flame({ u, h }: { u: Sky; h: number }) {
-  const flame = useRef<T.Mesh>(null!)
-  useFrame(({ camera }) => {
-    flame.current.quaternion.copy(camera.quaternion)
-  })
-  return (
-    <mesh ref={flame} position={[0, h + 3, 0]}>
-      <planeGeometry args={[54, 60]} />
-      <shaderMaterial
-        uniforms={u}
-        transparent
-        blending={T.AdditiveBlending}
-        depthWrite={false}
-        vertexShader={`varying vec2 v;varying float visibility;
-void main(){v=uv;
- vec4 eye=modelViewMatrix*vec4(position,1.);
- visibility=1.-smoothstep(820.,1740.,length(eye.xyz));
- gl_Position=projectionMatrix*eye;}`}
-        fragmentShader={`
- varying vec2 v;varying float visibility;uniform float uClock;void main(){
- vec2 q=v-.5;
- q.x+=sin(13.*q.y-uClock*3.2)*.04+cos(32.*q.y-uClock*4.9)*.025;
- float r=length(q*vec2(2.3+q.y*2.9,1.46));
- float fire=1.-smoothstep(.03,.49,r);
- gl_FragColor=vec4(1.,.26+.55*fire,.07,fire*visibility);
- }`}
-      />
-    </mesh>
-  )
 }
 function Structure({
   b,
@@ -135,25 +79,37 @@ function Structure({
     }
   }, [gl, invalidate, b, t])
   const rough = useMemo(() => geometry(distantShell(t)), [t])
-  const bits = useMemo(() => details(t), [t])
+  const bits = useMemo(() => (t.model ? new T.BufferGeometry() : details(t)), [t])
   const material = useMemo(colored, [])
   const detailed = useRef<T.BufferGeometry | null>(null)
   const cx = b.mapPosition[0] + t.offset[0],
     cz = b.mapPosition[2] + t.offset[2]
+  const palette = useMemo(() => {
+    const day = b.dayLook
+    const rgb = (hex: string) => new T.Color(hex).convertLinearToSRGB()
+    return {
+      glass: [day.facadeTint, day.goldenTint, day.blueTint, day.nightTint].map(rgb),
+      cladding: day.cladding.map(rgb),
+    }
+  }, [b])
   const uniforms = useMemo(
     () => ({
       ...u,
-      base: { value: new T.Color(b.dayLook.facadeTint).convertLinearToSRGB() },
+      base: { value: palette.glass[0].clone() },
+      cladding: { value: palette.cladding[0].clone() },
+      entryX: { value: entryGate(t)?.x ?? 0 },
+      approach: { value: 0 },
       accent: { value: new T.Color(b.nightSignature.color).convertLinearToSRGB() },
       selected: { value: 0 },
       dissolve: { value: 0 },
       fade: { value: 1 },
       height: { value: t.params.height },
+      floorRise: { value: t.floorToFloor },
       style: { value: patterns.indexOf(b.nightSignature.type) },
       columns: { value: Math.round((t.params.w * TAU) / 2.4) },
       storeys: { value: t.floorCount },
     }),
-    [b, t, u],
+    [b, t, u, palette],
   )
   useEffect(() => {
     if (!worker) return
@@ -194,12 +150,28 @@ function Structure({
     const to = byPosition(v.id, v.tower)
     let obstructed = false
     if (to && !active && b.id !== v.id) {
-      const x = to.b.mapPosition[0] + to.t.offset[0] - camera.position.x,
-        z = to.b.mapPosition[2] + to.t.offset[2] - camera.position.z
+      const wholeSite = a.shell === 'exterior' && v.floor == null
+      const x = to.b.mapPosition[0] + (wholeSite ? 0 : to.t.offset[0]) - camera.position.x,
+        z = to.b.mapPosition[2] + (wholeSite ? 0 : to.t.offset[2]) - camera.position.z
       const f = (x * dx + z * dz) / (x * x + z * z + 0.001)
       const distance = Math.hypot(dx - x * f, dz - z * f)
-      obstructed = f > -0.05 && f < 0.99 && distance < t.params.w + 49 && v.floor == null
+      // Project the selected silhouette to the neighbour's distance. Leave
+      // the space inside and between twin towers clear as the user orbits.
+      const extent = wholeSite ? Math.abs(to.t.offset[0]) + to.t.params.w : to.t.params.w
+      const radius = to.t.model === 'katara' ? 143 : extent + 27
+      const clearance = t.params.w + Math.max(36, radius * Math.max(0.22, f))
+      obstructed =
+        f > -0.05 &&
+        f < (to.t.model ? 2.65 : 0.99) &&
+        distance < (to.t.model ? clearance : t.params.w + 49) &&
+        v.floor == null
     }
+    const day = u.uDay.value,
+      key = Math.min(2, Math.floor(day)),
+      ratio = day - key
+    uniforms.base.value.lerpColors(palette.glass[key], palette.glass[key + 1], ratio)
+    uniforms.cladding.value.lerpColors(palette.cladding[key], palette.cladding[key + 1], ratio)
+    uniforms.approach.value = active && a.arrival !== null ? 1 : 0
     uniforms.selected.value = T.MathUtils.lerp(uniforms.selected.value, focus ? 0.8 : 0, blend)
     uniforms.dissolve.value = T.MathUtils.lerp(uniforms.dissolve.value, hole ? 1.1 : 0, blend)
     uniforms.fade.value = T.MathUtils.lerp(
@@ -211,8 +183,9 @@ function Structure({
     const useModel = override.current.children.length > 0 && (active || close) && !hole && !obstructed
     override.current.visible = useModel
     m.visible = !useModel && uniforms.dissolve.value < 1 && uniforms.fade.value > 0.04
-    m.geometry = (active || close) && detailed.current ? detailed.current : rough
-    trim.current.visible = m.visible && uniforms.dissolve.value < 0.6 && uniforms.fade.value > 0.45
+    m.geometry = (v.id === b.id || close) && detailed.current ? detailed.current : rough
+    trim.current.visible =
+      !t.model && m.visible && uniforms.dissolve.value < 0.6 && uniforms.fade.value > 0.45
   }, -2)
   return (
     <group position={[cx, 0, cz]} rotation-y={t.rotationY}>
@@ -252,12 +225,11 @@ function Structure({
         <shaderMaterial
           uniforms={uniforms}
           side={T.DoubleSide}
-          vertexShader={shellVertex}
-          fragmentShader={facade}
+          vertexShader={t.model ? architectureVertex : shellVertex}
+          fragmentShader={t.model ? architectureFragment : facade}
         />
       </mesh>
       <mesh ref={trim} geometry={bits} material={material} />
-      {b.nightSignature.type === 'flame' && <Flame h={t.params.height} u={u} />}
     </group>
   )
 }

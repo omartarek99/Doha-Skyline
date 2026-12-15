@@ -1,11 +1,11 @@
 export const tiers = {
-  low: { dpr: 1, segments: 24, filler: 190, steps: 40, fps: 20, reflection: 0, calls: 90, tris: 400000 },
+  low: { dpr: 1, segments: 24, filler: 190, steps: 40, fps: 30, reflection: 0, calls: 90, tris: 400000 },
   medium: {
     dpr: 1.5,
     segments: 48,
     filler: 450,
     steps: 64,
-    fps: 24,
+    fps: 60,
     reflection: 384,
     calls: 160,
     tris: 1200000,
@@ -15,7 +15,7 @@ export const tiers = {
     segments: 72,
     filler: 900,
     steps: 96,
-    fps: 30,
+    fps: 60,
     reflection: 640,
     calls: 250,
     tris: 2500000,

@@ -45,8 +45,8 @@
       "archetype": "cylinder-mashrabiya",
       "params": {
         "height": 238,
-        "w": 26,
-        "d": 26,
+        "w": 23.1,
+        "d": 23.1,
         "sign": 1
       },
       "offset": [
@@ -56,17 +56,27 @@
       ],
       "rotationY": 0,
       "floorCount": 46,
-      "floorToFloor": 4.556,
+      "floorToFloor": 4.43,
       "groundHeight": 7,
-      "override": null
+      "override": null,
+      "model": "burj-doha"
     }
   ],
   "nightSignature": {
     "type": "lattice",
-    "color": "#ff8a3d"
+    "color": "#ffad35"
   },
   "dayLook": {
-    "facadeTint": "#637584"
+    "facadeTint": "#927854",
+    "goldenTint": "#9a6241",
+    "blueTint": "#673823",
+    "nightTint": "#2d1816",
+    "cladding": [
+      "#d1b382",
+      "#efbc79",
+      "#fb9d42",
+      "#dc7620"
+    ]
   },
   "program": {
     "template": "office-corporate",
@@ -79,8 +89,8 @@
   },
   "interiorTheme": "sand",
   "hero": {
-    "angle": 0.18,
+    "angle": 0.1,
     "sweep": 1.45,
-    "focus": 0.71
+    "focus": 0.72
   }
 }

@@ -1,3 +1,4 @@
+import { interiorsEnabled } from '@/lib/tour'
 import { followSearch } from '@/lib/store/app'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
@@ -192,10 +193,7 @@ function Keys() {
         'Ctrl K': c.search,
         T: c.time,
         C: c.compare,
-        '↑ ↓': c.nextFloor,
-        '← →': c.nextRoom,
-        E: c.lift,
-        V: c.window,
+        ...(interiorsEnabled ? { '↑ ↓': c.nextFloor, '← →': c.nextRoom, E: c.lift, V: c.window } : {}),
         '?': c.keys,
         Esc: c.back,
       }).map(([k, t]) => (

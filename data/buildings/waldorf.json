@@ -56,10 +56,19 @@
   ],
   "nightSignature": {
     "type": "deco",
-    "color": "#f8cf80"
+    "color": "#ffcb78"
   },
   "dayLook": {
-    "facadeTint": "#907961"
+    "facadeTint": "#35474f",
+    "goldenTint": "#3b3630",
+    "blueTint": "#1f2736",
+    "nightTint": "#100f14",
+    "cladding": [
+      "#e2d1ae",
+      "#f4c886",
+      "#e1ae71",
+      "#b98951"
+    ]
   },
   "program": {
     "template": "hotel-residences",

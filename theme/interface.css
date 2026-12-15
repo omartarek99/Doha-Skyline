@@ -2,10 +2,6 @@
 @import './panels.css';
 @import './adapt.css';
 @media (max-width: 620px) {
-  [dir='rtl'] .timeline {
-    left: 54%;
-    right: auto;
-  }
   [dir='rtl'] .cover:not(.baked) {
     top: 41%;
   }

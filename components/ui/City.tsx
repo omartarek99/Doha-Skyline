@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react'
 import {
   ArrowRight,
   ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
   Play,
   Pause,
   Maximize,
@@ -14,10 +12,10 @@ import {
   Volume2,
   RotateCcw,
 } from 'lucide-react'
-import { city, sites, byId } from '@/lib/data/load'
+import { city, byId } from '@/lib/data/load'
 import { building } from '@/lib/url/sync'
 import { beat, go, play, read, seek, set, toast, useApp } from '@/lib/store/app'
-import { Icon, num, Silhouette, useText } from './common'
+import { Icon, useText } from './common'
 const points = [
   ['doha-tower', 71, 36],
   ['tornado', 84, 46],
@@ -81,10 +79,12 @@ export function Hero() {
         key={index}
         className={'hero reveal ' + (start ? 'opening' : 'chapter') + (index === 6 ? ' last' : '')}
       >
-        <div className="eyebrow">
-          <i />
-          {start ? c.location : c.chapter + ' ' + num(index + 1)}
-        </div>
+        {start && (
+          <div className="eyebrow">
+            <i />
+            {c.location}
+          </div>
+        )}
         {start ? (
           <h1>
             {l === 'en' ? c.doha : c.skyline}
@@ -94,7 +94,7 @@ export function Hero() {
         ) : (
           <h1>{c.chapters[index]}</h1>
         )}
-        <p>{start ? c.line : c.taglines[index]}</p>
+        {start && <p>{c.line}</p>}
         <div className="hero-actions">
           {start ? (
             <button className="primary" onClick={() => seek(0.8)}>
@@ -121,71 +121,8 @@ export function Hero() {
           </button>
         </div>
       </section>
-      {index === 6 && <Carousel />}
       <Footer />
     </>
-  )
-}
-function Carousel() {
-  const { l, c } = useText()
-  const [ix, slide] = useState(0)
-  return (
-    <div className="carousel">
-      <Icon label={c.previous} onClick={() => slide((i) => (i + sites.length - 1) % sites.length)}>
-        <ChevronLeft />
-      </Icon>
-      <div className="cards">
-        {sites.map((_, i) => {
-          const b = sites[(ix + i) % sites.length]
-          return (
-            <button
-              key={b.id}
-              onClick={() => go(building(b.id))}
-              onMouseEnter={() => set({ hover: b.id })}
-              onMouseLeave={() => set({ hover: null })}
-            >
-              <Silhouette b={b} />
-              <span>
-                {b.name[l]}
-                <small>
-                  {b.facts.heightM} {c.meter}
-                </small>
-              </span>
-              <ArrowUpRight size={16} />
-            </button>
-          )
-        })}
-      </div>
-      <Icon label={c.next} onClick={() => slide((i) => (i + 1) % sites.length)}>
-        <ChevronRight />
-      </Icon>
-    </div>
-  )
-}
-function Timeline() {
-  const { c } = useText()
-  const p = useApp((s) => s.progress),
-    ix = beat(p)
-  return (
-    <nav className="timeline" aria-label={c.chaptersLabel} dir="ltr">
-      <span>{num(ix + 1)}</span>
-      <div>
-        {city.beats.map((t, i) => (
-          <button
-            key={t}
-            onClick={() => seek(t)}
-            title={c.chapters[i]}
-            aria-label={c.chapters[i]}
-            aria-current={ix === i ? 'step' : undefined}
-            className={ix >= i ? 'past' : ''}
-          >
-            <i />
-            <small>{c.chapters[i]}</small>
-          </button>
-        ))}
-      </div>
-      <span>{num(city.beats.length)}</span>
-    </nav>
   )
 }
 export function Footer() {
@@ -215,7 +152,6 @@ export function Footer() {
           </>
         )}
       </button>
-      <Timeline />
       <div className="media">
         <button
           className={'audio ' + (sound ? 'audible' : '')}

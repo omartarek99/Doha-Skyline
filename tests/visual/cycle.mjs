@@ -18,7 +18,7 @@ try {
     const samples = []
     let last = performance.now()
     for (let i = 0; i < 4; i++) {
-      document.querySelectorAll('.timeline button')[[1, 2, 3, 4][i]].click()
+      document.querySelector('.scroll-hint').click()
       for (let tick = 0; tick < 48; tick++) {
         await new Promise((resolve) => requestAnimationFrame(resolve))
         const now = performance.now()
@@ -40,18 +40,16 @@ try {
       await page.locator('header nav button').nth(1).click()
       await page.locator('.directory .site-row').nth(i).click()
       await page.waitForTimeout(600)
-      await page.locator('.building-info .primary').click()
+      await page.locator('.view-modes button').last().click()
       await page.waitForTimeout(780)
       await page.locator('.crumbs button').first().click()
       await page.waitForTimeout(530)
     }
     await page.waitForTimeout(2300)
-    const sample = await page
-      .locator('canvas')
-      .evaluate((c) => ({
-        geometries: Number(c.dataset.geometries),
-        textures: Number(c.dataset.textures),
-      }))
+    const sample = await page.locator('canvas').evaluate((c) => ({
+      geometries: Number(c.dataset.geometries),
+      textures: Number(c.dataset.textures),
+    }))
     memory.push(sample)
     console.log('Completed five visits', pass + 1, sample)
   }

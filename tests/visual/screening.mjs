@@ -12,7 +12,8 @@ try {
   await page.waitForFunction(() => document.getElementById('calls').textContent.includes('–'))
   mkdirSync('test-results', { recursive: true })
   await page.screenshot({ path: 'test-results/screening.png' })
-  for (const job of ['city', 'torch', 'tornado', 'lift', 'arabic', 'portrait', 'city-4k']) {
+  for (const job of ['katara-entry', 'doha-entry', 'city', 'torch', 'tornado', 'lift', 'arabic', 'portrait', 'city-4k']) {
+    if (job === 'city') await page.locator('details summary').click()
     if (job === 'city-4k')
       await page.evaluate(() => {
         const video = document.querySelector('video')

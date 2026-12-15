@@ -1,3 +1,4 @@
+import { interiorsEnabled } from '@/lib/tour'
 import { sites, catalog, city, strings, type Lang } from './load'
 import { roomIds, levels, highlights } from './expand'
 import { building } from '@/lib/url/sync'
@@ -28,7 +29,7 @@ type Result = {
   keywords: string
   featured: boolean
 }
-export function index(l: Lang) {
+export function index(l: Lang, includeInteriors = interiorsEnabled) {
   const rows: Result[] = [],
     c = strings[l]
   for (const b of sites) {
@@ -42,6 +43,7 @@ export function index(l: Lang) {
       keywords: prefix + ' ' + clean(b.id),
       featured: true,
     })
+    if (!includeInteriors) continue
     b.towers.forEach((t, k) => {
       const stops = highlights(b, t)
       for (const n of levels(t))

@@ -56,10 +56,19 @@
   ],
   "nightSignature": {
     "type": "helix",
-    "color": "#79d9ff"
+    "color": "#45dbff"
   },
   "dayLook": {
-    "facadeTint": "#355477"
+    "facadeTint": "#1a537b",
+    "goldenTint": "#1d455f",
+    "blueTint": "#142b5a",
+    "nightTint": "#0d1839",
+    "cladding": [
+      "#d7dedc",
+      "#ecc29d",
+      "#6cb3e1",
+      "#489ed8"
+    ]
   },
   "program": {
     "template": "office-retail-mixed",

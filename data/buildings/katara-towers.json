@@ -9,7 +9,7 @@
   "mapPosition": [
     817,
     0,
-    66
+    45
   ],
   "verified": false,
   "facts": {
@@ -38,48 +38,59 @@
       "archetype": "twin-crescent-swords",
       "params": {
         "height": 211,
-        "w": 29,
-        "d": 23,
+        "w": 49,
+        "d": 25,
         "sign": -1
       },
       "offset": [
-        -36,
+        -60,
         0,
         0
       ],
       "rotationY": 0,
       "floorCount": 39,
-      "floorToFloor": 5.041,
+      "floorToFloor": 4.82,
       "groundHeight": 7,
-      "override": null
+      "override": null,
+      "model": "katara"
     },
     {
       "id": "b",
       "archetype": "twin-crescent-swords",
       "params": {
         "height": 211,
-        "w": 29,
-        "d": 23,
+        "w": 49,
+        "d": 25,
         "sign": 1
       },
       "offset": [
-        36,
+        60,
         0,
         0
       ],
       "rotationY": 0,
       "floorCount": 39,
-      "floorToFloor": 5.041,
+      "floorToFloor": 4.82,
       "groundHeight": 7,
-      "override": null
+      "override": null,
+      "model": "katara"
     }
   ],
   "nightSignature": {
     "type": "rib",
-    "color": "#ffc772"
+    "color": "#fff0bb"
   },
   "dayLook": {
-    "facadeTint": "#927558"
+    "facadeTint": "#1e4d57",
+    "goldenTint": "#363934",
+    "blueTint": "#16212d",
+    "nightTint": "#0b0f16",
+    "cladding": [
+      "#c9bb99",
+      "#efc179",
+      "#ffd285",
+      "#ffdd93"
+    ]
   },
   "program": {
     "template": "hotel-tower",
@@ -92,8 +103,8 @@
   },
   "interiorTheme": "gulf",
   "hero": {
-    "angle": 0.32,
+    "angle": -0.29,
     "sweep": 1.45,
-    "focus": 0.6
+    "focus": 0.57
   }
 }

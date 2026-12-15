@@ -365,10 +365,6 @@ input[type='checkbox'] {
 .site-row:hover {
   border-color: var(--gold);
 }
-.site-row small {
-  margin-inline-start: auto;
-  white-space: nowrap;
-}
 .site-row .silhouette {
   height: 50px;
   width: 33px;
@@ -680,7 +676,6 @@ input[type='checkbox'] {
 @media (prefers-contrast: more) {
   .glass,
   .pill,
-  .cards button,
   .sheet {
     background: var(--ink-900);
     border-color: var(--pearl-50);
@@ -700,4 +695,42 @@ input[type='checkbox'] {
 .steady *:not(.veil) {
   animation: none !important;
   transition: none !important;
+}
+
+.arrival-controls {
+  position: absolute;
+  inset-inline: 0;
+  bottom: max(4.6vh, env(safe-area-inset-bottom));
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.arrival-controls button {
+  pointer-events: auto;
+  padding: 0 22px;
+  min-height: 46px;
+}
+.arrival-controls svg {
+  transform: rotate(180deg);
+  width: 16px;
+}
+[dir='rtl'] .arrival-controls svg {
+  transform: none;
+}
+
+.building-info .tabs button {
+  white-space: nowrap;
+}
+.arrival-controls button {
+  background: #081523b8;
+  color: #fff;
+}
+@media (max-width: 930px) and (orientation: portrait) and (max-height: 745px) {
+  .building-info:has(.arrival-action) p {
+    display: none;
+  }
+  .building-info .facts {
+    margin-block: 10px;
+  }
 }

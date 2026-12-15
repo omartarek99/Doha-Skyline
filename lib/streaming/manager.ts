@@ -7,6 +7,7 @@ export function geometry(data: ShellData) {
   const geo = new BufferGeometry()
   geo.setAttribute('position', new BufferAttribute(data.position, 3))
   geo.setAttribute('uv', new BufferAttribute(data.uv, 2))
+  if (data.finish) geo.setAttribute('finish', new BufferAttribute(data.finish, 1))
   geo.setIndex(new BufferAttribute(data.index, 1))
   geo.computeVertexNormals()
   geo.computeBoundingSphere()

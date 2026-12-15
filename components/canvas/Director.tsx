@@ -1,6 +1,8 @@
 import { useEffect, useMemo, type RefObject } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { PerspectiveCamera, Vector3, MathUtils, DirectionalLight, HemisphereLight, Fog } from 'three'
+import { arrivalProgress, arrivalSeconds } from '@/lib/tour'
+import { arrivalTrack } from '@/lib/camera/arrival'
 import { rail } from '@/lib/camera/rails'
 import { byId } from '@/lib/data/load'
 import { layout } from '@/lib/data/expand'
@@ -22,6 +24,8 @@ function controller() {
     trip: null as Trip | null,
     yaw: 0,
     pitch: 0,
+    targetPitch: 0,
+    targetZoom: 1,
     zoom: 1,
     cursor: 0,
     angle: 0,
@@ -37,6 +41,7 @@ export default function Director({ u, rotation }: { u: Sky; rotation: RefObject<
     reduce = useApp((s) => s.reduce)
   const b = byId(v.id),
     t = b?.towers[v.tower || 0]
+  const track = useMemo(() => (b ? arrivalTrack(b, v.tower || 0) : null), [b, v.tower])
   const entrance = useMemo(() => (t ? edge(t, 0, 0) : [0, 0]), [t])
   const room = useMemo(
     () => (b && t && v.floor != null ? layout(b, t, v.floor).find((r) => r.id === v.room) : undefined),
@@ -71,6 +76,7 @@ export default function Director({ u, rotation }: { u: Sky; rotation: RefObject<
     }
     const move = (e: PointerEvent) => {
       if (read().panel) return
+      if (read().arrival !== null) return
       if (!fingers) {
         s.cursor = e.clientX / innerWidth - 0.5
         return
@@ -81,7 +87,7 @@ export default function Director({ u, rotation }: { u: Sky; rotation: RefObject<
       y = e.clientY
       if (fingers !== 1 || (!read().view.id && read().progress < 0.8)) return
       s.yaw -= dx * 0.006
-      s.pitch = clamp(s.pitch + dy * 0.004, -0.58, 0.74)
+      s.targetPitch = clamp(s.targetPitch + dy * 0.004, -0.58, 0.74)
       invalidate()
     }
     const up = () => {
@@ -89,8 +95,13 @@ export default function Director({ u, rotation }: { u: Sky; rotation: RefObject<
       dist = 0
     }
     const zoom = (e: WheelEvent) => {
-      if (read().view.id && !read().panel && (e.ctrlKey || e.shiftKey || read().view.floor != null)) {
-        s.zoom = clamp(s.zoom * Math.exp(e.deltaY * 0.001), 0.47, 1.62)
+      if (
+        read().arrival === null &&
+        read().view.id &&
+        !read().panel &&
+        (e.ctrlKey || e.shiftKey || read().view.floor != null)
+      ) {
+        s.targetZoom = clamp(s.targetZoom * Math.exp(e.deltaY * 0.001), 0.47, 1.62)
         invalidate()
       }
     }
@@ -98,7 +109,7 @@ export default function Director({ u, rotation }: { u: Sky; rotation: RefObject<
       if (e.touches.length !== 2) return
       const [a, b] = e.touches,
         d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)
-      if (dist) s.zoom = clamp((s.zoom * dist) / d, 0.5, 1.55)
+      if (dist) s.targetZoom = clamp((s.targetZoom * dist) / d, 0.5, 1.55)
       dist = d
       invalidate()
     }
@@ -110,13 +121,14 @@ export default function Director({ u, rotation }: { u: Sky; rotation: RefObject<
     el.addEventListener('touchmove', pinch)
     const off = useApp.subscribe((state, prev) => {
       if (
+        prev.arrival !== state.arrival ||
         prev.view !== state.view ||
         prev.shell !== state.shell ||
         prev.win !== state.win ||
         state.progress !== prev.progress
       ) {
-        s.yaw = s.pitch = 0
-        s.zoom = 1
+        s.yaw = s.targetPitch = 0
+        s.targetZoom = 1
       }
       invalidate()
     })
@@ -130,14 +142,36 @@ export default function Director({ u, rotation }: { u: Sky; rotation: RefObject<
       el.removeEventListener('touchmove', pinch)
     }
   }, [gl, invalidate, s])
+  // Render in step with the display. Static opening artwork, background
+  // tabs, dialogs and reduced-motion views do not spend a continuous GPU frame.
   useEffect(() => {
-    const timer = setInterval(() => {
-      const a = read()
-      if (document.hidden || a.panel || a.view.page === 'compare' || a.view.page === 'about') return
-      if (a.trip || (!a.reduce && (a.view.id || a.progress > 0.035 || (a.time != null && a.time !== 1))))
-        invalidate()
-    }, 1000 / tiers[tier].fps)
-    return () => clearInterval(timer)
+    let id = 0,
+      last = 0
+    const animate = (ms: number) => {
+      const state = read()
+      const visible =
+        state.view.id ||
+        (state.view.page === 'city' &&
+          (state.progress >= 0.04 || (state.time !== null && state.time !== 1)))
+      if (
+        !document.hidden &&
+        !state.panel &&
+        !state.reduce &&
+        visible &&
+        (state.arrival === null || ms - state.arrival < arrivalSeconds * 1000 + 350) &&
+        !state.playing &&
+        !state.trip
+      ) {
+        const delay = 1000 / tiers[tier].fps
+        if (ms - last >= delay - 1.4) {
+          invalidate()
+          last = ms - Math.max(0, (ms - last - delay) % delay)
+        }
+      }
+      id = requestAnimationFrame(animate)
+    }
+    id = requestAnimationFrame(animate)
+    return () => cancelAnimationFrame(id)
   }, [tier, invalidate])
   useFrame(({ camera, clock, size }, dt) => {
     const cam = camera as PerspectiveCamera,
@@ -182,9 +216,11 @@ export default function Director({ u, rotation }: { u: Sky; rotation: RefObject<
     const pt = trip ? clamp((performance.now() - trip.start) / (trip.seconds * 1000), 0, 1) : 1
     const q = smooth(pt)
     const sig = a.shell === 'signature'
-    s.signature = lerp(s.signature, sig ? 1 : 0, damping * 0.63)
-    if (sig) s.spin = reduce ? 0.8 : s.spin + Math.min(dt, 0.08) * 0.28
-    else s.spin = 0
+    s.signature = lerp(s.signature, sig ? 1 : 0, reduce ? 1 : damping * 0.63)
+    if (sig) s.spin = reduce ? 0.8 : s.spin + Math.min(dt, 0.08) * 0.18
+    else if (s.signature < 0.005) s.spin = 0
+    s.pitch = lerp(s.pitch, s.targetPitch, damping)
+    s.zoom = lerp(s.zoom, s.targetZoom, damping)
     s.angle = lerp(s.angle, s.yaw + (reduce ? 0 : s.cursor * 0.048 * dir), damping)
     to.x = to.y = 0
     if (!b || !t) {
@@ -199,27 +235,42 @@ export default function Director({ u, rotation }: { u: Sky; rotation: RefObject<
       to.y = small ? -0.09 : 0.026
       to.fov = small ? 58 : 41 + 10 * smooth((p - 0.51) / 0.047) * (1 - smooth((p - 0.61) / 0.063))
     } else {
-      const site = v.floor == null && a.shell === 'exterior' && b.towers.length > 1
-      const cx = b.mapPosition[0] + (site ? 0 : t.offset[0]),
-        cz = b.mapPosition[2] + (site ? 0 : t.offset[2]),
+      const site =
+        v.floor == null && (a.shell === 'exterior' || a.shell === 'signature') && b.towers.length > 1
+      const cx = b.mapPosition[0] + (site ? t.offset[0] * s.signature : t.offset[0]),
+        cz = b.mapPosition[2] + (site ? t.offset[2] * s.signature : t.offset[2]),
         h = site ? b.facts.heightM : t.params.height
       if (v.floor == null) {
         const spread = a.shell === 'explode' ? 1.48 : 1
         const y = h * lerp(0.47 * spread, b.hero.focus, s.signature)
-        const orbit =
-          (site && t.archetype === 'twin-crescent-swords' ? 0.06 : b.hero.angle) +
-          s.angle +
-          s.signature * b.hero.sweep * Math.sin(s.spin)
-        const radius = h * lerp(small ? 3.42 : site ? 2.62 : 2.32, 0.84, s.signature) * s.zoom * spread
+        const orbit = b.hero.angle + s.angle + s.signature * b.hero.sweep * Math.sin(s.spin)
+        const katara = t.model === 'katara'
+        const aspect = size.width / size.height
+        const center = katara ? 0.66 : t.model === 'palm' ? 0.64 : 0.607
+        const minDistance = small
+          ? katara
+            ? Math.max(3.48, 2.04 / aspect)
+            : 3.34
+          : katara
+            ? Math.max(2.38, 3.58 / aspect)
+            : t.model === 'palm'
+              ? Math.max(2.16, 1.99 / aspect)
+              : t.model
+                ? 2.12
+                : 2.32
+        const radius = h * lerp(minDistance, katara ? 1.41 : 0.98, s.signature) * s.zoom * spread
         to.eye.set(
           cx + Math.sin(orbit) * radius,
-          Math.max(8, y + h * (0.02 + s.pitch + 0.14 * s.signature)),
+          Math.max(
+            8,
+            y + h * ((t.model ? -0.34 : 0.02) + s.pitch + (t.model ? 0.48 : 0.14) * s.signature),
+          ),
           cz + Math.cos(orbit) * radius,
         )
         to.aim.set(cx, y, cz)
         to.fov = small ? 38 : 34
-        to.x = small ? 0 : -0.098 * dir
-        to.y = small ? 0.16 : 0
+        to.x = small ? 0 : (0.5 - center) * dir
+        to.y = small ? (katara ? 0.176 : 0.16) : 0
       } else {
         const y = Math.max(0.85, elevation(t, v.floor)),
           shape = profile(t, y / h)
@@ -322,9 +373,11 @@ export default function Director({ u, rotation }: { u: Sky; rotation: RefObject<
       }
       if (pt < 1) invalidate()
     }
+    if (track && a.arrival !== null)
+      track.apply(now, a.arrival, arrivalProgress(a.arrival, reduce), small)
     cam.position.copy(now.eye)
     cam.lookAt(now.aim)
-    cam.near = v.floor != null ? 0.12 : 1.6
+    cam.near = a.arrival !== null ? 0.075 : v.floor != null ? 0.12 : 1.6
     cam.fov = now.fov
     cam.setViewOffset(
       size.width,

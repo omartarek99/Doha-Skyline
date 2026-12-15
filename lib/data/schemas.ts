@@ -1,8 +1,10 @@
 import { z } from 'zod'
 const label = z.object({ en: z.string().min(1), ar: z.string().min(1) })
 const positive = z.number().positive()
+const tint = z.string().regex(/^#[0-9a-fA-F]{6}$/)
 const vector = z.tuple([z.number(), z.number(), z.number()])
 export const towerSchema = z.object({
+  model: z.enum(['aspire', 'burj-doha', 'kempinski', 'al-mana', 'palm', 'trade', 'katara']).optional(),
   id: z.string(),
   archetype: z.enum([
     'cylinder-mashrabiya',
@@ -43,7 +45,13 @@ export const siteSchema = z.object({
   sources: z.array(z.object({ label: z.string(), url: z.string().url() })).min(1),
   towers: z.array(towerSchema).min(1),
   nightSignature: z.object({ type: z.string(), color: z.string() }),
-  dayLook: z.object({ facadeTint: z.string() }),
+  dayLook: z.object({
+    facadeTint: tint,
+    goldenTint: tint,
+    blueTint: tint,
+    nightTint: tint,
+    cladding: z.tuple([tint, tint, tint, tint]),
+  }),
   program: z.object({
     template: z.enum([
       'office-corporate',

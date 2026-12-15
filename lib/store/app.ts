@@ -1,3 +1,4 @@
+import { interiorsEnabled } from '@/lib/tour'
 import { create } from 'zustand'
 import { subscribeWithSelector } from 'zustand/middleware'
 import { byId, city, type Lang } from '@/lib/data/load'
@@ -19,6 +20,7 @@ type App = Prefs & {
   time: number | null
   win: boolean
   trip: Trip | null
+  arrival: number | null
   shell: Shell
   ready: 'boot' | 'webgl' | 'fallback'
   tier: Tier
@@ -36,6 +38,7 @@ export const useApp = create<App>()(
     time: null,
     win: false,
     trip: null,
+    arrival: null,
     shell: 'exterior',
     ready: 'boot',
     tier: 'medium',
@@ -81,6 +84,7 @@ export function followSearch(dest: View) {
   visit(0)
 }
 export function panel(p: Panel) {
+  if (!interiorsEnabled && (p === 'lift' || p === 'plan')) return
   clearTimeout(follow)
   set({ panel: read().panel === p ? null : p, playing: false, hover: null })
 }
@@ -110,6 +114,7 @@ export function play() {
   set({ playing: true, panel: null })
 }
 export function go(next: View, replace = false, restore = false) {
+  if (!interiorsEnabled && next.id && next.floor != null) next = building(next.id, next.tower)
   clearTimeout(follow)
   const { view, lang, progress, reduce, tier } = read()
   if (!restore) {
@@ -128,14 +133,41 @@ export function go(next: View, replace = false, restore = false) {
         start: performance.now(),
       }
     : null
-  set({ view: next, trip, win: false, panel: null, hover: null, playing: false, shell: 'exterior' })
+  set({
+    view: next,
+    trip,
+    arrival: null,
+    win: false,
+    panel: null,
+    hover: null,
+    playing: false,
+    shell: 'exterior',
+  })
   if (next.id)
     track(next.room ? 'room_open' : next.floor != null ? 'floor_open' : 'building_open', next.id)
   if (next.page === 'compare') track('compare_open', 1)
 }
+export function arrive() {
+  set({
+    arrival: performance.now(),
+    trip: null,
+    playing: false,
+    panel: null,
+    hover: null,
+    shell: 'exterior',
+  })
+}
+export function leaveArrival() {
+  const view = read().view
+  set({
+    arrival: null,
+    trip: { from: view, to: view, start: performance.now(), move: 'reduced.crossfade', seconds: 0.48 },
+  })
+}
 export function back() {
   const s = read()
   if (s.panel) set({ panel: null })
+  else if (s.arrival !== null) leaveArrival()
   else if (s.win) windowView()
   else if (s.shell !== 'exterior') set({ shell: 'exterior' })
   else if (s.view.page !== 'city') go(parent(s.view))
@@ -164,7 +196,9 @@ export function floorStep(step: number) {
   go(building(b.id, v.tower, n))
 }
 export function locationChange(initial = false) {
-  const { view, lang, time } = parse(location.pathname, location.search)
+  const { view: parsed, lang, time } = parse(location.pathname, location.search)
+  const view =
+    !interiorsEnabled && parsed.id && parsed.floor != null ? building(parsed.id, parsed.tower) : parsed
   if (initial) {
     let saved: Partial<Prefs> = {}
     try {

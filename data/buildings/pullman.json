@@ -63,10 +63,19 @@
   ],
   "nightSignature": {
     "type": "glass",
-    "color": "#f1cb89"
+    "color": "#ffdeaa"
   },
   "dayLook": {
-    "facadeTint": "#648599"
+    "facadeTint": "#2c6579",
+    "goldenTint": "#305974",
+    "blueTint": "#283e67",
+    "nightTint": "#0f213d",
+    "cladding": [
+      "#bcc4c6",
+      "#c6b6a5",
+      "#798797",
+      "#526887"
+    ]
   },
   "program": {
     "template": "hotel-tower",

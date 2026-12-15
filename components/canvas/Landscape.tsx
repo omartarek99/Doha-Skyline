@@ -1,15 +1,20 @@
 import * as T from 'three'
 import { useMemo, useEffect, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { city, sites } from '@/lib/data/load'
+import Traffic from './Traffic'
+import { roads, type Route } from '@/lib/procedural/roads'
+import { planting } from '@/lib/procedural/planting'
+import { boulevard } from '@/lib/procedural/boulevard'
+import { byId, city, sites } from '@/lib/data/load'
 import { random } from '@/lib/procedural/shape'
 import { shore } from '@/lib/procedural/mesh'
 import { colored, Batch, disposeTree } from '@/lib/materials/library'
 import { fillerVertex, fillerFragment } from '@/lib/materials/facade'
-import { vertex, water, sky, type Sky, common } from '@/lib/materials/atmosphere'
+import { gulf, windTexture } from '@/lib/procedural/gulf'
+import { vertex, waveVertex, water, sky, type Sky, common } from '@/lib/materials/atmosphere'
 import { tiers, type Tier } from '@/lib/quality/tiers'
 import { read } from '@/lib/store/app'
-function ground(u: Sky, tier: Tier) {
+function ground(u: Sky, tier: Tier, network: Route[], focus: T.Vector3) {
   const world = new T.Group(),
     coast = (x: number) => shore(city.coast, x),
     rand = random(1427)
@@ -29,60 +34,45 @@ function ground(u: Sky, tier: Tier) {
           common +
           `
 void main(){
- vec2 coord=vP.xz/54.;
- vec2 grid=abs(fract(coord)-.5);
- float r=hash(floor(coord));
- float dist=length(cameraPosition-vP);
- float farMix=smoothstep(510.,1500.,dist);
- vec3 tint=mix(vec3(.22,.23,.2),vec3(.56,.48,.38),r);
- tint=mix(tint,vec3(.47,.415,.34),farMix);
- tint*=.26+.69*uLight;
- float street=mix(1.-smoothstep(.435,.471,max(grid.x,grid.y)),1.,farMix);
- float pin=step(.93,hash(floor(vP.xz*1.4)))*(1.-smoothstep(200.,800.,length(cameraPosition-vP)));
- vec3 c=mix(vec3(.1,.12,.16)+pin*vec3(1.,.68,.24)*uGlow,tint,street);
+ vec2 cell=vP.xz/52.+.5;
+ vec2 p=abs(fract(cell)-.5)*52.;
+ float block=hash(floor(cell));
+ float d=max(p.x,p.y);
+ float street=smoothstep(22.04,22.45,d);
+ float grain=noise(vP.xz*.86);
+ float green=smoothstep(.61,.86,noise(vP.xz*.013));
+ float paving=max(step(.96,fract(vP.x*1.22)),step(.96,fract(vP.z*1.22)));
+ vec3 lot=mix(vec3(.506,.455,.394),vec3(.718,.644,.537),block);
+ lot=mix(lot,vec3(.225,.334,.148),green);
+ lot*=.87+.2*grain-.09*paving;
+ lot*=.66+.34*smoothstep(12.,22.,d);
+ float curb=smoothstep(20.5,20.8,d);
+ lot=mix(lot,vec3(.78,.705,.623),curb*.54);
+ float marking=smoothstep(25.71,25.97,d)*step(.58,fract((p.x+p.y)/6.));
+ vec3 c=mix(lot,vec3(.223,.231,.246)+marking*.32,street);
+ vec2 lightPos=(fract(cell*2.)-.5)*26.;
+ float spill=max(0.,1.-length(abs(lightPos)-vec2(9.,10.))*.131);
+ c*=.195+.805*uLight;
+ c+=uGlow*vec3(.69,.445,.246)*spill*spill*.7;
  gl_FragColor=vec4(air(c),1.);
 }`,
       }),
     ),
   )
-  const road = new Batch(),
-    lights = new Batch(),
-    tree = new Batch()
-  tree.cylinder([0, 4, 0], 0.19, 8, '#624332', 5)
-  for (let i = 0; i < 8; i++) {
-    const a = (i * Math.PI) / 4
-    tree.add(
-      new T.ConeGeometry(0.68, 4.3, 4),
-      [Math.sin(a) * 1.8, 8.3, Math.cos(a) * 1.8],
-      [1, 1, 1],
-      i % 2 ? '#40583d' : '#34472b',
-      [1.68 + 0.28 * Math.sin(i * 4), a, 0],
-    )
-  }
-  const palms = new T.InstancedMesh(tree.join(), colored(), 180),
-    obj = new T.Object3D()
-  let n = 0
-  for (let x = -1320; x < 1380; x += 15) {
-    const z = coast(x),
-      dz = coast(x + 15) - z,
-      rot = -Math.atan2(dz, 15),
-      len = Math.hypot(dz, 15) + 0.65
-    road.box([x + 7.5, 0.14, z + dz * 0.5 - 6], [len, 0.6, 13], '#d3bca3', rot)
-    road.box([x + 7.5, 0.07, z + dz * 0.5 - 23], [len + 0.6, 0.16, 19], '#4a4a50', rot)
-    road.box([x + 7.5, 0.16, z + dz * 0.5 - 23], [len + 0.1, 0.12, 1.2], '#797356', rot)
-    lights.box([x, 0.6, z - 0.5], [len, 0.12, 0.21], '#ffc278', rot)
-    lights.box([x + 6, 4.8, z - 11], [0.43, 0.4, 0.43], '#ffcb80')
-    road.box([x + 6, 2.4, z - 11], [0.12, 4.8, 0.12], '#31343f')
-    obj.position.set(x, 0, z - 6)
-    obj.rotation.y = rand() * 6
-    obj.scale.setScalar(0.7 + rand() * 0.54)
-    obj.updateMatrix()
-    palms.setMatrixAt(n++, obj.matrix)
-  }
+  world.add(boulevard(network, u), planting(network, tier, u))
+  const block = new Batch()
+  block.box([0, -0.018, 0], [1, 0.964, 1], '#ffffff')
+  block.box([0, 0.47, 0], [1.025, 0.012, 1.025], '#ffffff')
+  block.box([-0.07, 0.488, 0.058], [0.65, 0.024, 0.66], '#ffffff')
+  const obj = new T.Object3D()
   const count = tiers[tier].filler
   const blocks = new T.InstancedMesh(
-    new T.BoxGeometry(),
-    new T.ShaderMaterial({ vertexShader: fillerVertex, fragmentShader: fillerFragment, uniforms: u }),
+    block.join(),
+    new T.ShaderMaterial({
+      vertexShader: fillerVertex,
+      fragmentShader: fillerFragment,
+      uniforms: { ...u, focus: { value: focus } },
+    }),
     count,
   )
   let placed = 0
@@ -100,19 +90,14 @@ void main(){
       continue
     used.add(x * 10000 + z)
     const h = 12 + rand() ** 2 * 115 * Math.exp(-Math.abs(x - 170) / 810) * Math.exp(z / 740)
-    obj.position.set(x + rand() * 9, h * 0.5, z + rand() * 9)
-    obj.scale.set(19 + rand() * 19, h, 18 + rand() * 19)
+    obj.position.set(x + rand() * 3 - 1.5, h * 0.5, z + rand() * 3 - 1.5)
+    obj.scale.set(17 + rand() * 10, h, 18 + rand() * 9)
     obj.rotation.y = 0
     obj.updateMatrix()
     blocks.setMatrixAt(placed++, obj.matrix)
   }
   blocks.count = placed
-  world.add(
-    blocks,
-    palms,
-    new T.Mesh(road.join(), colored()),
-    new T.Mesh(lights.join(), new T.MeshBasicMaterial({ vertexColors: true, toneMapped: false })),
-  )
+  world.add(blocks)
   return world
 }
 function dhows() {
@@ -134,7 +119,9 @@ const sailors = [
   [980, 254],
 ]
 export default function Landscape({ u, tier }: { u: Sky; tier: Tier }) {
-  const land = useMemo(() => ground(u, tier), [u, tier])
+  const network = useMemo(roads, [])
+  const focus = useMemo(() => new T.Vector3(), [])
+  const land = useMemo(() => ground(u, tier, network, focus), [u, tier, network, focus])
   const boats = useMemo(dhows, [])
   const reflect = useMemo(() => new T.PerspectiveCamera(), [])
   const scratch = useMemo(
@@ -142,13 +129,8 @@ export default function Landscape({ u, tier }: { u: Sky; tier: Tier }) {
     [],
   )
   const sea = useRef<T.Mesh>(null!)
-  const bay = useMemo(() => {
-    const surface = new T.Shape()
-    surface.moveTo(-2900, -5100)
-    for (let x = -2900; x <= 2900; x += 16) surface.lineTo(x, -shore(city.coast, x) + 1)
-    surface.lineTo(2900, -5100)
-    return new T.ShapeGeometry(surface).rotateX(-Math.PI / 2)
-  }, [])
+  const bay = useMemo(() => gulf(tier), [tier])
+  const wind = useMemo(windTexture, [])
   const target = useMemo(() => {
     const size = tiers[tier].reflection || 256
     return new T.WebGLRenderTarget(size, Math.round(size * 0.62), { depthBuffer: true })
@@ -156,15 +138,18 @@ export default function Landscape({ u, tier }: { u: Sky; tier: Tier }) {
   const waterUniforms = useMemo(
     () => ({
       ...u,
-      mirror: { value: 1 },
+      mirror: { value: 0 },
+      wind: { value: wind },
       reflection: { value: target.texture },
       resolution: { value: scratch.size },
     }),
-    [u, target, scratch],
+    [u, target, scratch, wind],
   )
   useEffect(() => () => disposeTree(land), [land])
   useEffect(() => () => disposeTree(boats), [boats])
   useEffect(() => () => target.dispose(), [target])
+  useEffect(() => () => wind.dispose(), [wind])
+  useEffect(() => () => bay.dispose(), [bay])
   const frame = useRef(0)
   useFrame(({ camera, scene, gl }) => {
     const { m, dir, size } = scratch
@@ -179,9 +164,20 @@ export default function Landscape({ u, tier }: { u: Sky; tier: Tier }) {
     boats.instanceMatrix.needsUpdate = true
     gl.getDrawingBufferSize(size)
     const v = read().view
+    const b = byId(v.id)
+    if (b)
+      focus.set(
+        b.mapPosition[0],
+        b.towers[0].model === 'katara'
+          ? 165
+          : b.towers[0].params.w + Math.abs(b.towers[0].offset[0]) + 21,
+        b.mapPosition[2],
+      )
+    else focus.set(0, 0, 0)
     if (
       v.floor != null ||
-      camera.position.z < 50 ||
+      (camera.position.z < -200 && camera.getWorldDirection(dir).z < 0) ||
+      (read().arrival !== null && camera.position.y < 9 && camera.getWorldDirection(dir).z < -0.77) ||
       camera.position.y > 420 ||
       tier === 'low' ||
       camera.position.y < 0
@@ -192,11 +188,12 @@ export default function Landscape({ u, tier }: { u: Sky; tier: Tier }) {
     const update =
       waterUniforms.mirror.value === 0 ||
       !!read().trip ||
+      read().reduce ||
       frame.current++ % (tier === 'high' ? 2 : 3) === 0
     waterUniforms.mirror.value = 1
     if (!update) return
     reflect.copy(camera as T.PerspectiveCamera, false)
-    reflect.position.y *= -1
+    reflect.position.y = -reflect.position.y - 0.36
     camera.getWorldDirection(dir)
     dir.y *= -1
     reflect.lookAt(dir.add(reflect.position))
@@ -224,9 +221,10 @@ export default function Landscape({ u, tier }: { u: Sky; tier: Tier }) {
         />
       </mesh>
       <mesh ref={sea} geometry={bay} position-y={-0.18}>
-        <shaderMaterial vertexShader={vertex} fragmentShader={water} uniforms={waterUniforms} />
+        <shaderMaterial vertexShader={waveVertex} fragmentShader={water} uniforms={waterUniforms} />
       </mesh>
       <primitive object={land} />
+      <Traffic roads={network} u={u} tier={tier} />
       <primitive object={boats} />
     </>
   )

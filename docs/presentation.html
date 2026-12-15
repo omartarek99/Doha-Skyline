@@ -52,13 +52,20 @@
 </header>
 <main>
  <div class="screen">
-  <div class="monitor"><video controls playsinline preload="metadata" aria-label="Doha Skyline silent walkthrough" poster="frames/hero.webp" src="film/city.mp4"></video></div>
+  <div class="monitor"><video controls playsinline preload="metadata" aria-label="Doha Skyline silent walkthrough" poster="frames/lusail.webp" src="film/katara-entry.mp4"></video></div>
   <div>
    <small>Doha, Qatar</small>
    <h1>Screening room</h1>
-   <p>Explore thirteen landmarks, from the Corniche to Lusail, in English and Arabic.</p>
+   <p>Follow the waterfront traffic into two towers. Each visit ends in an illustrated entrance hall.</p>
    <div class="choices">
-    <button data-src="city" aria-pressed="true"><span>01</span>The waterfront film</button>
+    <button data-src="katara-entry" aria-pressed="true"><span>01</span>Katara Towers at night</button>
+    <button data-src="doha-entry"><span>02</span>Doha Tower at golden hour</button>
+   </div>
+   <div class="download"><a href="film/katara-entry.mp4" download>Save Katara</a><a href="film/doha-entry.mp4" download>Save Doha Tower</a></div>
+   <details style="margin-top:24px"><summary style="cursor:pointer">Archive of the earlier tour</summary>
+   <p>These older clips show the previous models, controls and floors.</p>
+   <div class="choices">
+    <button data-src="city"><span>01</span>The waterfront film</button>
     <button data-src="torch"><span>02</span>The Torch at blue hour</button>
     <button data-src="tornado"><span>03</span>The Tornado Tower orbit</button>
     <button data-src="lift"><span>04</span>Ride to the revolving restaurant</button>
@@ -66,16 +73,17 @@
     <button data-src="portrait"><span>06</span>Katara on a phone-sized screen</button>
    </div>
    <div class="download"><a href="film/city.mp4" download>Save film in 1080p</a><a href="film/city-4k.mp4" download>Save in 4K</a></div>
+   </details>
   </div>
  </div>
  <section id="review">
   <small>Technical review</small>
   <h2>What the local build delivers</h2>
   <div class="facts">
-   <div><p>The opening illustration loads separately from the interactive 3D scene. Site geometry, façade patterns, furnishings and lighting are generated locally. Each space has a parallel list or floor plan.</p>
+   <div><p>The opening illustration loads separately from the interactive 3D scene. Site geometry, façade patterns, furnishings and lighting are generated locally. The new arrivals use moving vehicles, sliding doors and separate entrance halls.</p>
    <p>The table compares project targets with a local Chrome sample at 1280 × 800 on Intel UHD Graphics 630. Readiness records the WebGL signal. The call and triangle counts cover the main pass. Reflection and shadow passes add work. The full device and frame-time review is still open.</p></div>
    <table><thead><tr><th>Measure</th><th>Target</th><th>Observed</th></tr></thead>
-    <tbody><tr><td>Initial JavaScript, gzip</td><td>≤ 220 KiB</td><td>133 KiB</td></tr>
+    <tbody><tr><td>Initial JavaScript, gzip</td><td>≤ 220 KiB</td><td>135 KiB</td></tr>
     <tr><td>Local WebGL readiness</td><td>≤ 3 s</td><td id="ready">See measurements</td></tr>
     <tr><td>Main draw calls</td><td>≤ 160</td><td id="calls">See measurements</td></tr>
     <tr><td>Visible triangles</td><td>≤ 1.2 M</td><td id="tris">See measurements</td></tr></tbody>

@@ -1,6 +1,10 @@
 import type { Tower } from '../data/schemas'
+import { architecture } from './architecture'
+import type { ShellData } from './architecture/assembly'
+export type { ShellData } from './architecture/assembly'
 import { edge, elevation, profile, type Point } from './shape'
-export function shell(t: Tower, segments: number, steps: number) {
+export function shell(t: Tower, segments: number, steps: number): ShellData {
+  if (t.model) return architecture(t, steps <= 25 ? 0 : segments <= 24 ? 1 : 2)
   const { height } = t.params
   const heights = new Set(Array.from({ length: steps + 1 }, (_, i) => i / steps))
   const breaks: Record<string, number[]> = {
@@ -37,27 +41,29 @@ export function shell(t: Tower, segments: number, steps: number) {
   return { position: new Float32Array(pos), uv: new Float32Array(uv), index: new Uint32Array(index) }
 }
 export const distantShell = (t: Tower) => shell(t, 24, 25)
-export type ShellData = ReturnType<typeof shell>
 export function slabOutline(t: Tower, level: number) {
   const y = elevation(t, level)
   const ring: Point[] = []
   for (let i = 0; i < 48; i++) ring.push(edge(t, Math.max(0, y / t.params.height), i / 48, 0.985))
   return ring
 }
+// Neighbouring coast samples have unequal spacing. A shared tangent with
+// respect to world X keeps the offset traffic lanes continuous at each knot.
 export function shore(curve: number[][], x: number) {
   let i = 1
   while (i < curve.length - 1 && curve[i][0] < x) i++
   const a = curve[i - 1],
     b = curve[i]
-  const a0 = curve[Math.max(0, i - 2)],
-    b1 = curve[Math.min(curve.length - 1, i + 1)]
-  const t = (x - a[0]) / (b[0] - a[0]),
-    s = t * t
+  const tangent = (k: number) => {
+    const left = curve[Math.max(0, k - 1)]
+    const right = curve[Math.min(curve.length - 1, k + 1)]
+    return (right[1] - left[1]) / (right[0] - left[0])
+  }
+  const d = b[0] - a[0],
+    t = (x - a[0]) / d
   return (
-    0.5 *
-    (2 * a[1] +
-      (-a0[1] + b[1]) * t +
-      (2 * a0[1] - 5 * a[1] + 4 * b[1] - b1[1]) * s +
-      (-a0[1] + 3 * a[1] - 3 * b[1] + b1[1]) * s * t)
+    a[1] +
+    (b[1] - a[1]) * t * t * (3 - 2 * t) +
+    d * t * (1 - t) * ((1 - t) * tangent(i - 1) - t * tangent(i))
   )
 }

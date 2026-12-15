@@ -46,8 +46,8 @@ export function level(n: number, c: ReturnType<typeof useText>['c']) {
 export function Silhouette({ b, lines = false }: { b: Site; lines?: boolean }) {
   const height = b.facts.heightM,
     w = Math.max(
-      ...b.towers.map(
-        (t) => t.params.w + Math.abs(t.offset[0]) + (t.archetype === 'twin-crescent-swords' ? 50 : 4),
+      ...b.towers.map((t) =>
+        t.model === 'katara' ? 126 : t.model === 'trade' ? 32 : t.params.w + Math.abs(t.offset[0]) + 4,
       ),
     )
   return (
@@ -118,7 +118,7 @@ export function Arrows({
   )
 }
 export function SiteButton({ b }: { b: Site }) {
-  const { l, c } = useText()
+  const { l } = useText()
   return (
     <button
       className="site-row"
@@ -130,9 +130,6 @@ export function SiteButton({ b }: { b: Site }) {
     >
       <Silhouette b={b} />
       <span>{b.name[l]}</span>
-      <small>
-        {b.facts.heightM} {c.meter}
-      </small>
     </button>
   )
 }

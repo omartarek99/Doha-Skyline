@@ -7,9 +7,6 @@
   }
 }
 @media (max-width: 1200px) {
-  .cards button {
-    flex-basis: calc((100% - 36px) / 4);
-  }
   .header nav {
     margin: 0;
   }
@@ -38,9 +35,6 @@
   .hamburger {
     display: flex;
   }
-  .cards button {
-    flex-basis: calc((100% - 24px) / 3);
-  }
   .highlight,
   .drag {
     display: none;
@@ -65,9 +59,6 @@
   }
   .hero h1 {
     font-size: clamp(80px, 12vw, 116px);
-  }
-  .timeline > div {
-    width: 26vw;
   }
 }
 @media (max-width: 850px) {
@@ -159,15 +150,6 @@
   }
   .chapter.last .hero-actions .film {
     display: none;
-  }
-  .carousel {
-    bottom: 105px;
-    gap: 6px;
-    left: 14px;
-    right: 14px;
-  }
-  .cards button {
-    flex-basis: calc((100% - 12px) / 2);
   }
   .building-info {
     inset: auto var(--gutter) 94px;
@@ -378,15 +360,6 @@
     height: 18px;
     width: 18px;
   }
-  .timeline {
-    gap: 10px;
-    inset-inline-start: 52%;
-    font-size: 11px;
-  }
-  .timeline > div {
-    width: 30vw;
-    gap: 4px;
-  }
   .directory {
     grid-template-columns: 1fr;
     gap: 6px;
@@ -397,9 +370,6 @@
   }
   .site-row .silhouette {
     height: 40px;
-  }
-  .site-row small {
-    font-size: 11px;
   }
   .sheet > div {
     padding: 22px;
@@ -471,23 +441,9 @@
   }
 }
 @media (max-width: 620px) {
-  .cards button {
-    flex-basis: 100%;
-    padding: 12px 15px;
-    min-height: 84px;
-  }
-  .timeline small {
-    display: none;
-  }
   .scroll-hint span,
   .review {
     display: none;
-  }
-  .timeline {
-    inset-inline-start: 46%;
-  }
-  .timeline > div {
-    width: 38vw;
   }
   .hero .hero-actions {
     gap: 18px;
@@ -610,13 +566,6 @@
   }
   .chapter.last .hero-actions {
     display: none;
-  }
-  .cards button {
-    min-height: 70px;
-    padding: 6px;
-  }
-  .carousel {
-    bottom: 64px;
   }
 }
 @media (max-width: 360px) {

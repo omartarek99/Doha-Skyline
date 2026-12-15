@@ -36,7 +36,8 @@ it('holds the silhouette of every tower and builds deterministic meshes', () => 
   expect(samples).toMatchSnapshot()
 })
 it('ranks bilingual destinations, partial names and typos', () => {
-  const list = index('en')
+  expect(index('en').every((r) => r.view.floor == null)).toBe(true)
+  const list = index('en', true)
   expect(search(list, 'revolving restaurant')[0].view).toEqual(building('torch', 0, 47, 'revolving'))
   expect(search(list, 'Waldorf suite')[0].view.id).toBe('waldorf')
   expect(search(list, 'تورنا')[0].view.id).toBe('tornado')

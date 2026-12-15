@@ -28,25 +28,26 @@ try {
     })
     const page = await ctx.newPage()
     const video = page.video()
-    const route = city
-      ? '/'
-      : job === 'arabic'
-        ? '/ar/b/doha-tower'
-        : job === 'tornado'
-          ? '/b/tornado?t=blue'
-          : portrait
-            ? '/b/katara-towers'
-            : '/b/torch?t=blue'
+    const route =
+      job === 'katara-entry'
+        ? '/b/katara-towers?t=night'
+        : job === 'doha-entry'
+          ? '/b/doha-tower?t=golden'
+          : city
+            ? '/'
+            : job === 'arabic'
+              ? '/ar/b/doha-tower'
+              : job === 'tornado'
+                ? '/b/tornado?t=blue'
+                : portrait
+                  ? '/b/katara-towers'
+                  : '/b/torch?t=blue'
     const start = performance.now()
     await page.goto(origin + route, { waitUntil: 'domcontentloaded' })
     await page.waitForSelector('main[data-ready="webgl"]', { timeout: 45000 })
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(2000)
     const at = (performance.now() - start) / 1000
-    const press = async (key, ms = 1300) => {
-      await page.keyboard.press(key)
-      await page.waitForTimeout(ms)
-    }
     const click = async (sel, ms = 1300) => {
       await page.locator(sel).first().click()
       await page.mouse.move(4, 4)
@@ -57,24 +58,12 @@ try {
       await click('.film', 1000)
       await page.locator('.hero .film').filter({ hasText: 'Replay film' }).waitFor({ timeout: 115000 })
       await page.waitForTimeout(1200)
-    } else if (job === 'arabic' || portrait) {
-      await click('.building-info .secondary', 1700)
-      await click('.elevator button:nth-child(3)', 3200)
-      await click('.rooms button:first-child', 3000)
-      await click('.room-nav button.secondary', 2250)
-      await press('Escape', 800)
-      await press('v', 3000)
-    } else if (job === 'lift') {
-      await click('.building-info .primary', 3200)
-      await press('e')
-      await page.locator('.elevator button').filter({ hasText: '47' }).first().click()
-      await page.waitForTimeout(4100)
-      await click('.rooms button:first-child', 5000)
-      await press('v', 3400)
+    } else if (job === 'arabic' || portrait || job.endsWith('-entry')) {
+      await page.waitForTimeout(1100)
+      await click('.arrival-action', 16600)
     } else {
-      await click('.view-modes button:nth-child(2)', 9700)
-      await click('.view-modes button:nth-child(3)', 2600)
-      await click('.view-modes button:nth-child(4)', 2600)
+      await click('.view-modes button:nth-child(2)', 12000)
+      await click('.view-modes button:first-child', 2700)
     }
     const end = (performance.now() - start) / 1000
     await ctx.close()

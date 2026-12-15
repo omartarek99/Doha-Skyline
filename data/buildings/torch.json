@@ -38,8 +38,8 @@
       "archetype": "torch-spire",
       "params": {
         "height": 300,
-        "w": 28,
-        "d": 28,
+        "w": 30,
+        "d": 30,
         "sign": 1
       },
       "offset": [
@@ -51,15 +51,25 @@
       "floorCount": 51,
       "floorToFloor": 4.98,
       "groundHeight": 7,
-      "override": null
+      "override": null,
+      "model": "aspire"
     }
   ],
   "nightSignature": {
     "type": "flame",
-    "color": "#ff7433"
+    "color": "#4ebfff"
   },
   "dayLook": {
-    "facadeTint": "#715f59"
+    "facadeTint": "#314654",
+    "goldenTint": "#374052",
+    "blueTint": "#132645",
+    "nightTint": "#0c1c37",
+    "cladding": [
+      "#757278",
+      "#765e51",
+      "#456496",
+      "#24538b"
+    ]
   },
   "program": {
     "template": "torch-hotel",
@@ -72,8 +82,8 @@
   },
   "interiorTheme": "torch",
   "hero": {
-    "angle": 0.18,
+    "angle": 0.27,
     "sweep": 2.9,
-    "focus": 0.87
+    "focus": 0.81
   }
 }

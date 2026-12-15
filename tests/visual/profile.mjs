@@ -19,8 +19,9 @@ try {
   for (const route of [
     '/b/doha-tower',
     '/b/katara-towers?t=blue',
-    '/b/tornado/30',
-    '/b/torch/47?room=revolving',
+    '/b/burj-al-mana?t=day',
+    '/b/torch?t=golden',
+    '/?t=night',
   ]) {
     await page.goto(origin + route + (route.includes('?') ? '&' : '?') + 'metrics=1', {
       waitUntil: 'domcontentloaded',

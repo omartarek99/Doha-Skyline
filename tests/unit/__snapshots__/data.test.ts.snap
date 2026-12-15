@@ -2,23 +2,23 @@
 
 exports[`holds the silhouette of every tower and builds deterministic meshes 1`] = `
 [
-  "cc92a9c7ab0d45e0",
-  "9efda68f1eb3f80d",
-  "00e2566b33769879",
-  "5c24b43f188103fe",
-  "a94a882b736b2c1a",
+  "466ab92b74c3b37f",
+  "25c00c573c414374",
+  "dbb4f7078701d4ef",
+  "6cc703a2184f0349",
+  "2869a16a3da229dd",
   "607e8b8f6cc01164",
   "cb43137b7d33c618",
   "807a5c3fc574cff0",
   "1d8ecf95c533dd02",
   "b9c5a5c085d06e9d",
-  "3e7dd3a97a588b0f",
-  "cb1164f90b378171",
-  "a8cd773ef9f10c78",
+  "e566ff11c36d7d03",
+  "2cefb00123de19f0",
+  "7494ee170b99d761",
   "ff77d3530f4d470f",
   "726250fd223d4e8f",
   "9b6ca27357c2fc9a",
   "aa3c13d364e337c7",
-  "0e3d27e771feb53c",
+  "f93026a5222a9775",
 ]
 `;
