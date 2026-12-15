@@ -1,0 +1,79 @@
+{
+  "id": "wtc",
+  "name": {
+    "en": "World Trade Center Doha",
+    "ar": "مركز التجارة العالمي الدوحة"
+  },
+  "district": "west-bay",
+  "geo": null,
+  "mapPosition": [
+    -88,
+    0,
+    -195
+  ],
+  "verified": false,
+  "facts": {
+    "heightM": 241,
+    "floors": 50,
+    "architect": null,
+    "uses": [
+      "office"
+    ],
+    "highlights": [
+      {
+        "en": "Three volumes step up from the podium. A line of blue light traces the highest edges after sunset.",
+        "ar": "تتدرّج كتله الثلاث من المنصة نحو السماء، وترسم الإضاءة الزرقاء حدوده العليا بعد الغروب."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "I Love Qatar",
+      "url": "https://www.iloveqatar.net/guide/places/iconic-skyscrapers-tallest-buildings-landmarks-skyline-doha"
+    }
+  ],
+  "towers": [
+    {
+      "id": "main",
+      "archetype": "stacked-volumes",
+      "params": {
+        "height": 241,
+        "w": 27,
+        "d": 22,
+        "sign": 1
+      },
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "floorCount": 50,
+      "floorToFloor": 4.511,
+      "groundHeight": 7,
+      "override": null
+    }
+  ],
+  "nightSignature": {
+    "type": "edge",
+    "color": "#429fff"
+  },
+  "dayLook": {
+    "facadeTint": "#305685"
+  },
+  "program": {
+    "template": "office-corporate",
+    "stops": {
+      "0": "atrium",
+      "8": "office",
+      "34": "sky",
+      "49": "executive"
+    }
+  },
+  "interiorTheme": "cool",
+  "hero": {
+    "angle": 0.32,
+    "sweep": 1.45,
+    "focus": 0.6
+  }
+}

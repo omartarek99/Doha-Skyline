@@ -1,0 +1,86 @@
+{
+  "id": "doha-tower",
+  "name": {
+    "en": "Doha Tower",
+    "ar": "برج الدوحة"
+  },
+  "district": "corniche",
+  "geo": {
+    "lat": 25.31753,
+    "lng": 51.52831
+  },
+  "mapPosition": [
+    0,
+    0,
+    0
+  ],
+  "verified": false,
+  "facts": {
+    "heightM": 238,
+    "floors": null,
+    "architect": "Jean Nouvel",
+    "uses": [
+      "office"
+    ],
+    "highlights": [
+      {
+        "en": "Jean Nouvel’s rounded tower wears a second skin of patterned metal. At dusk, light turns the silver lattice to amber.",
+        "ar": "تكسو برج جان نوفيل المستدير طبقة معدنية مستوحاة من المشربية، يتبدّل لونها من الفضي إلى الكهرماني عند الغروب."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "I Love Qatar",
+      "url": "https://www.iloveqatar.net/guide/places/iconic-skyscrapers-tallest-buildings-landmarks-skyline-doha"
+    },
+    {
+      "label": "Location reference",
+      "url": "https://en.wikipedia.org/wiki/Doha_Tower"
+    }
+  ],
+  "towers": [
+    {
+      "id": "main",
+      "archetype": "cylinder-mashrabiya",
+      "params": {
+        "height": 238,
+        "w": 26,
+        "d": 26,
+        "sign": 1
+      },
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "floorCount": 46,
+      "floorToFloor": 4.556,
+      "groundHeight": 7,
+      "override": null
+    }
+  ],
+  "nightSignature": {
+    "type": "lattice",
+    "color": "#ff8a3d"
+  },
+  "dayLook": {
+    "facadeTint": "#637584"
+  },
+  "program": {
+    "template": "office-corporate",
+    "stops": {
+      "0": "atrium",
+      "12": "office",
+      "28": "meeting",
+      "44": "executive"
+    }
+  },
+  "interiorTheme": "sand",
+  "hero": {
+    "angle": 0.18,
+    "sweep": 1.45,
+    "focus": 0.71
+  }
+}

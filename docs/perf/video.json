@@ -1,0 +1,37 @@
+{
+  "city": {
+    "width": 1920,
+    "height": 1080,
+    "duration": 60
+  },
+  "torch": {
+    "width": 1920,
+    "height": 1080,
+    "duration": 15.72
+  },
+  "tornado": {
+    "width": 1920,
+    "height": 1080,
+    "duration": 15.64
+  },
+  "lift": {
+    "width": 1920,
+    "height": 1080,
+    "duration": 18.56
+  },
+  "arabic": {
+    "width": 1920,
+    "height": 1080,
+    "duration": 15.16
+  },
+  "portrait": {
+    "width": 390,
+    "height": 844,
+    "duration": 14.92
+  },
+  "city-4k": {
+    "width": 3840,
+    "height": 2160,
+    "duration": 59.96
+  }
+}

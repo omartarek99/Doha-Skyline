@@ -1,0 +1,86 @@
+{
+  "id": "qe-tower-7",
+  "name": {
+    "en": "QatarEnergy Tower 7",
+    "ar": "برج قطر للطاقة ٧"
+  },
+  "district": "west-bay",
+  "geo": {
+    "lat": 25.3167,
+    "lng": 51.51897
+  },
+  "mapPosition": [
+    215,
+    0,
+    -249
+  ],
+  "verified": false,
+  "facts": {
+    "heightM": 222.07,
+    "floors": 47,
+    "architect": null,
+    "uses": [
+      "office"
+    ],
+    "highlights": [
+      {
+        "en": "The tallest member of a group of ten. Slender vertical fins frame the windows above the sky lobby.",
+        "ar": "أعلى أبراج مجمّع يضمّ عشرة أبراج. تحيط دعامات نحيلة بنوافذه فوق الردهة العلوية."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "I Love Qatar",
+      "url": "https://www.iloveqatar.net/guide/places/iconic-skyscrapers-tallest-buildings-landmarks-skyline-doha"
+    },
+    {
+      "label": "Location reference",
+      "url": "https://en.wikipedia.org/wiki/Qatar_Petroleum_District"
+    }
+  ],
+  "towers": [
+    {
+      "id": "main",
+      "archetype": "corporate-tower",
+      "params": {
+        "height": 222.07,
+        "w": 25,
+        "d": 22,
+        "sign": 1
+      },
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "floorCount": 47,
+      "floorToFloor": 4.411,
+      "groundHeight": 7,
+      "override": null
+    }
+  ],
+  "nightSignature": {
+    "type": "stripe",
+    "color": "#c0deff"
+  },
+  "dayLook": {
+    "facadeTint": "#41617a"
+  },
+  "program": {
+    "template": "office-corporate",
+    "stops": {
+      "0": "lobby",
+      "16": "office",
+      "35": "sky",
+      "46": "boardroom"
+    }
+  },
+  "interiorTheme": "sand",
+  "hero": {
+    "angle": -0.25,
+    "sweep": 1.45,
+    "focus": 0.6
+  }
+}

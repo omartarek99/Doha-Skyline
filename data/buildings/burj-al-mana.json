@@ -1,0 +1,86 @@
+{
+  "id": "burj-al-mana",
+  "name": {
+    "en": "Burj Al Mana",
+    "ar": "برج المانع"
+  },
+  "district": "corniche",
+  "geo": {
+    "lat": 25.31389,
+    "lng": 51.52124
+  },
+  "mapPosition": [
+    -168,
+    0,
+    -74
+  ],
+  "verified": false,
+  "facts": {
+    "heightM": 247,
+    "floors": null,
+    "architect": null,
+    "uses": [
+      "mixed"
+    ],
+    "highlights": [
+      {
+        "en": "A fine geometric rhythm connects the shops at street level to offices and residences high above the Corniche.",
+        "ar": "يمتدّ إيقاع النقوش الهندسية من متاجر الشارع إلى المكاتب والمساكن المطلة على الكورنيش."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "I Love Qatar",
+      "url": "https://www.iloveqatar.net/guide/places/iconic-skyscrapers-tallest-buildings-landmarks-skyline-doha"
+    },
+    {
+      "label": "Location reference",
+      "url": "https://en.wikipedia.org/wiki/Al_Mana_Tower"
+    }
+  ],
+  "towers": [
+    {
+      "id": "main",
+      "archetype": "pattern-slab",
+      "params": {
+        "height": 247,
+        "w": 29,
+        "d": 21,
+        "sign": 1
+      },
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "floorCount": 57,
+      "floorToFloor": 4.059,
+      "groundHeight": 7,
+      "override": null
+    }
+  ],
+  "nightSignature": {
+    "type": "zigzag",
+    "color": "#ffbe76"
+  },
+  "dayLook": {
+    "facadeTint": "#51798b"
+  },
+  "program": {
+    "template": "office-retail-mixed",
+    "stops": {
+      "0": "retail",
+      "11": "office",
+      "39": "apartment",
+      "55": "majlis"
+    }
+  },
+  "interiorTheme": "sand",
+  "hero": {
+    "angle": -0.25,
+    "sweep": 1.45,
+    "focus": 0.6
+  }
+}

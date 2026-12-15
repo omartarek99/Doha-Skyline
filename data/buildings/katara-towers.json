@@ -1,0 +1,99 @@
+{
+  "id": "katara-towers",
+  "name": {
+    "en": "Katara Towers",
+    "ar": "برجا كتارا"
+  },
+  "district": "lusail",
+  "geo": null,
+  "mapPosition": [
+    817,
+    0,
+    66
+  ],
+  "verified": false,
+  "facts": {
+    "heightM": 211,
+    "floors": null,
+    "architect": null,
+    "uses": [
+      "hotel"
+    ],
+    "highlights": [
+      {
+        "en": "Two curved hotel towers frame the marina. Their sweeping profiles recall the crossed swords of Qatar’s emblem.",
+        "ar": "يحتضن البرجان مرسى لوسيل بانحناءتين تستلهمان السيفين المتقاطعين في شعار قطر."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "I Love Qatar",
+      "url": "https://www.iloveqatar.net/guide/places/iconic-skyscrapers-tallest-buildings-landmarks-skyline-doha"
+    }
+  ],
+  "towers": [
+    {
+      "id": "main",
+      "archetype": "twin-crescent-swords",
+      "params": {
+        "height": 211,
+        "w": 29,
+        "d": 23,
+        "sign": -1
+      },
+      "offset": [
+        -36,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "floorCount": 39,
+      "floorToFloor": 5.041,
+      "groundHeight": 7,
+      "override": null
+    },
+    {
+      "id": "b",
+      "archetype": "twin-crescent-swords",
+      "params": {
+        "height": 211,
+        "w": 29,
+        "d": 23,
+        "sign": 1
+      },
+      "offset": [
+        36,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "floorCount": 39,
+      "floorToFloor": 5.041,
+      "groundHeight": 7,
+      "override": null
+    }
+  ],
+  "nightSignature": {
+    "type": "rib",
+    "color": "#ffc772"
+  },
+  "dayLook": {
+    "facadeTint": "#927558"
+  },
+  "program": {
+    "template": "hotel-tower",
+    "stops": {
+      "0": "grand",
+      "3": "spa",
+      "24": "suite",
+      "38": "bar"
+    }
+  },
+  "interiorTheme": "gulf",
+  "hero": {
+    "angle": 0.32,
+    "sweep": 1.45,
+    "focus": 0.6
+  }
+}

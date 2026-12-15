@@ -1,0 +1,642 @@
+@media (min-aspect-ratio: 19/10) {
+  .cover {
+    width: 100%;
+    height: 101%;
+    aspect-ratio: auto;
+    top: 6%;
+  }
+}
+@media (max-width: 1200px) {
+  .cards button {
+    flex-basis: calc((100% - 36px) / 4);
+  }
+  .header nav {
+    margin: 0;
+  }
+  .tools {
+    gap: 9px;
+  }
+  .highlight {
+    width: 208px;
+    padding: 16px;
+  }
+  .building-info {
+    max-width: 36vw;
+  }
+  .building-info h1 {
+    font-size: 5.1vw;
+  }
+  .view-modes button {
+    padding: 10px 12px;
+  }
+}
+@media (max-width: 1040px) {
+  .header nav,
+  .settings.icon {
+    display: none;
+  }
+  .hamburger {
+    display: flex;
+  }
+  .cards button {
+    flex-basis: calc((100% - 24px) / 3);
+  }
+  .highlight,
+  .drag {
+    display: none;
+  }
+  .view-modes {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+  .building-info {
+    max-width: 43vw;
+  }
+  .directory {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  [dir='rtl'] .view-modes {
+    right: auto;
+    left: 0;
+  }
+  .cover {
+    left: 40%;
+  }
+  .hero h1 {
+    font-size: clamp(80px, 12vw, 116px);
+  }
+  .timeline > div {
+    width: 26vw;
+  }
+}
+@media (max-width: 850px) {
+  .header nav,
+  .tools > i,
+  .tools .lang,
+  .media > i,
+  .media span {
+    display: none;
+  }
+  .building-info .hero-actions {
+    gap: 6px;
+  }
+  .building-info .secondary,
+  .building-info .primary {
+    padding-inline: 12px;
+  }
+  .cover {
+    left: 37%;
+  }
+  .hero {
+    inset-inline-start: 5vw;
+  }
+  .hero-actions {
+    gap: 16px;
+  }
+  .city .shade {
+    background:
+      linear-gradient(90deg, #071326b5, transparent 65%),
+      linear-gradient(#07132880, transparent 22%, transparent 65%, #040d1adb);
+  }
+}
+@media (max-width: 930px) and (orientation: portrait) {
+  .hero {
+    inset-inline-start: var(--intro);
+    top: calc(var(--bar) + 4vh);
+    transform: none;
+    width: calc(100% - 2 * var(--intro));
+    max-width: none;
+  }
+  .hero h1 {
+    font-size: clamp(72px, min(17.5vw, 10.8vh), 124px);
+    margin: 22px 0 25px;
+    line-height: 0.78;
+  }
+  .hero p {
+    font-size: 16px;
+  }
+  .hero-actions {
+    margin-top: 22px;
+    gap: 20px;
+  }
+  .cover {
+    left: 50%;
+    transform: translateX(-65%);
+    width: max(121vw, 105vh);
+    top: 38%;
+    height: 59%;
+  }
+  .cover picture {
+    mask-image: linear-gradient(transparent, #111 20%, #111 78%, transparent);
+  }
+  .poster {
+    background: linear-gradient(171deg, #0b172a, #243957 42%, #070e1c 91%);
+  }
+  .city .shade {
+    background:
+      linear-gradient(180deg, #050d1e61, transparent 68%, #050c19c9 100%),
+      linear-gradient(100deg, #07132566, transparent 65%);
+  }
+  .point:nth-child(n + 4) {
+    display: none;
+  }
+  .point:nth-child(3) {
+    left: 83% !important;
+  }
+  .point:nth-child(3) span {
+    inset-inline-end: 0;
+  }
+  .chapter h1 {
+    font-size: clamp(45px, 11vw, 80px);
+    line-height: 0.95;
+  }
+  .chapter p {
+    max-width: 25em;
+  }
+  .hero.chapter .hero-actions {
+    margin-top: 16px;
+  }
+  .chapter.last .hero-actions .film {
+    display: none;
+  }
+  .carousel {
+    bottom: 105px;
+    gap: 6px;
+    left: 14px;
+    right: 14px;
+  }
+  .cards button {
+    flex-basis: calc((100% - 12px) / 2);
+  }
+  .building-info {
+    inset: auto var(--gutter) 94px;
+    max-width: none;
+    transform: none;
+  }
+  .building-info h1 {
+    font-size: clamp(38px, 6.5vw, 58px);
+    margin: 12px 0;
+  }
+  .building-info p {
+    width: 100%;
+    max-width: 54ch;
+    font-size: 14px;
+  }
+  .building-info .hero-actions {
+    margin-top: 16px;
+    gap: 12px;
+  }
+  .facts {
+    margin: 16px 0;
+    gap: 18px;
+  }
+  .building .shade {
+    background: linear-gradient(
+      #040c1bce,
+      transparent 25%,
+      transparent 34%,
+      #071125bd 57%,
+      #071125ed 77%,
+      #060f21
+    );
+  }
+  .building.interior .shade {
+    background: linear-gradient(#040c1bc9, transparent 20%, transparent 75%, #060f21);
+  }
+  .building-bar {
+    bottom: 24px;
+  }
+  .view-modes button span,
+  .look {
+    display: none;
+  }
+  .view-modes button {
+    width: 42px;
+    padding: 0;
+  }
+  .crumbs {
+    white-space: nowrap;
+    max-width: 90vw;
+    overflow: auto;
+    scrollbar-width: none;
+    gap: 4px;
+  }
+  .crumbs button {
+    max-width: 44vw;
+    display: block;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .crumbs span {
+    display: none;
+  }
+  [dir='rtl'] .hero h1 {
+    font-size: min(14vw, 9vh);
+    margin: 8px 0;
+  }
+  [dir='rtl'] .city .shade {
+    background: linear-gradient(#050c1a51, transparent 68%, #071125d5);
+  }
+  [dir='rtl'] .building-info h1 {
+    font-size: clamp(27px, 6vw, 44px);
+    line-height: 1.25;
+  }
+  .room-panel {
+    position: absolute;
+    top: auto;
+    bottom: 12px;
+    transform: none;
+    inset-inline: 14px;
+    max-height: 68dvh;
+    width: auto;
+    display: block;
+    padding: 16px 22px 20px;
+    border-radius: 26px;
+    background: #08142ae8;
+  }
+  .room-panel h1 {
+    font-size: 36px;
+    margin: 2px 0 6px;
+  }
+  .room-panel.snap1 {
+    max-height: 38dvh;
+  }
+  .room-panel.snap0 {
+    max-height: 96px;
+    overflow: hidden;
+  }
+  .room-panel .rooms {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 12px;
+    margin-top: 10px;
+  }
+  .room-panel .rooms button {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .room-panel .rooms svg {
+    display: none;
+  }
+  .snap {
+    display: flex;
+    position: absolute;
+    inset-inline-end: 18px;
+    top: 18px;
+    border-radius: 30px;
+    background: var(--light);
+    width: 36px;
+    height: 36px;
+  }
+  .snap2 .snap svg {
+    transform: rotate(180deg);
+  }
+  .in-tools {
+    top: 24%;
+  }
+}
+@media (max-width: 760px) {
+  .header {
+    gap: 8px;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .brand > svg {
+    width: 31px;
+    height: 31px;
+  }
+  .brand span {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+  }
+  .tools {
+    gap: 3px;
+  }
+  .tools .icon {
+    width: 39px;
+  }
+  .header .pill {
+    padding: 0;
+    width: 39px;
+    height: 39px;
+    flex: none;
+    background: var(--light);
+    border: 0;
+  }
+  .header .pill span,
+  .header .pill svg:last-child {
+    display: none;
+  }
+  .eyebrow {
+    font-size: 10px;
+    gap: 12px;
+  }
+  .eyebrow i {
+    width: 30px;
+  }
+  .hero p {
+    font-size: 15px;
+  }
+  .primary {
+    min-height: 48px;
+    font-size: 13px;
+    padding: 0 20px;
+    gap: 13px;
+  }
+  .film {
+    font-size: 13px;
+    gap: 9px;
+  }
+  .film span {
+    width: 38px;
+    height: 38px;
+  }
+  .film-footer {
+    bottom: 16px;
+    font-size: 12px;
+  }
+  .scroll-hint {
+    gap: 6px;
+  }
+  .scroll-hint svg {
+    width: 17px;
+  }
+  .finger {
+    display: block;
+  }
+  .mouse {
+    display: none;
+  }
+  .media {
+    gap: 16px;
+  }
+  .media svg {
+    height: 18px;
+    width: 18px;
+  }
+  .timeline {
+    gap: 10px;
+    inset-inline-start: 52%;
+    font-size: 11px;
+  }
+  .timeline > div {
+    width: 30vw;
+    gap: 4px;
+  }
+  .directory {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .site-row {
+    min-height: 64px;
+    padding: 10px;
+  }
+  .site-row .silhouette {
+    height: 40px;
+  }
+  .site-row small {
+    font-size: 11px;
+  }
+  .sheet > div {
+    padding: 22px;
+  }
+  .sheet-head h2 {
+    font-size: 32px;
+  }
+  .sheet-head {
+    margin-bottom: 14px;
+  }
+  .sheet.time,
+  .sheet.settings,
+  [dir='rtl'] .sheet.time,
+  [dir='rtl'] .sheet.settings {
+    top: var(--bar);
+    left: auto;
+    right: 4vw;
+  }
+  .sheet.settings .tabs {
+    width: 100%;
+  }
+  .tabs button {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .page {
+    padding-top: 6px;
+  }
+  .page-title {
+    display: block;
+  }
+  .page-title h1 {
+    margin-bottom: 0;
+  }
+  .page p {
+    font-size: 14px;
+  }
+  .plot {
+    height: 32vh;
+  }
+  .plot-scroll {
+    padding-bottom: 74px;
+  }
+  .picks {
+    gap: 8px;
+  }
+  .room-nav {
+    margin-top: 10px;
+  }
+  .room-panel p {
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .room-panel .primary {
+    margin: 4px 0;
+    min-height: 40px;
+  }
+  .building-bar .arrows {
+    gap: 6px;
+    font-size: 11px;
+  }
+  .building-bar .icon {
+    width: 36px;
+    height: 36px;
+  }
+  .building-bar .arrows span {
+    min-width: 42px;
+  }
+}
+@media (max-width: 620px) {
+  .cards button {
+    flex-basis: 100%;
+    padding: 12px 15px;
+    min-height: 84px;
+  }
+  .timeline small {
+    display: none;
+  }
+  .scroll-hint span,
+  .review {
+    display: none;
+  }
+  .timeline {
+    inset-inline-start: 46%;
+  }
+  .timeline > div {
+    width: 38vw;
+  }
+  .hero .hero-actions {
+    gap: 18px;
+  }
+  .building-info .primary,
+  .building-info .secondary {
+    min-height: 44px;
+    font-size: 12px;
+    gap: 6px;
+    padding: 0 13px;
+  }
+  .building-info p {
+    font-size: 13px;
+  }
+  .facts small {
+    font-size: 10px;
+  }
+  .view-modes button {
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+  }
+  .view-modes {
+    padding: 3px;
+  }
+  .sheet.time .lights button {
+    font-size: 11px;
+  }
+  .room-panel h1 {
+    font-size: 31px;
+  }
+}
+@media (max-height: 740px) and (orientation: portrait) {
+  .hero {
+    top: calc(var(--bar) + 2vh);
+  }
+  .hero h1 {
+    font-size: 9.5vh;
+    margin: 16px 0 22px;
+  }
+  .hero p {
+    font-size: 14px;
+  }
+  .hero-actions {
+    margin-top: 16px;
+  }
+  .primary {
+    min-height: 42px;
+  }
+  .cover {
+    top: 41%;
+    height: 55%;
+  }
+  .building-info p {
+    display: none;
+  }
+  .building-info h1 {
+    font-size: 34px;
+  }
+  .building-info {
+    bottom: 80px;
+  }
+}
+@media (max-height: 690px) and (orientation: landscape) {
+  :root {
+    --bar: 60px;
+  }
+  .hero h1 {
+    font-size: 16vh;
+    margin: 18px 0;
+  }
+  .hero p {
+    font-size: 14px;
+  }
+  .hero-actions {
+    margin-top: 16px;
+  }
+  .primary,
+  .secondary {
+    min-height: 42px;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+  .film-footer,
+  .building-bar {
+    bottom: 12px;
+  }
+  .building-info p,
+  .review,
+  .highlight,
+  .drag,
+  .crumbs,
+  .view-modes span {
+    display: none;
+  }
+  .building-info h1 {
+    font-size: 8vh;
+    margin: 10px 0;
+  }
+  .facts {
+    margin: 12px 0;
+    gap: 12px;
+  }
+  .facts div + div {
+    padding-inline-start: 12px;
+  }
+  .building-info .hero-actions {
+    margin-top: 12px;
+  }
+  .room-panel {
+    max-height: calc(100vh - 82px);
+    top: 55%;
+    padding: 16px;
+  }
+  .chapter h1 {
+    font-size: 11vh;
+  }
+  .hero.chapter.last {
+    top: 33%;
+  }
+  .chapter.last .hero-actions {
+    display: none;
+  }
+  .cards button {
+    min-height: 70px;
+    padding: 6px;
+  }
+  .carousel {
+    bottom: 64px;
+  }
+}
+@media (max-width: 360px) {
+  :root {
+    --intro: 16px;
+    --gutter: 14px;
+  }
+  .hero .hero-actions {
+    gap: 12px;
+  }
+  .primary {
+    padding: 0 14px;
+  }
+  .tools .icon {
+    width: 34px;
+  }
+  .brand span {
+    font-size: 11px;
+  }
+  .building-bar .arrows span {
+    display: none;
+  }
+}

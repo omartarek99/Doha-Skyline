@@ -1,0 +1,79 @@
+{
+  "id": "waldorf",
+  "name": {
+    "en": "Waldorf Astoria Doha West Bay",
+    "ar": "والدورف أستوريا الدوحة الخليج الغربي"
+  },
+  "district": "west-bay",
+  "geo": null,
+  "mapPosition": [
+    357,
+    0,
+    -4
+  ],
+  "verified": false,
+  "facts": {
+    "heightM": 222,
+    "floors": 44,
+    "architect": null,
+    "uses": [
+      "hotelHomes"
+    ],
+    "highlights": [
+      {
+        "en": "A stepped crown echoes the geometry of Art Deco. Inside, imagine the journey from a New York–inspired lobby to a private apartment.",
+        "ar": "يستعيد التاج المتدرّج هندسة الآرت ديكو. تخيّل الرحلة من ردهة مستوحاة من نيويورك إلى شقّة خاصة."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "I Love Qatar",
+      "url": "https://www.iloveqatar.net/guide/places/iconic-skyscrapers-tallest-buildings-landmarks-skyline-doha"
+    }
+  ],
+  "towers": [
+    {
+      "id": "main",
+      "archetype": "art-deco-setback",
+      "params": {
+        "height": 222,
+        "w": 29,
+        "d": 23,
+        "sign": 1
+      },
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "floorCount": 44,
+      "floorToFloor": 4.71,
+      "groundHeight": 7,
+      "override": null
+    }
+  ],
+  "nightSignature": {
+    "type": "deco",
+    "color": "#f8cf80"
+  },
+  "dayLook": {
+    "facadeTint": "#907961"
+  },
+  "program": {
+    "template": "hotel-residences",
+    "stops": {
+      "0": "grand",
+      "19": "suite",
+      "33": "apartment",
+      "43": "dining"
+    }
+  },
+  "interiorTheme": "deco",
+  "hero": {
+    "angle": 0.18,
+    "sweep": 1.45,
+    "focus": 0.6
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "id": "palm-towers",
+  "name": {
+    "en": "Palm Towers",
+    "ar": "برجا النخيل"
+  },
+  "district": "west-bay",
+  "geo": {
+    "lat": 25.31825,
+    "lng": 51.52666
+  },
+  "mapPosition": [
+    68,
+    0,
+    -130
+  ],
+  "verified": false,
+  "facts": {
+    "heightM": 245,
+    "floors": 57,
+    "architect": null,
+    "uses": [
+      "office"
+    ],
+    "highlights": [
+      {
+        "en": "Glass fins flare like palm fronds along the edges of two six-sided towers rising from a shared base.",
+        "ar": "تتفتّح زعانف زجاجية كسعف النخيل على حواف برجين سداسيين يجمعهما أساس واحد."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "I Love Qatar",
+      "url": "https://www.iloveqatar.net/guide/places/iconic-skyscrapers-tallest-buildings-landmarks-skyline-doha"
+    },
+    {
+      "label": "Location reference",
+      "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Qatar"
+    }
+  ],
+  "towers": [
+    {
+      "id": "main",
+      "archetype": "hex-twin-palm",
+      "params": {
+        "height": 245,
+        "w": 26,
+        "d": 26,
+        "sign": -1
+      },
+      "offset": [
+        -35,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "floorCount": 57,
+      "floorToFloor": 4.025,
+      "groundHeight": 7,
+      "override": null
+    },
+    {
+      "id": "b",
+      "archetype": "hex-twin-palm",
+      "params": {
+        "height": 245,
+        "w": 26,
+        "d": 26,
+        "sign": 1
+      },
+      "offset": [
+        35,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "floorCount": 57,
+      "floorToFloor": 4.025,
+      "groundHeight": 7,
+      "override": null
+    }
+  ],
+  "nightSignature": {
+    "type": "palm",
+    "color": "#89ebe6"
+  },
+  "dayLook": {
+    "facadeTint": "#477883"
+  },
+  "program": {
+    "template": "office-corporate",
+    "stops": {
+      "0": "lobby",
+      "18": "office",
+      "40": "sky",
+      "56": "executive"
+    }
+  },
+  "interiorTheme": "sand",
+  "hero": {
+    "angle": -0.39,
+    "sweep": 1.45,
+    "focus": 0.6
+  }
+}

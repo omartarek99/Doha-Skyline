@@ -1,0 +1,38 @@
+[
+  {
+    "sky": "#24659a",
+    "mid": "#88bad4",
+    "horizon": "#ffe7bf",
+    "sun": "#ffedb9",
+    "sea": "#1b7289",
+    "light": 1,
+    "glow": 0
+  },
+  {
+    "sky": "#162a4c",
+    "mid": "#8d7990",
+    "horizon": "#ffb36f",
+    "sun": "#ffbc72",
+    "sea": "#1b3e59",
+    "light": 0.85,
+    "glow": 0.65
+  },
+  {
+    "sky": "#08162f",
+    "mid": "#46548a",
+    "horizon": "#de8980",
+    "sun": "#ff8366",
+    "sea": "#10254a",
+    "light": 0.47,
+    "glow": 0.89
+  },
+  {
+    "sky": "#03091a",
+    "mid": "#0d1b40",
+    "horizon": "#354066",
+    "sun": "#ccc8ee",
+    "sea": "#08162d",
+    "light": 0.21,
+    "glow": 1
+  }
+]

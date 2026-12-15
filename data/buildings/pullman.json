@@ -1,0 +1,86 @@
+{
+  "id": "pullman",
+  "name": {
+    "en": "Pullman Doha West Bay",
+    "ar": "بولمان الدوحة الخليج الغربي"
+  },
+  "district": "west-bay",
+  "geo": {
+    "lat": 25.32402,
+    "lng": 51.52641
+  },
+  "mapPosition": [
+    300,
+    0,
+    -117
+  ],
+  "verified": false,
+  "facts": {
+    "heightM": 208,
+    "floors": null,
+    "architect": null,
+    "uses": [
+      "hotel"
+    ],
+    "highlights": [
+      {
+        "en": "A quiet grid of hotel windows opens onto West Bay. Follow it to the high lounge for a view across the water.",
+        "ar": "تطلّ صفوف نوافذ الفندق على الخليج الغربي، وفي أعلاه تنفتح الصالة على مشهد البحر."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "I Love Qatar",
+      "url": "https://www.iloveqatar.net/guide/places/iconic-skyscrapers-tallest-buildings-landmarks-skyline-doha"
+    },
+    {
+      "label": "Location reference",
+      "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Qatar"
+    }
+  ],
+  "towers": [
+    {
+      "id": "main",
+      "archetype": "glass-slab-hotel",
+      "params": {
+        "height": 208,
+        "w": 25,
+        "d": 19,
+        "sign": 1
+      },
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "floorCount": 52,
+      "floorToFloor": 3.725,
+      "groundHeight": 7,
+      "override": null
+    }
+  ],
+  "nightSignature": {
+    "type": "glass",
+    "color": "#f1cb89"
+  },
+  "dayLook": {
+    "facadeTint": "#648599"
+  },
+  "program": {
+    "template": "hotel-tower",
+    "stops": {
+      "0": "grand",
+      "3": "spa",
+      "22": "deluxe",
+      "50": "bar"
+    }
+  },
+  "interiorTheme": "hotel",
+  "hero": {
+    "angle": -0.39,
+    "sweep": 1.45,
+    "focus": 0.6
+  }
+}

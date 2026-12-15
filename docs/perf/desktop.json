@@ -1,0 +1,47 @@
+{
+  "renderer": "Chrome SwiftShader",
+  "width": 1280,
+  "height": 800,
+  "samples": [
+    {
+      "route": "/b/doha-tower",
+      "webglReadyObservedMs": 6410,
+      "engine": "three.js r179",
+      "calls": "28",
+      "tris": "172484",
+      "geometries": "37",
+      "textures": "1",
+      "p95RafMs": 926
+    },
+    {
+      "route": "/b/katara-towers?t=blue",
+      "webglReadyObservedMs": 9325,
+      "engine": "three.js r179",
+      "calls": "26",
+      "tris": "144722",
+      "geometries": "33",
+      "textures": "1",
+      "p95RafMs": 956
+    },
+    {
+      "route": "/b/tornado/30",
+      "webglReadyObservedMs": 4289,
+      "engine": "three.js r179",
+      "calls": "53",
+      "tris": "150282",
+      "geometries": "54",
+      "textures": "1",
+      "p95RafMs": 678
+    },
+    {
+      "route": "/b/torch/47?room=revolving",
+      "webglReadyObservedMs": 6182,
+      "engine": "three.js r179",
+      "calls": "58",
+      "tris": "108882",
+      "geometries": "68",
+      "textures": "1",
+      "p95RafMs": 430
+    }
+  ]
+}

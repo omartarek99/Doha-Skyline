@@ -1,0 +1,51 @@
+{
+  "renderer": "Chrome ANGLE D3D11",
+  "width": 1280,
+  "height": 800,
+  "samples": [
+    {
+      "route": "/b/doha-tower",
+      "webglReadyObservedMs": 1900,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00003E9B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "engine": "three.js r179",
+      "calls": "28",
+      "tris": "172028",
+      "geometries": "37",
+      "textures": "1",
+      "p95RafMs": 17
+    },
+    {
+      "route": "/b/katara-towers?t=blue",
+      "webglReadyObservedMs": 1000,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00003E9B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "engine": "three.js r179",
+      "calls": "26",
+      "tris": "144266",
+      "geometries": "33",
+      "textures": "1",
+      "p95RafMs": 18
+    },
+    {
+      "route": "/b/tornado/30",
+      "webglReadyObservedMs": 1460,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00003E9B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "engine": "three.js r179",
+      "calls": "53",
+      "tris": "161114",
+      "geometries": "56",
+      "textures": "1",
+      "p95RafMs": 17
+    },
+    {
+      "route": "/b/torch/47?room=revolving",
+      "webglReadyObservedMs": 873,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00003E9B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "engine": "three.js r179",
+      "calls": "47",
+      "tris": "112986",
+      "geometries": "58",
+      "textures": "1",
+      "p95RafMs": 17
+    }
+  ]
+}

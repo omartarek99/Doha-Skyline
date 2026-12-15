@@ -1,0 +1,418 @@
+{
+  "grand": {
+    "name": {
+      "en": "Grand lobby",
+      "ar": "الردهة الكبرى"
+    },
+    "category": "public",
+    "set": "lounge"
+  },
+  "lobby": {
+    "name": {
+      "en": "Main lobby",
+      "ar": "الردهة الرئيسية"
+    },
+    "category": "public",
+    "set": "lounge"
+  },
+  "reception": {
+    "name": {
+      "en": "Reception",
+      "ar": "الاستقبال"
+    },
+    "category": "public",
+    "set": "counter"
+  },
+  "lounge": {
+    "name": {
+      "en": "Lobby lounge",
+      "ar": "صالة الاستراحة"
+    },
+    "category": "public",
+    "set": "lounge"
+  },
+  "atrium": {
+    "name": {
+      "en": "Atrium",
+      "ar": "البهو"
+    },
+    "category": "public",
+    "set": "lounge"
+  },
+  "plaza": {
+    "name": {
+      "en": "Plaza entrance",
+      "ar": "مدخل الساحة"
+    },
+    "category": "public",
+    "set": "lounge"
+  },
+  "standard": {
+    "name": {
+      "en": "Guest room",
+      "ar": "غرفة ضيوف"
+    },
+    "category": "hospitality",
+    "set": "bed"
+  },
+  "deluxe": {
+    "name": {
+      "en": "Deluxe room",
+      "ar": "غرفة ديلوكس"
+    },
+    "category": "hospitality",
+    "set": "bed"
+  },
+  "suite": {
+    "name": {
+      "en": "Executive suite",
+      "ar": "جناح تنفيذي"
+    },
+    "category": "hospitality",
+    "set": "bed"
+  },
+  "junior": {
+    "name": {
+      "en": "Junior suite",
+      "ar": "جناح صغير"
+    },
+    "category": "hospitality",
+    "set": "bed"
+  },
+  "presidential": {
+    "name": {
+      "en": "Presidential suite",
+      "ar": "جناح رئاسي"
+    },
+    "category": "hospitality",
+    "set": "bed"
+  },
+  "club": {
+    "name": {
+      "en": "Club lounge",
+      "ar": "صالة النادي"
+    },
+    "category": "hospitality",
+    "set": "lounge"
+  },
+  "ballroom": {
+    "name": {
+      "en": "Ballroom",
+      "ar": "قاعة احتفالات"
+    },
+    "category": "hospitality",
+    "set": "lounge"
+  },
+  "foyer": {
+    "name": {
+      "en": "Event foyer",
+      "ar": "بهو المناسبات"
+    },
+    "category": "public",
+    "set": "lounge"
+  },
+  "dining": {
+    "name": {
+      "en": "Signature restaurant",
+      "ar": "المطعم الرئيسي"
+    },
+    "category": "dining",
+    "set": "tables"
+  },
+  "allday": {
+    "name": {
+      "en": "All-day dining",
+      "ar": "مطعم مفتوح طوال اليوم"
+    },
+    "category": "dining",
+    "set": "tables"
+  },
+  "bar": {
+    "name": {
+      "en": "Sky lounge",
+      "ar": "صالة السماء"
+    },
+    "category": "dining",
+    "set": "counter"
+  },
+  "cafe": {
+    "name": {
+      "en": "Café",
+      "ar": "مقهى"
+    },
+    "category": "dining",
+    "set": "tables"
+  },
+  "revolving": {
+    "name": {
+      "en": "Revolving restaurant",
+      "ar": "المطعم الدوّار"
+    },
+    "category": "dining",
+    "set": "tables"
+  },
+  "kitchen": {
+    "name": {
+      "en": "Kitchen",
+      "ar": "المطبخ"
+    },
+    "category": "dining",
+    "set": "counter"
+  },
+  "spa": {
+    "name": {
+      "en": "Wellness spa",
+      "ar": "المنتجع الصحي"
+    },
+    "category": "wellness",
+    "set": "bed"
+  },
+  "pool": {
+    "name": {
+      "en": "Indoor pool",
+      "ar": "مسبح داخلي"
+    },
+    "category": "wellness",
+    "set": "pool"
+  },
+  "gym": {
+    "name": {
+      "en": "Fitness centre",
+      "ar": "مركز اللياقة"
+    },
+    "category": "wellness",
+    "set": "fitness"
+  },
+  "sauna": {
+    "name": {
+      "en": "Sauna",
+      "ar": "الساونا"
+    },
+    "category": "wellness",
+    "set": "lounge"
+  },
+  "relax": {
+    "name": {
+      "en": "Relaxation room",
+      "ar": "غرفة الاسترخاء"
+    },
+    "category": "wellness",
+    "set": "lounge"
+  },
+  "office": {
+    "name": {
+      "en": "Open-plan office",
+      "ar": "مكتب مفتوح"
+    },
+    "category": "office",
+    "set": "desks"
+  },
+  "executive": {
+    "name": {
+      "en": "Executive office",
+      "ar": "المكتب التنفيذي"
+    },
+    "category": "office",
+    "set": "desks"
+  },
+  "private": {
+    "name": {
+      "en": "Office suite",
+      "ar": "جناح مكتبي"
+    },
+    "category": "office",
+    "set": "desks"
+  },
+  "boardroom": {
+    "name": {
+      "en": "Boardroom",
+      "ar": "قاعة مجلس الإدارة"
+    },
+    "category": "meeting",
+    "set": "table"
+  },
+  "meeting": {
+    "name": {
+      "en": "Meeting room",
+      "ar": "غرفة اجتماعات"
+    },
+    "category": "meeting",
+    "set": "table"
+  },
+  "conference": {
+    "name": {
+      "en": "Conference hall",
+      "ar": "قاعة مؤتمرات"
+    },
+    "category": "meeting",
+    "set": "table"
+  },
+  "collab": {
+    "name": {
+      "en": "Collaboration space",
+      "ar": "مساحة عمل مشتركة"
+    },
+    "category": "office",
+    "set": "lounge"
+  },
+  "pantry": {
+    "name": {
+      "en": "Pantry",
+      "ar": "المطبخ الصغير"
+    },
+    "category": "office",
+    "set": "counter"
+  },
+  "booth": {
+    "name": {
+      "en": "Quiet room",
+      "ar": "غرفة هادئة"
+    },
+    "category": "office",
+    "set": "desks"
+  },
+  "noc": {
+    "name": {
+      "en": "Network operations",
+      "ar": "مركز عمليات الشبكة"
+    },
+    "category": "office",
+    "set": "desks"
+  },
+  "villa": {
+    "name": {
+      "en": "Triplex villa",
+      "ar": "فيلا من ثلاثة طوابق"
+    },
+    "category": "residential",
+    "set": "lounge"
+  },
+  "apartment": {
+    "name": {
+      "en": "Apartment",
+      "ar": "شقّة سكنية"
+    },
+    "category": "residential",
+    "set": "lounge"
+  },
+  "one": {
+    "name": {
+      "en": "One-bedroom apartment",
+      "ar": "شقّة بغرفة نوم"
+    },
+    "category": "residential",
+    "set": "bed"
+  },
+  "two": {
+    "name": {
+      "en": "Two-bedroom apartment",
+      "ar": "شقّة بغرفتين"
+    },
+    "category": "residential",
+    "set": "bed"
+  },
+  "three": {
+    "name": {
+      "en": "Three-bedroom apartment",
+      "ar": "شقّة بثلاث غرف"
+    },
+    "category": "residential",
+    "set": "lounge"
+  },
+  "living": {
+    "name": {
+      "en": "Living room",
+      "ar": "غرفة المعيشة"
+    },
+    "category": "residential",
+    "set": "lounge"
+  },
+  "bed": {
+    "name": {
+      "en": "Bedroom",
+      "ar": "غرفة النوم"
+    },
+    "category": "residential",
+    "set": "bed"
+  },
+  "majlis": {
+    "name": {
+      "en": "Majlis",
+      "ar": "مجلس"
+    },
+    "category": "residential",
+    "set": "lounge"
+  },
+  "retail": {
+    "name": {
+      "en": "Retail gallery",
+      "ar": "رواق المتاجر"
+    },
+    "category": "retail",
+    "set": "counter"
+  },
+  "pharmacy": {
+    "name": {
+      "en": "Pharmacy",
+      "ar": "صيدلية"
+    },
+    "category": "retail",
+    "set": "counter"
+  },
+  "bistro": {
+    "name": {
+      "en": "Bistro",
+      "ar": "مطعم صغير"
+    },
+    "category": "retail",
+    "set": "tables"
+  },
+  "sky": {
+    "name": {
+      "en": "Sky lobby",
+      "ar": "الردهة العلوية"
+    },
+    "category": "public",
+    "set": "lounge"
+  },
+  "view": {
+    "name": {
+      "en": "Observation lounge",
+      "ar": "صالة المشاهدة"
+    },
+    "category": "observation",
+    "set": "lounge"
+  },
+  "deck": {
+    "name": {
+      "en": "Viewing deck",
+      "ar": "منصة الإطلالة"
+    },
+    "category": "observation",
+    "set": "lounge"
+  },
+  "prayer": {
+    "name": {
+      "en": "Prayer room",
+      "ar": "مصلّى"
+    },
+    "category": "public",
+    "set": "mat"
+  },
+  "lift": {
+    "name": {
+      "en": "Elevator hall",
+      "ar": "بهو المصاعد"
+    },
+    "category": "core",
+    "set": "lounge"
+  },
+  "parking": {
+    "name": {
+      "en": "Parking",
+      "ar": "مواقف السيارات"
+    },
+    "category": "service",
+    "set": "parking"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "ooredoo",
+  "name": {
+    "en": "Ooredoo Tower",
+    "ar": "برج أريدُ"
+  },
+  "district": "west-bay",
+  "geo": null,
+  "mapPosition": [
+    228,
+    0,
+    17
+  ],
+  "verified": false,
+  "facts": {
+    "heightM": 158,
+    "floors": 29,
+    "architect": null,
+    "uses": [
+      "telecom"
+    ],
+    "highlights": [
+      {
+        "en": "The rounded façade carries a changing wash of light. This visualisation simulates its air quality colours.",
+        "ar": "تتلوّن الواجهة المستديرة بالضوء. نحاكي هنا ألوان مؤشّر جودة الهواء من دون استخدام قراءات مباشرة."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "I Love Qatar",
+      "url": "https://www.iloveqatar.net/guide/places/iconic-skyscrapers-tallest-buildings-landmarks-skyline-doha"
+    }
+  ],
+  "towers": [
+    {
+      "id": "main",
+      "archetype": "cylinder-cone-telecom",
+      "params": {
+        "height": 158,
+        "w": 23,
+        "d": 23,
+        "sign": 1
+      },
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "floorCount": 29,
+      "floorToFloor": 4.608,
+      "groundHeight": 7,
+      "override": null
+    }
+  ],
+  "nightSignature": {
+    "type": "aqi",
+    "color": "#79e1ac"
+  },
+  "dayLook": {
+    "facadeTint": "#527385"
+  },
+  "program": {
+    "template": "office-corporate",
+    "stops": {
+      "0": "lobby",
+      "16": "noc",
+      "28": "view"
+    }
+  },
+  "interiorTheme": "cool",
+  "hero": {
+    "angle": 0.32,
+    "sweep": 1.45,
+    "focus": 0.6
+  }
+}

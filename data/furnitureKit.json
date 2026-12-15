@@ -1,0 +1,82 @@
+{
+  "hospitality": [
+    "deluxe",
+    "suite",
+    "standard",
+    "junior",
+    "club",
+    "lounge"
+  ],
+  "dining": [
+    "dining",
+    "cafe",
+    "bar",
+    "lounge",
+    "allday",
+    "bistro"
+  ],
+  "wellness": [
+    "spa",
+    "gym",
+    "pool",
+    "relax",
+    "sauna",
+    "lounge"
+  ],
+  "office": [
+    "office",
+    "meeting",
+    "executive",
+    "collab",
+    "pantry",
+    "private"
+  ],
+  "meeting": [
+    "conference",
+    "meeting",
+    "boardroom",
+    "foyer",
+    "cafe",
+    "collab"
+  ],
+  "residential": [
+    "apartment",
+    "majlis",
+    "living",
+    "bed",
+    "kitchen",
+    "two"
+  ],
+  "retail": [
+    "pharmacy",
+    "retail",
+    "bistro",
+    "atrium",
+    "cafe",
+    "reception"
+  ],
+  "public": [
+    "reception",
+    "lounge",
+    "cafe",
+    "atrium",
+    "prayer",
+    "lobby"
+  ],
+  "observation": [
+    "view",
+    "deck",
+    "bar",
+    "dining",
+    "cafe",
+    "lounge"
+  ],
+  "service": [
+    "parking",
+    "lift"
+  ],
+  "core": [
+    "lift",
+    "lobby"
+  ]
+}

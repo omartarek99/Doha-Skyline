@@ -1,0 +1,80 @@
+{
+  "id": "kempinski",
+  "name": {
+    "en": "Kempinski Residences & Suites",
+    "ar": "كمبينسكي ريزيدنسز وأجنحة"
+  },
+  "district": "west-bay",
+  "geo": null,
+  "mapPosition": [
+    440,
+    0,
+    -155
+  ],
+  "verified": false,
+  "facts": {
+    "heightM": 253,
+    "floors": null,
+    "architect": null,
+    "uses": [
+      "hotelHomes"
+    ],
+    "highlights": [
+      {
+        "en": "Horizontal ribbons wrap the residences. Above the pools and suites, the tour reaches a villa on three levels.",
+        "ar": "تلتفّ الشرفات حول المساكن في خطوط أفقية. وفوق المسابح والأجنحة تصل الجولة إلى فيلا من ثلاثة طوابق."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "I Love Qatar",
+      "url": "https://www.iloveqatar.net/guide/places/iconic-skyscrapers-tallest-buildings-landmarks-skyline-doha"
+    }
+  ],
+  "towers": [
+    {
+      "id": "main",
+      "archetype": "glass-slab-hotel",
+      "params": {
+        "height": 253,
+        "w": 28,
+        "d": 22,
+        "sign": 1
+      },
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "floorCount": 62,
+      "floorToFloor": 3.825,
+      "groundHeight": 7,
+      "override": null
+    }
+  ],
+  "nightSignature": {
+    "type": "balcony",
+    "color": "#efad67"
+  },
+  "dayLook": {
+    "facadeTint": "#5f727e"
+  },
+  "program": {
+    "template": "hotel-residences",
+    "stops": {
+      "0": "grand",
+      "3": "pool",
+      "4": "spa",
+      "25": "suite",
+      "60": "villa"
+    }
+  },
+  "interiorTheme": "gulf",
+  "hero": {
+    "angle": -0.25,
+    "sweep": 1.45,
+    "focus": 0.6
+  }
+}

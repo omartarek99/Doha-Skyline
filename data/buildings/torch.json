@@ -1,0 +1,79 @@
+{
+  "id": "torch",
+  "name": {
+    "en": "The Torch Doha",
+    "ar": "فندق الشعلة الدوحة"
+  },
+  "district": "aspire",
+  "geo": null,
+  "mapPosition": [
+    -726,
+    0,
+    -615
+  ],
+  "verified": false,
+  "facts": {
+    "heightM": 300,
+    "floors": null,
+    "architect": null,
+    "uses": [
+      "hotel"
+    ],
+    "highlights": [
+      {
+        "en": "A slender shaft holds a revolving restaurant high over Aspire Zone. The flame recalls the 2006 Asian Games.",
+        "ar": "يحمل البرج النحيل مطعمًا دوّارًا فوق منطقة أسباير، وتستحضر شعلته ذكرى الألعاب الآسيوية عام 2006."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "I Love Qatar",
+      "url": "https://www.iloveqatar.net/guide/places/iconic-skyscrapers-tallest-buildings-landmarks-skyline-doha"
+    }
+  ],
+  "towers": [
+    {
+      "id": "main",
+      "archetype": "torch-spire",
+      "params": {
+        "height": 300,
+        "w": 28,
+        "d": 28,
+        "sign": 1
+      },
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "floorCount": 51,
+      "floorToFloor": 4.98,
+      "groundHeight": 7,
+      "override": null
+    }
+  ],
+  "nightSignature": {
+    "type": "flame",
+    "color": "#ff7433"
+  },
+  "dayLook": {
+    "facadeTint": "#715f59"
+  },
+  "program": {
+    "template": "torch-hotel",
+    "stops": {
+      "0": "grand",
+      "22": "suite",
+      "47": "revolving",
+      "50": "view"
+    }
+  },
+  "interiorTheme": "torch",
+  "hero": {
+    "angle": 0.18,
+    "sweep": 2.9,
+    "focus": 0.87
+  }
+}

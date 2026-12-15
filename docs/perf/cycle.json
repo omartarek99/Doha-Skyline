@@ -1,0 +1,23 @@
+{
+  "times": {
+    "samples": 192,
+    "p95": 18,
+    "max": 21,
+    "over50ms": 0
+  },
+  "memory": [
+    {
+      "geometries": 187,
+      "textures": 2
+    },
+    {
+      "geometries": 187,
+      "textures": 2
+    },
+    {
+      "geometries": 187,
+      "textures": 2
+    }
+  ],
+  "errors": []
+}

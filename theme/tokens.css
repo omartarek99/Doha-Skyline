@@ -1,0 +1,36 @@
+:root {
+  --ink-950: #070b16;
+  --ink-900: #0b1224;
+  --ink-700: #1b2540;
+  --pearl-50: #f7f4ee;
+  --sand-200: #e8dcc6;
+  --sand-400: #c9b28e;
+  --gold-400: #d4b27a;
+  --gold-600: #a9844a;
+  --maroon-600: #7a1f3d;
+  --sea-400: #3e8fa8;
+  --gold: #edcc94;
+  --pale: #f2d6a4;
+  --muted: #ced3dd;
+  --line: #f7f4ee33;
+  --light: #f7f4ee14;
+  --glass: #0b1224c7;
+  --gutter: clamp(24px, 4.35vw, 120px);
+  --intro: clamp(40px, 7.25vw, 180px);
+  --bar: clamp(78px, 11vh, 108px);
+  --body: var(--ui), Arial, sans-serif;
+  --title: var(--display), Georgia, serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}
+:root[dir='rtl'] {
+  --title: var(--arabic), var(--display), serif;
+  --body: var(--plex), var(--ui), Arial, sans-serif;
+}
+@media (max-width: 760px) {
+  :root {
+    --gutter: 22px;
+    --intro: 26px;
+    --bar: 76px;
+  }
+}

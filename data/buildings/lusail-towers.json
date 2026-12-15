@@ -1,0 +1,139 @@
+{
+  "id": "lusail-towers",
+  "name": {
+    "en": "Lusail Towers",
+    "ar": "أبراج لوسيل"
+  },
+  "district": "lusail",
+  "geo": null,
+  "mapPosition": [
+    961,
+    0,
+    -230
+  ],
+  "verified": false,
+  "facts": {
+    "heightM": 301,
+    "floors": null,
+    "architect": null,
+    "uses": [
+      "mixed"
+    ],
+    "highlights": [
+      {
+        "en": "Four rounded towers mark the boulevard. Two rise to 301 metres and two to 215, opening views between them to the plaza.",
+        "ar": "تطلّ أربعة أبراج مستديرة الحواف على البوليفارد. يبلغ ارتفاع اثنين منها 301 متر والآخرين 215 مترًا، وبينها تتّسع الساحة."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "I Love Qatar",
+      "url": "https://www.iloveqatar.net/guide/places/iconic-skyscrapers-tallest-buildings-landmarks-skyline-doha"
+    }
+  ],
+  "towers": [
+    {
+      "id": "main",
+      "archetype": "four-tower-plaza",
+      "params": {
+        "height": 301,
+        "w": 30,
+        "d": 24,
+        "sign": -1
+      },
+      "offset": [
+        -47,
+        0,
+        -46
+      ],
+      "rotationY": 0,
+      "floorCount": 70,
+      "floorToFloor": 4.049,
+      "groundHeight": 7,
+      "override": null
+    },
+    {
+      "id": "b",
+      "archetype": "four-tower-plaza",
+      "params": {
+        "height": 301,
+        "w": 30,
+        "d": 24,
+        "sign": 1
+      },
+      "offset": [
+        47,
+        0,
+        -46
+      ],
+      "rotationY": 0,
+      "floorCount": 70,
+      "floorToFloor": 4.049,
+      "groundHeight": 7,
+      "override": null
+    },
+    {
+      "id": "c",
+      "archetype": "four-tower-plaza",
+      "params": {
+        "height": 215,
+        "w": 30,
+        "d": 24,
+        "sign": -1
+      },
+      "offset": [
+        -47,
+        0,
+        46
+      ],
+      "rotationY": 0,
+      "floorCount": 50,
+      "floorToFloor": 4.01,
+      "groundHeight": 7,
+      "override": null
+    },
+    {
+      "id": "d",
+      "archetype": "four-tower-plaza",
+      "params": {
+        "height": 215,
+        "w": 30,
+        "d": 24,
+        "sign": 1
+      },
+      "offset": [
+        47,
+        0,
+        46
+      ],
+      "rotationY": 0,
+      "floorCount": 50,
+      "floorToFloor": 4.01,
+      "groundHeight": 7,
+      "override": null
+    }
+  ],
+  "nightSignature": {
+    "type": "plaza",
+    "color": "#9ed7fa"
+  },
+  "dayLook": {
+    "facadeTint": "#466678"
+  },
+  "program": {
+    "template": "office-retail-mixed",
+    "stops": {
+      "0": "plaza",
+      "21": "office",
+      "43": "sky",
+      "68": "view"
+    }
+  },
+  "interiorTheme": "sand",
+  "hero": {
+    "angle": -0.39,
+    "sweep": 1.45,
+    "focus": 0.6
+  }
+}

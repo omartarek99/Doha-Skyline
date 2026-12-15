@@ -1,0 +1,79 @@
+{
+  "id": "tornado",
+  "name": {
+    "en": "Tornado Tower",
+    "ar": "برج تورنادو"
+  },
+  "district": "west-bay",
+  "geo": null,
+  "mapPosition": [
+    116,
+    0,
+    18
+  ],
+  "verified": false,
+  "facts": {
+    "heightM": 195,
+    "floors": 52,
+    "architect": null,
+    "uses": [
+      "mixed"
+    ],
+    "highlights": [
+      {
+        "en": "The waist narrows halfway up the tower. Crossing steel diagonals carry a wave of colour around the glass after dark.",
+        "ar": "يضيق البرج في منتصفه، وحين يحلّ الليل تسري موجة لونية على امتداد شبكته الفولاذية حول الزجاج."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "I Love Qatar",
+      "url": "https://www.iloveqatar.net/guide/places/iconic-skyscrapers-tallest-buildings-landmarks-skyline-doha"
+    }
+  ],
+  "towers": [
+    {
+      "id": "main",
+      "archetype": "twisting-hourglass",
+      "params": {
+        "height": 195,
+        "w": 32,
+        "d": 32,
+        "sign": 1
+      },
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "floorCount": 52,
+      "floorToFloor": 3.484,
+      "groundHeight": 7,
+      "override": null
+    }
+  ],
+  "nightSignature": {
+    "type": "helix",
+    "color": "#79d9ff"
+  },
+  "dayLook": {
+    "facadeTint": "#355477"
+  },
+  "program": {
+    "template": "office-retail-mixed",
+    "stops": {
+      "0": "retail",
+      "3": "gym",
+      "30": "office",
+      "51": "executive"
+    }
+  },
+  "interiorTheme": "cool",
+  "hero": {
+    "angle": 0.18,
+    "sweep": 3.4,
+    "focus": 0.6
+  }
+}

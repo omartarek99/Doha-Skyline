@@ -1,0 +1,72 @@
+@import './main.css';
+@import './panels.css';
+@import './adapt.css';
+@media (max-width: 620px) {
+  [dir='rtl'] .timeline {
+    left: 54%;
+    right: auto;
+  }
+  [dir='rtl'] .cover:not(.baked) {
+    top: 41%;
+  }
+}
+.city:has(.chapter) .shade {
+  background:
+    linear-gradient(180deg, #030916ab, transparent 22%, transparent 58%, #030916db 96%),
+    linear-gradient(90deg, #041126da, #0411267a 31%, transparent 61%);
+}
+.plot button > div {
+  max-width: 68px;
+}
+@media (min-width: 1000px) {
+  .chapter.last h1 {
+    max-width: 3.75em;
+  }
+  .hero.chapter.last {
+    top: 42%;
+  }
+}
+.cover.baked {
+  width: 100%;
+  height: 100%;
+  transform: none;
+  top: 0;
+  left: 0;
+}
+.cover.baked picture {
+  mask-image: none;
+}
+.cover.baked img {
+  object-fit: cover;
+  object-position: 60% center;
+}
+#landmark-name {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: 0 -100%;
+  z-index: 6;
+  pointer-events: none;
+  font-size: 13px;
+  padding: 9px 14px;
+}
+.review a {
+  color: var(--gold);
+  white-space: nowrap;
+  display: inline-block;
+  pointer-events: auto;
+}
+.city:has(.poster.visible) .viewport {
+  pointer-events: none;
+}
+[dir='rtl'] .point {
+  margin-left: -23px;
+}
+@media (max-height: 700px) and (min-width: 950px) {
+  .building-info p {
+    display: block;
+  }
+  .building-info .facts {
+    margin: 18px 0;
+  }
+}
