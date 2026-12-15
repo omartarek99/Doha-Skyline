@@ -12,7 +12,7 @@ export function building(id: string, tower = 0, floor?: number, room?: string): 
   return { page: 'building', id, tower, floor, room }
 }
 export function href(v: View, lang: Lang) {
-  const prefix = lang === 'ar' ? '/ar' : ''
+  const prefix = lang === 'ar' ? '/ar' : '/en'
   if (v.page !== 'building') return prefix + (v.page === 'city' ? '/' : '/' + v.page)
   const query = new URLSearchParams()
   if (v.tower) query.set('tower', byId(v.id)?.towers[v.tower]?.id || 'main')

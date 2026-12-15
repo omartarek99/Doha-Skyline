@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
-const ready = async (page: Page, path = '/') => {
+const ready = async (page: Page, path = '/en') => {
   await page.goto(path)
   await expect(page.locator('main')).toHaveAttribute('data-ready', 'webgl')
   await expect(page.locator('canvas')).toHaveCount(1)
@@ -139,7 +139,7 @@ test('National Day tribute can fly a preset or custom Arabic text', async ({ pag
   await page.getByRole('button', { name: 'About National Day' }).click()
   await expect(page.getByRole('dialog')).toContainText('1878')
   await page.keyboard.press('Escape')
-  await page.getByRole('button', { name: 'Fly a tribute' }).click()
+  await page.getByRole('button', { name: 'Add your message to Qatar' }).click()
   await page.getByLabel('Your name').fill('Mariam')
   await page.getByRole('button', { name: 'Thank you, Qatar', exact: true }).click()
   await page.getByRole('checkbox', { name: 'Show my name and message to other visitors.' }).check()
@@ -150,9 +150,9 @@ test('National Day tribute can fly a preset or custom Arabic text', async ({ pag
   await page.getByRole('button', { name: 'Return to skyline' }).click()
   await expect(page.locator('.tribute-airspace')).toHaveCount(0)
   await ready(page, '/ar')
-  await page.getByRole('button', { name: 'حلّق برسالة لقطر' }).click()
+  await page.getByRole('button', { name: 'أضف رسالتك لقطر' }).click()
   await page.getByLabel('اسمك').fill('مريم')
-  await page.getByLabel('رسالتك لقطر').fill('قطر في القلب')
+  await page.getByRole('textbox', { name: 'رسالتك لقطر', exact: true }).fill('قطر في القلب')
   await page.getByRole('checkbox', { name: 'أوافق على عرض اسمي ورسالتي للزوار الآخرين.' }).check()
   await page.getByRole('button', { name: 'أطلق رسالتك' }).click()
   await expect(page.locator('.tribute-airspace')).toContainText('قطر في القلب')

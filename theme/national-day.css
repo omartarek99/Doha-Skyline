@@ -408,3 +408,97 @@
     animation: none;
   }
 }
+
+/* The invitation and recent messages stay visible without obscuring the skyline. */
+.recent-tributes {
+  position: absolute;
+  z-index: 3;
+  inset-inline-end: var(--gutter);
+  bottom: 9vh;
+  width: min(440px, 35vw);
+  padding: 15px 18px;
+  background: #160e20d9;
+  border: 1px solid #e4c49a55;
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+}
+.recent-tributes > strong {
+  color: #f5d8aa;
+  font-size: 14px;
+  font-weight: 700;
+}
+.recent-messages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 9px;
+}
+.recent-messages span {
+  padding: 6px 12px;
+  background: #8a1538;
+  border-radius: 22px;
+  color: #fff;
+  font-size: 14px;
+}
+.recent-tributes button {
+  min-height: 44px;
+  color: #f5d8aa;
+  font-size: 14px;
+}
+.recent-tributes button svg {
+  width: 17px;
+}
+.edition .opening .edition-primary,
+.tribute-form-actions .primary {
+  min-height: 58px;
+  padding-inline: 28px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.tribute-presets button {
+  min-height: 46px;
+  padding: 8px 16px;
+  font-size: 15px;
+}
+.tribute-controls .secondary {
+  min-height: 48px;
+  font-size: 14px;
+}
+@media (max-width: 930px) and (orientation: portrait) {
+  .edition .opening .hero-actions .edition-primary {
+    min-height: 54px;
+    font-size: 16px;
+  }
+  .recent-tributes {
+    inset-inline: var(--gutter);
+    bottom: 64px;
+    width: auto;
+    padding: 10px 13px;
+  }
+  .recent-messages span {
+    font-size: 13px;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .edition .opening .hero-actions .edition-primary {
+    min-height: 48px;
+    font-size: 15px;
+  }
+  .recent-tributes {
+    width: min(310px, 36vw);
+    bottom: 58px;
+    padding: 8px 12px;
+  }
+  .recent-messages {
+    gap: 4px;
+    margin-top: 5px;
+  }
+  .recent-messages span {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+  .recent-tributes button {
+    min-height: 38px;
+    font-size: 12px;
+  }
+}

@@ -64,17 +64,17 @@ function drawBanner(tribute: TributeMessage) {
         balance = difference
       }
     }
-    line(words.slice(0, split).join(' '), 106, 83, 700, '#fff9ed')
-    line(words.slice(split).join(' '), 187, 83, 700, '#fff9ed')
+    line(words.slice(0, split).join(' '), 106, 100, 700, '#ffffff')
+    line(words.slice(split).join(' '), 202, 100, 700, '#ffffff')
   } else {
-    line(tribute.message, 158, 105, 700, '#fff9ed')
+    line(tribute.message, 158, 140, 700, '#ffffff')
   }
   g.fillStyle = '#d8b280'
   g.fillRect(804, 237, 92, 2)
-  line(tribute.name, 295, 54, 500, '#f0c896')
+  line(tribute.name, 310, 75, 700, '#fff1d5')
   const texture = new T.CanvasTexture(canvas)
   texture.colorSpace = T.SRGBColorSpace
-  texture.anisotropy = 4
+  texture.anisotropy = 8
   return texture
 }
 

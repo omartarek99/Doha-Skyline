@@ -17,9 +17,22 @@ import {
 } from 'lucide-react'
 import { nationalDay } from '@/data/national-day'
 import { QatarFlag } from './NationalDay'
+import type { TributeMessage } from '@/lib/tributes/types'
 import { city, byId } from '@/lib/data/load'
 import { building } from '@/lib/url/sync'
-import { beat, go, panel, play, read, seek, set, showFinale, toast, useApp } from '@/lib/store/app'
+import {
+  beat,
+  flyTributes,
+  go,
+  panel,
+  play,
+  read,
+  seek,
+  set,
+  showFinale,
+  toast,
+  useApp,
+} from '@/lib/store/app'
 import { Icon, useText } from './common'
 const points = [
   ['doha-tower', 71, 36],
@@ -107,7 +120,7 @@ export function Hero() {
         ) : (
           <h1>{c.chapters[index]}</h1>
         )}
-        {start && <p>{copy.opening}</p>}
+        {start && <p>{copy.instructions}</p>}
         <div className="hero-actions">
           {start || finale ? (
             <button className="primary edition-primary" onClick={() => panel('tribute')}>
@@ -146,8 +159,43 @@ export function Hero() {
           </div>
         )}
       </section>
+      {start && <RecentTributes />}
       <Footer />
     </>
+  )
+}
+function RecentTributes() {
+  const { l } = useText()
+  const copy = nationalDay[l]
+  const [messages, setMessages] = useState<TributeMessage[]>([])
+  useEffect(() => {
+    const controller = new AbortController()
+    fetch('/api/tributes', { signal: controller.signal, cache: 'no-store' })
+      .then((response) => (response.ok ? response.json() : Promise.reject()))
+      .then((result: { messages: TributeMessage[] }) => setMessages(result.messages))
+      .catch(() => {})
+    return () => controller.abort()
+  }, [])
+  return (
+    <aside className="recent-tributes" aria-label={copy.recentTitle}>
+      <strong>{copy.recentTitle}</strong>
+      <div className="recent-messages">
+        {(messages.length
+          ? messages.slice(0, 3).map((item) => item.message)
+          : copy.words.slice(0, 3)
+        ).map((message, index) => (
+          <span key={index} dir="auto">
+            {message}
+          </span>
+        ))}
+      </div>
+      {messages.length > 0 && (
+        <button onClick={() => flyTributes(messages)}>
+          <Plane />
+          {copy.recentWatch}
+        </button>
+      )}
+    </aside>
   )
 }
 export function Footer() {

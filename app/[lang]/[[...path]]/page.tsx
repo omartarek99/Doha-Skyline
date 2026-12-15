@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function Page({ params }: Props) {
   const p = await params,
     { lang, b, c, view, title, description } = get(p)
-  if (href(view, 'en') !== '/' + (p.path || []).join('/')) notFound()
+  if (href(view, 'en').replace(/^\/en/, '') !== '/' + (p.path || []).join('/')) notFound()
   const json = b
     ? [
         {
