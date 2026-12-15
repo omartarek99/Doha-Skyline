@@ -2,6 +2,13 @@
   --maroon: #8a1538;
   --gold: #efca92;
 }
+@font-face {
+  font-family: 'Aref Ruqaa';
+  src: url('/fonts/aref-ruqaa-regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 .edition .poster {
   background: linear-gradient(164deg, #21111d, #411d2b 43%, #0c1425 88%);
 }
@@ -26,6 +33,21 @@
   max-width: 7em;
   letter-spacing: 0;
   text-wrap: balance;
+}
+[dir='rtl'] .edition .opening .national-motto {
+  display: block;
+  font-family: 'Aref Ruqaa', var(--arabic), serif;
+  font-size: clamp(52px, min(7vw, 11vh), 108px);
+  font-weight: 400;
+  line-height: 1.42;
+  white-space: nowrap;
+}
+[dir='rtl'] .edition .opening .national-motto-subtitle {
+  display: block;
+  margin-top: 2px;
+  color: #f3d9b1;
+  font: 400 clamp(21px, 2.2vw, 33px)/1.5 var(--title);
+  letter-spacing: 0;
 }
 .edition .opening p {
   max-width: 34ch;
@@ -337,6 +359,12 @@
   [dir='rtl'] .edition .opening h1 {
     font-size: clamp(34px, 10vw, 66px);
   }
+  [dir='rtl'] .edition .opening .national-motto {
+    font-size: clamp(43px, 11vw, 68px);
+  }
+  [dir='rtl'] .edition .opening .national-motto-subtitle {
+    font-size: clamp(17px, 4.8vw, 24px);
+  }
   .edition .opening .hero-actions {
     margin-top: 16px;
     gap: 14px;
@@ -372,6 +400,13 @@
   }
   [dir='rtl'] .edition .opening h1 {
     font-size: clamp(29px, 9.6vh, 53px);
+  }
+  [dir='rtl'] .edition .opening .national-motto {
+    font-size: clamp(37px, 10vh, 58px);
+    line-height: 1.25;
+  }
+  [dir='rtl'] .edition .opening .national-motto-subtitle {
+    font-size: 17px;
   }
   .edition .opening p {
     font-size: 13px;

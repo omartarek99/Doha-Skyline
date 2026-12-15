@@ -111,7 +111,10 @@ export function Hero() {
                 <em>National Day</em>
               </>
             ) : (
-              copy.title
+              <>
+                <span className="national-motto">أنتم ذخر الوطن</span>
+                <span className="national-motto-subtitle">اليوم الوطني لدولة قطر</span>
+              </>
             )}
           </h1>
         ) : (
