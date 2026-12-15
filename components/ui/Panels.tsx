@@ -19,6 +19,8 @@ import { useApp, language, panel, pref, go, filmTime, tod, back, type Panel } fr
 import { building } from '@/lib/url/sync'
 import { useText, SiteButton, Close, Silhouette } from './common'
 import { homeAction, sunIcons } from './Header'
+import { nationalDay } from '@/data/national-day'
+import { LandmarkStory, NationalDayStory, TributeForm } from './NationalDay'
 import { FloorList, RoomList, Plan } from './Building'
 function Search() {
   const { l, c } = useText()
@@ -206,7 +208,8 @@ function Keys() {
   )
 }
 export function Panels({ id }: { id: NonNullable<Panel> }) {
-  const { c } = useText()
+  const { l, c } = useText()
+  const edition = nationalDay[l]
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     const dialog = ref.current!,
@@ -234,7 +237,17 @@ export function Panels({ id }: { id: NonNullable<Panel> }) {
       <div>
         <div className="sheet-head">
           <h2 id="dlg-title">
-            {id === 'search' ? c.searchTitle : id === 'buildings' ? c.choose : c[id]}
+            {id === 'nationalDay'
+              ? edition.history
+              : id === 'story'
+                ? edition.details
+                : id === 'tribute'
+                  ? edition.tribute
+                  : id === 'search'
+                    ? c.searchTitle
+                    : id === 'buildings'
+                      ? c.choose
+                      : c[id]}
           </h2>
           <Close />
         </div>
@@ -251,6 +264,9 @@ export function Panels({ id }: { id: NonNullable<Panel> }) {
             </button>
           </>
         )}
+        {id === 'nationalDay' && <NationalDayStory />}
+        {id === 'story' && <LandmarkStory />}
+        {id === 'tribute' && <TributeForm />}
         {id === 'search' && <Search />}
         {id === 'time' && <Times />}
         {id === 'menu' && <Menu />}

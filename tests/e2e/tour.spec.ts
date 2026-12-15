@@ -32,7 +32,7 @@ test('scroll, pick a tower, history and language preserve the WebGL canvas', asy
 })
 test('opening button, directory, portal and height comparison', async ({ page }) => {
   await ready(page)
-  await page.locator('.hero .primary').click()
+  await page.getByRole('button', { name: 'Watch the finale' }).click()
   await expect(page.locator('.hero h1')).toHaveText('The skyline')
   await page.locator('header nav button').nth(1).click()
   await page.getByRole('dialog').getByText('The Torch Doha', { exact: true }).click()
@@ -121,15 +121,51 @@ test('axe serious and critical violations on the opening and directory', async (
   }
 })
 
-test('the two entry films have accessible exits and no floor controls', async ({ page }) => {
+test('landmark selection shows its architecture story and exterior controls', async ({ page }) => {
+  await ready(page, '/b/katara-towers?t=night')
+  await expect(page.getByRole('button', { name: 'Enter tower', exact: true })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Landmark story' }).click()
+  await expect(page.getByRole('dialog')).toContainText('crossed swords')
+  await expect(
+    page.getByRole('dialog').getByRole('link', { name: 'Architecture reference' }),
+  ).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.locator('.building-info .facts')).toBeVisible()
+})
+
+test('National Day tribute can fly a preset or custom Arabic text', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  for (const id of ['doha-tower', 'katara-towers']) {
-    await ready(page, '/b/' + id + '?t=night')
-    await page.getByRole('button', { name: 'Enter tower', exact: true }).click()
-    await expect(page.locator('.building-info,.room-nav,.lift-doors')).toHaveCount(0)
-    await expect(page.getByRole('button', { name: 'Return outside' })).toBeVisible()
-    if (id === 'doha-tower') await page.keyboard.press('Escape')
-    else await page.locator('.arrival-controls button').click()
-    await expect(page.locator('.building-info .facts')).toBeVisible()
-  }
+  await ready(page)
+  await page.getByRole('button', { name: 'About National Day' }).click()
+  await expect(page.getByRole('dialog')).toContainText('1878')
+  await page.keyboard.press('Escape')
+  await page.getByRole('button', { name: 'Fly a tribute' }).click()
+  await page.getByLabel('Your name').fill('Mariam')
+  await page.getByRole('button', { name: 'Thank you, Qatar', exact: true }).click()
+  await page.getByRole('checkbox', { name: 'Show my name and message to other visitors.' }).check()
+  await page.getByRole('button', { name: 'Launch tribute' }).click()
+  await expect(page.locator('.tribute-airspace')).toContainText('Thank you, Qatar')
+  await expect(page.locator('.tribute-airspace')).toContainText('Mariam')
+  await page.getByRole('button', { name: 'Fly again' }).click()
+  await page.getByRole('button', { name: 'Return to skyline' }).click()
+  await expect(page.locator('.tribute-airspace')).toHaveCount(0)
+  await ready(page, '/ar')
+  await page.getByRole('button', { name: 'حلّق برسالة لقطر' }).click()
+  await page.getByLabel('اسمك').fill('مريم')
+  await page.getByLabel('رسالتك لقطر').fill('قطر في القلب')
+  await page.getByRole('checkbox', { name: 'أوافق على عرض اسمي ورسالتي للزوار الآخرين.' }).check()
+  await page.getByRole('button', { name: 'أطلق رسالتك' }).click()
+  await expect(page.locator('.tribute-airspace')).toContainText('قطر في القلب')
+  await expect(page.locator('.tribute-airspace')).toContainText('مريم')
+  await expect(page.locator('.tribute-airspace')).toContainText('Mariam')
+  const card = await page.locator('.tribute-controls a').getAttribute('href')
+  expect(card).toMatch(/^\/ar\/keepsake\//)
+  await page.goto(card!)
+  await expect(page.getByRole('img', { name: /قطر في القلب/ })).toBeVisible()
+  const button = page.getByRole('button', { name: 'احفظ صورة عالية الدقّة' })
+  await expect(button).toBeEnabled()
+  const downloadPromise = page.waitForEvent('download')
+  await button.click()
+  const png = await downloadPromise
+  expect(png.suggestedFilename()).toBe('qatar-national-day.png')
 })

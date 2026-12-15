@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import {
   ArrowRight,
+  BookOpen,
+  Plane,
+  Sparkles,
   ArrowUpRight,
   Play,
   Pause,
@@ -12,9 +15,11 @@ import {
   Volume2,
   RotateCcw,
 } from 'lucide-react'
+import { nationalDay } from '@/data/national-day'
+import { QatarFlag } from './NationalDay'
 import { city, byId } from '@/lib/data/load'
 import { building } from '@/lib/url/sync'
-import { beat, go, play, read, seek, set, toast, useApp } from '@/lib/store/app'
+import { beat, go, panel, play, read, seek, set, showFinale, toast, useApp } from '@/lib/store/app'
 import { Icon, useText } from './common'
 const points = [
   ['doha-tower', 71, 36],
@@ -72,7 +77,9 @@ export function Hero() {
   const index = useApp((s) => beat(s.progress)),
     playing = useApp((s) => s.playing),
     end = useApp((s) => s.progress >= 0.999)
+  const copy = nationalDay[l]
   const start = index === 0
+  const finale = index === 6
   return (
     <>
       <section
@@ -81,32 +88,38 @@ export function Hero() {
       >
         {start && (
           <div className="eyebrow">
-            <i />
-            {c.location}
+            <QatarFlag />
+            <span>{copy.date}</span>
           </div>
         )}
         {start ? (
           <h1>
-            {l === 'en' ? c.doha : c.skyline}
-            <br />
-            <em>{l === 'en' ? c.skyline : c.doha}</em>
+            {l === 'en' ? (
+              <>
+                Qatar
+                <br />
+                <em>National Day</em>
+              </>
+            ) : (
+              copy.title
+            )}
           </h1>
         ) : (
           <h1>{c.chapters[index]}</h1>
         )}
-        {start && <p>{c.line}</p>}
+        {start && <p>{copy.opening}</p>}
         <div className="hero-actions">
-          {start ? (
-            <button className="primary" onClick={() => seek(0.8)}>
-              {c.explore}
-              <ArrowRight />
+          {start || finale ? (
+            <button className="primary edition-primary" onClick={() => panel('tribute')}>
+              <Plane />
+              {copy.tribute}
             </button>
-          ) : index !== 6 ? (
+          ) : (
             <button className="primary" onClick={() => seek(0.8)}>
               {c.skip}
               <ArrowRight />
             </button>
-          ) : null}
+          )}
           <button className="film" onClick={play}>
             <span>
               {playing ? (
@@ -117,9 +130,21 @@ export function Hero() {
                 <Play fill="currentColor" />
               )}
             </span>
-            {playing ? c.pause : end ? c.replay : start ? c.play : c.resume}
+            {playing ? c.pause : end ? c.replay : start ? copy.film : c.resume}
           </button>
         </div>
+        {start && (
+          <div className="edition-links">
+            <button className="text-link" onClick={() => panel('nationalDay')}>
+              <BookOpen />
+              {copy.history}
+            </button>
+            <button className="text-link" onClick={showFinale}>
+              <Sparkles />
+              {copy.watch}
+            </button>
+          </div>
+        )}
       </section>
       <Footer />
     </>

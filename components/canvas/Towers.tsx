@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as T from 'three'
-import { entryGate } from '@/lib/tour'
 import { sites } from '@/lib/data/load'
 import type { Site, Tower } from '@/lib/data/schemas'
 import { read, set, go } from '@/lib/store/app'
@@ -97,8 +96,6 @@ function Structure({
       ...u,
       base: { value: palette.glass[0].clone() },
       cladding: { value: palette.cladding[0].clone() },
-      entryX: { value: entryGate(t)?.x ?? 0 },
-      approach: { value: 0 },
       accent: { value: new T.Color(b.nightSignature.color).convertLinearToSRGB() },
       selected: { value: 0 },
       dissolve: { value: 0 },
@@ -171,7 +168,6 @@ function Structure({
       ratio = day - key
     uniforms.base.value.lerpColors(palette.glass[key], palette.glass[key + 1], ratio)
     uniforms.cladding.value.lerpColors(palette.cladding[key], palette.cladding[key + 1], ratio)
-    uniforms.approach.value = active && a.arrival !== null ? 1 : 0
     uniforms.selected.value = T.MathUtils.lerp(uniforms.selected.value, focus ? 0.8 : 0, blend)
     uniforms.dissolve.value = T.MathUtils.lerp(uniforms.dissolve.value, hole ? 1.1 : 0, blend)
     uniforms.fade.value = T.MathUtils.lerp(

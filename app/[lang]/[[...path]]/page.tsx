@@ -1,3 +1,5 @@
+import { nationalDay } from '@/data/national-day'
+import { landmarkStories } from '@/data/landmark-stories'
 import { siteUrl } from '@/lib/siteUrl'
 import { interiorsEnabled } from '@/lib/tour'
 import { sites, strings, city, byId, catalog, type Lang } from '@/lib/data/load'
@@ -17,12 +19,18 @@ export function generateStaticParams() {
   ].map((path) => ({ path }))
 }
 function get({ lang, path = [] }: Awaited<Props['params']>) {
+  if (lang !== 'en' && lang !== 'ar') notFound()
   const { view } = parse('/' + path.join('/'))
   const b = byId(view.id),
     c = strings[lang]
   const title =
-    b?.name[lang] ?? (view.page === 'city' ? c.aboutTitle : c[view.page as 'about' | 'compare'])
-  const description = b?.facts.highlights[0][lang] ?? c.aboutIntro
+    b?.name[lang] ??
+    (view.page === 'city' ? nationalDay[lang].title : c[view.page as 'about' | 'compare'])
+  const description = b
+    ? (landmarkStories[b.id]?.overview[lang] ?? b.facts.highlights[0][lang])
+    : view.page === 'city'
+      ? nationalDay[lang].opening
+      : c.aboutIntro
   return { lang, view, b, c, title, description }
 }
 export async function generateMetadata({ params }: Props) {
@@ -56,10 +64,7 @@ export default async function Page({ params }: Props) {
             '@type': 'ListItem',
             position: i + 1,
             name,
-            item: new URL(
-              i ? href(building(b.id), lang) : '/',
-              siteUrl,
-            ),
+            item: new URL(i ? href(building(b.id), lang) : '/', siteUrl),
           })),
         },
       ]
@@ -68,11 +73,13 @@ export default async function Page({ params }: Props) {
     <article className="static-copy">
       <h1>{title}</h1>
       <p>{description}</p>
+      {view.page === 'city' && <p>{nationalDay[lang].historyText}</p>}
       {b && (
         <>
           <p>
             {city.districts[b.district][lang]} · {b.facts.heightM} {c.meter} · {c.uses[b.facts.uses[0]]}
           </p>
+          {landmarkStories[b.id] && <p>{landmarkStories[b.id].detail[lang]}</p>}
           {interiorsEnabled && <p>{c.note}</p>}
           {interiorsEnabled &&
             (view.floor == null

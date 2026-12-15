@@ -58,9 +58,9 @@ try {
       await click('.film', 1000)
       await page.locator('.hero .film').filter({ hasText: 'Replay film' }).waitFor({ timeout: 115000 })
       await page.waitForTimeout(1200)
-    } else if (job === 'arabic' || portrait || job.endsWith('-entry')) {
+    } else if (job === 'arabic' || portrait) {
       await page.waitForTimeout(1100)
-      await click('.arrival-action', 16600)
+      await click('.landmark-story', 6600)
     } else {
       await click('.view-modes button:nth-child(2)', 12000)
       await click('.view-modes button:first-child', 2700)

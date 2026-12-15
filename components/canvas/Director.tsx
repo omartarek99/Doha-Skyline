@@ -1,8 +1,7 @@
 import { useEffect, useMemo, type RefObject } from 'react'
+import { tributePhase } from '@/lib/tributes/types'
 import { useFrame, useThree } from '@react-three/fiber'
 import { PerspectiveCamera, Vector3, MathUtils, DirectionalLight, HemisphereLight, Fog } from 'three'
-import { arrivalProgress, arrivalSeconds } from '@/lib/tour'
-import { arrivalTrack } from '@/lib/camera/arrival'
 import { rail } from '@/lib/camera/rails'
 import { byId } from '@/lib/data/load'
 import { layout } from '@/lib/data/expand'
@@ -41,7 +40,6 @@ export default function Director({ u, rotation }: { u: Sky; rotation: RefObject<
     reduce = useApp((s) => s.reduce)
   const b = byId(v.id),
     t = b?.towers[v.tower || 0]
-  const track = useMemo(() => (b ? arrivalTrack(b, v.tower || 0) : null), [b, v.tower])
   const entrance = useMemo(() => (t ? edge(t, 0, 0) : [0, 0]), [t])
   const room = useMemo(
     () => (b && t && v.floor != null ? layout(b, t, v.floor).find((r) => r.id === v.room) : undefined),
@@ -76,7 +74,6 @@ export default function Director({ u, rotation }: { u: Sky; rotation: RefObject<
     }
     const move = (e: PointerEvent) => {
       if (read().panel) return
-      if (read().arrival !== null) return
       if (!fingers) {
         s.cursor = e.clientX / innerWidth - 0.5
         return
@@ -95,12 +92,7 @@ export default function Director({ u, rotation }: { u: Sky; rotation: RefObject<
       dist = 0
     }
     const zoom = (e: WheelEvent) => {
-      if (
-        read().arrival === null &&
-        read().view.id &&
-        !read().panel &&
-        (e.ctrlKey || e.shiftKey || read().view.floor != null)
-      ) {
+      if (read().view.id && !read().panel && (e.ctrlKey || e.shiftKey || read().view.floor != null)) {
         s.targetZoom = clamp(s.targetZoom * Math.exp(e.deltaY * 0.001), 0.47, 1.62)
         invalidate()
       }
@@ -121,7 +113,7 @@ export default function Director({ u, rotation }: { u: Sky; rotation: RefObject<
     el.addEventListener('touchmove', pinch)
     const off = useApp.subscribe((state, prev) => {
       if (
-        prev.arrival !== state.arrival ||
+        prev.tribute !== state.tribute ||
         prev.view !== state.view ||
         prev.shell !== state.shell ||
         prev.win !== state.win ||
@@ -158,7 +150,6 @@ export default function Director({ u, rotation }: { u: Sky; rotation: RefObject<
         !state.panel &&
         !state.reduce &&
         visible &&
-        (state.arrival === null || ms - state.arrival < arrivalSeconds * 1000 + 350) &&
         !state.playing &&
         !state.trip
       ) {
@@ -186,6 +177,7 @@ export default function Director({ u, rotation }: { u: Sky; rotation: RefObject<
     if (Math.abs(s.tod - goal) > 0.002) invalidate()
     const elapsed = reduce ? 0 : clock.elapsedTime
     light(u, s.tod, elapsed)
+    u.uCelebration.value = v.page === 'city' ? smooth((p - 0.685) / 0.14) : 0
     haze.color.copySRGBToLinear(u.uHorizon.value)
     sun.intensity = 0.5 + u.uLight.value * 2.05
     sun.castShadow = tier === 'high' && !!b && v.floor != null
@@ -224,14 +216,15 @@ export default function Director({ u, rotation }: { u: Sky; rotation: RefObject<
     s.angle = lerp(s.angle, s.yaw + (reduce ? 0 : s.cursor * 0.048 * dir), damping)
     to.x = to.y = 0
     if (!b || !t) {
-      rail(p, to.eye, to.aim)
+      const flight = a.tribute && !reduce ? tributePhase(a.tribute.start) : 0
+      rail(Math.min(1, p + 0.049 * smooth(flight)), to.eye, to.aim)
       if (p >= 0.8 && s.angle) {
         s.way.subVectors(to.eye, to.aim)
         const r = Math.hypot(s.way.x, s.way.z),
           rot = Math.atan2(s.way.x, s.way.z) + s.angle
         to.eye.set(to.aim.x + Math.sin(rot) * r, to.eye.y + s.pitch * 200, to.aim.z + Math.cos(rot) * r)
       }
-      to.x = small ? 0 : -(0.085 + smooth((p - 0.68) / 0.12) * 0.112) * dir
+      to.x = small || a.tribute ? 0 : -(0.085 + smooth((p - 0.68) / 0.12) * 0.112) * dir
       to.y = small ? -0.09 : 0.026
       to.fov = small ? 58 : 41 + 10 * smooth((p - 0.51) / 0.047) * (1 - smooth((p - 0.61) / 0.063))
     } else {
@@ -373,11 +366,9 @@ export default function Director({ u, rotation }: { u: Sky; rotation: RefObject<
       }
       if (pt < 1) invalidate()
     }
-    if (track && a.arrival !== null)
-      track.apply(now, a.arrival, arrivalProgress(a.arrival, reduce), small)
     cam.position.copy(now.eye)
     cam.lookAt(now.aim)
-    cam.near = a.arrival !== null ? 0.075 : v.floor != null ? 0.12 : 1.6
+    cam.near = v.floor != null ? 0.12 : 1.6
     cam.fov = now.fov
     cam.setViewOffset(
       size.width,

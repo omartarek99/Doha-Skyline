@@ -7,7 +7,8 @@ import { useApp, read } from '@/lib/store/app'
 import Landscape from './Landscape'
 import Director from './Director'
 import Metrics from './Metrics'
-import Arrival from './Arrival'
+import Celebration from './Celebration'
+import TributeFlight from './TributeFlight'
 import Entrance from './Entrance'
 import Inside from './Inside'
 import Towers from './Towers'
@@ -26,7 +27,8 @@ export default function Scene() {
       <Director u={u} rotation={rotation} />
       <Landscape u={u} tier={tier} />
       <Towers u={u} tier={tier} />
-      <Arrival u={u} />
+      <Celebration />
+      <TributeFlight />
       {interiorsEnabled && (
         <>
           <Inside rotation={rotation} />

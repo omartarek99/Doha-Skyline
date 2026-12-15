@@ -2,6 +2,7 @@ import * as T from 'three'
 import { useMemo, useEffect, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import Traffic from './Traffic'
+import CornicheFlags from './CornicheFlags'
 import { roads, type Route } from '@/lib/procedural/roads'
 import { planting } from '@/lib/procedural/planting'
 import { boulevard } from '@/lib/procedural/boulevard'
@@ -53,7 +54,7 @@ void main(){
  vec2 lightPos=(fract(cell*2.)-.5)*26.;
  float spill=max(0.,1.-length(abs(lightPos)-vec2(9.,10.))*.131);
  c*=.195+.805*uLight;
- c+=uGlow*vec3(.69,.445,.246)*spill*spill*.7;
+ c+=uGlow*mix(vec3(.69,.445,.246),vec3(.83,.28,.41),uCelebration*.56)*spill*spill*.7;
  gl_FragColor=vec4(air(c),1.);
 }`,
       }),
@@ -177,7 +178,6 @@ export default function Landscape({ u, tier }: { u: Sky; tier: Tier }) {
     if (
       v.floor != null ||
       (camera.position.z < -200 && camera.getWorldDirection(dir).z < 0) ||
-      (read().arrival !== null && camera.position.y < 9 && camera.getWorldDirection(dir).z < -0.77) ||
       camera.position.y > 420 ||
       tier === 'low' ||
       camera.position.y < 0
@@ -225,6 +225,7 @@ export default function Landscape({ u, tier }: { u: Sky; tier: Tier }) {
       </mesh>
       <primitive object={land} />
       <Traffic roads={network} u={u} tier={tier} />
+      <CornicheFlags road={network[0]} u={u} />
       <primitive object={boats} />
     </>
   )

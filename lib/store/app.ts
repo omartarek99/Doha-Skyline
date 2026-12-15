@@ -1,3 +1,5 @@
+import { finaleProgress } from '@/data/national-day'
+import { tributeGroupSize, type Tribute, type TributeMessage } from '@/lib/tributes/types'
 import { interiorsEnabled } from '@/lib/tour'
 import { create } from 'zustand'
 import { subscribeWithSelector } from 'zustand/middleware'
@@ -7,7 +9,18 @@ import { autoTier, type Tier } from '@/lib/quality/tiers'
 import { track } from '@/lib/analytics/events'
 import { duration, transition, type Move } from '@/lib/transitions/graph'
 export type Panel =
-  'menu' | 'buildings' | 'settings' | 'time' | 'search' | 'keys' | 'lift' | 'plan' | null
+  | 'menu'
+  | 'buildings'
+  | 'settings'
+  | 'time'
+  | 'search'
+  | 'keys'
+  | 'lift'
+  | 'plan'
+  | 'nationalDay'
+  | 'story'
+  | 'tribute'
+  | null
 export type Shell = 'exterior' | 'xray' | 'explode' | 'signature'
 export type Prefs = { quality: Tier | 'auto'; reduce: boolean; labels: boolean }
 export type Trip = { from: View; to: View; move: Move; seconds: number; start: number }
@@ -16,11 +29,11 @@ type App = Prefs & {
   lang: Lang
   panel: Panel
   progress: number
+  tribute: Tribute | null
   playing: boolean
   time: number | null
   win: boolean
   trip: Trip | null
-  arrival: number | null
   shell: Shell
   ready: 'boot' | 'webgl' | 'fallback'
   tier: Tier
@@ -34,11 +47,11 @@ export const useApp = create<App>()(
     lang: 'en',
     panel: null,
     progress: 0,
+    tribute: null,
     playing: false,
     time: null,
     win: false,
     trip: null,
-    arrival: null,
     shell: 'exterior',
     ready: 'boot',
     tier: 'medium',
@@ -103,7 +116,23 @@ export function tod(n: number | null) {
   track('time_of_day_changed', n ?? -1)
 }
 export function seek(p: number) {
-  set({ progress: Math.max(0, Math.min(1, p)), playing: false, panel: null, hover: null })
+  set({ progress: Math.max(0, Math.min(1, p)), playing: false, panel: null, hover: null, tribute: null })
+}
+export function flyTributes(messages: TributeMessage[]) {
+  if (!messages.length) return
+  if (read().view.page !== 'city') go(home)
+  set({
+    progress: finaleProgress,
+    playing: false,
+    panel: null,
+    hover: null,
+    time: null,
+    tribute: { messages: messages.slice(0, tributeGroupSize), start: performance.now() },
+  })
+}
+export function showFinale() {
+  seek(finaleProgress)
+  set({ time: null })
 }
 export function play() {
   if (read().playing) {
@@ -135,8 +164,8 @@ export function go(next: View, replace = false, restore = false) {
     : null
   set({
     view: next,
+    tribute: null,
     trip,
-    arrival: null,
     win: false,
     panel: null,
     hover: null,
@@ -147,27 +176,10 @@ export function go(next: View, replace = false, restore = false) {
     track(next.room ? 'room_open' : next.floor != null ? 'floor_open' : 'building_open', next.id)
   if (next.page === 'compare') track('compare_open', 1)
 }
-export function arrive() {
-  set({
-    arrival: performance.now(),
-    trip: null,
-    playing: false,
-    panel: null,
-    hover: null,
-    shell: 'exterior',
-  })
-}
-export function leaveArrival() {
-  const view = read().view
-  set({
-    arrival: null,
-    trip: { from: view, to: view, start: performance.now(), move: 'reduced.crossfade', seconds: 0.48 },
-  })
-}
 export function back() {
   const s = read()
   if (s.panel) set({ panel: null })
-  else if (s.arrival !== null) leaveArrival()
+  else if (s.tribute) set({ tribute: null })
   else if (s.win) windowView()
   else if (s.shell !== 'exterior') set({ shell: 'exterior' })
   else if (s.view.page !== 'city') go(parent(s.view))

@@ -16,11 +16,9 @@ Select a landmark from the Buildings menu, by search, or by clicking in the skyl
 | [Doha Tower](http://127.0.0.1:3200/b/doha-tower?t=night) | A layered screen curves over a dome. Horizontal light bands run behind the outer lattice. |
 | [Katara Towers](http://127.0.0.1:3200/b/katara-towers?t=night) | Paired elliptical sweeps surround the arch. Balcony slabs follow the curve of the two different hotel crowns. |
 
-## Two arrivals
+## Landmark stories
 
-On Doha Tower and Katara Towers, select **Enter tower**. The camera travels between westbound vehicles, approaches the entrance and comes to rest beyond the sliding doors. **Return outside** and Escape end the shot. Reduced motion skips straight to the entrance hall.
-
-The halls are original illustrations, with distinct lighting and decorative motifs. They do not depict verified interiors. The camera path is in `lib/camera/arrival.ts`. The independent floor and room generator is retained for future examples and disabled through `lib/tour.ts`. Old room addresses redirect to the corresponding exterior. The two arrivals use no generated floor plans.
+Select a tower to see its bilingual facts. **Landmark story** adds its architectural context, a detail to look for and a link to the source. Old room addresses redirect to the corresponding exterior.
 
 ## Lighting and rendering
 

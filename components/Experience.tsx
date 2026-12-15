@@ -1,4 +1,6 @@
 'use client'
+import { nationalDay } from '@/data/national-day'
+import { TributeScreen } from './ui/NationalDay'
 import { interiorsEnabled } from '@/lib/tour'
 import { useEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
@@ -69,8 +71,7 @@ function controls() {
   const exteriorStep = (dy: number) => {
     const a = read(),
       now = performance.now()
-    if (a.arrival !== null || a.panel || !a.view.id || a.view.floor != null || now - lastStep < 540)
-      return
+    if (a.panel || !a.view.id || a.view.floor != null || now - lastStep < 540) return
     sum += dy
     if (Math.abs(sum) < 55) return
     const order: (typeof a.shell)[] = interiorsEnabled
@@ -93,7 +94,7 @@ function controls() {
       seek(city.beats[Math.min(6, Math.max(0, beat(s.progress) + Math.sign(amount)))])
       return
     }
-    set({ playing: false })
+    set({ playing: false, tribute: null })
     if (!frame) {
       p = s.progress
       lastTick = performance.now()
@@ -258,8 +259,14 @@ function Veil() {
 }
 export default function Experience({ initialLang }: { initialLang: Lang }) {
   const path = usePathname()
+  if (/^\/(?:en\/|ar\/)?keepsake\//.test(path || '')) return null
+  return <Tour initialLang={initialLang} />
+}
+
+function Tour({ initialLang }: { initialLang: Lang }) {
+  const path = usePathname()
   const [mounted, mount] = useState(false)
-  const entering = useApp((s) => s.arrival !== null)
+  const tribute = useApp((s) => s.tribute)
   const popup = useApp((s) => s.panel),
     lang = useApp((s) => s.lang),
     view = useApp((s) => s.view),
@@ -272,7 +279,7 @@ export default function Experience({ initialLang }: { initialLang: Lang }) {
     v = mounted ? view : parse(path || '/').view
   const b = byId(v.id)
   const text = [
-    b ? b.name[l] : v.page === 'city' ? c.brand : v.page === 'about' ? c.about : c.compare,
+    b ? b.name[l] : v.page === 'city' ? nationalDay[l].title : v.page === 'about' ? c.about : c.compare,
     v.floor == null ? '' : c.level + ' ' + v.floor,
     v.room ? catalog[v.room].name[l] : '',
   ]
@@ -299,17 +306,25 @@ export default function Experience({ initialLang }: { initialLang: Lang }) {
   return (
     <main
       className={
-        'experience ' + v.page + (reduce ? ' steady' : '') + (v.floor != null ? ' interior' : '')
+        'experience edition ' +
+        v.page +
+        (tribute ? ' tribute-flight' : '') +
+        (reduce ? ' steady' : '') +
+        (v.floor != null ? ' interior' : '')
       }
       data-ready={ready}
     >
       <CanvasRoot />
       <HoverName />
       <Poster />
-      {!entering && <div className="shade" />}
-      {!entering && <Header />}
+      <div className="shade" />
+      {!tribute && <Header />}
       {v.page === 'city' ? (
-        <Hero />
+        tribute ? (
+          <TributeScreen tribute={tribute} fallback={ready === 'fallback'} />
+        ) : (
+          <Hero />
+        )
       ) : v.page === 'compare' ? (
         <Comparison />
       ) : v.page === 'about' ? (

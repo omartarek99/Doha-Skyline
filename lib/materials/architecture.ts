@@ -24,7 +24,7 @@ ${ids}
 varying vec3 vN,localP;
 varying vec2 panel;
 varying float surface;
-uniform float height,selected,dissolve,fade,floorRise,style,approach,entryX;
+uniform float height,selected,dissolve,fade,floorRise,style;
 uniform vec3 base,accent,cladding;
 
 // Integrated coverage of a repeating strip. At a distance it converges to
@@ -67,7 +67,6 @@ vec3 reflection(vec3 r, float seed){
 }
 void main(){
  float h=localP.y/height;
- if(approach>.5 && localP.y<6.04 && abs(localP.x-entryX)<6.42 && localP.z>4.)discard;
  if(fade<.99 && hash(gl_FragCoord.xy)>fade)discard;
  float cut=smoothstep(0.,1.,.63*h+.37*noise(vP.xy*.19))-(1.-dissolve);
  if(dissolve>.001 && cut>0.)discard;
@@ -108,14 +107,19 @@ void main(){
     if(m==M_sapphire)tint=base;
     if(m==M_etched)tint=mix(base,cladding,.62);
     if(m==M_balcony)tint=vec3(.056,.092,.122);
-    vec3 env=reflection(normalize(r+vec3(.007*(pitch-.5),.018*(panelId-.5),.0)),panelId);
+    vec2 pane=fract(grid);
+    // Small changes in glazing curvature separate the reflections at each mullion.
+    float paneDetail=1.-smoothstep(.09,.44,length(fwidth(grid)));
+    vec2 bow=(pane-.5)*paneDetail;
+    vec3 env=reflection(normalize(r+vec3(.012*(pitch-.5)+bow.x*.024,.019*(panelId-.5)+bow.y*.014,.0)),panelId);
     float strength=.31+.34*graze+.15*h;
     if(m==M_sapphire || m==M_suites || m==M_smoked)strength*=.61;
     if(m==M_blue)strength*=.74;
     if(m==M_marine || m==M_etched)strength+=.13;
     if(m==M_balcony)strength=.195;
     c=mix(tint*(.56+.36*sun+.22*h),env*mix(.47,.87,graze+.32),strength);
-    c*=.79+.074*pitch+.17*panelId;
+    c*=.82+.087*pitch+.14*panelId;
+    c+=vec3(.028,.039,.049)*paneDetail*pow(max(0.,abs(pane.x-.5)*2.),9.)*skylight;
     c+=uSun*spec*.64+graze*vec3(.062,.102,.134)*skylight;
     float curtain=step(fract(row),.25+.65*hash(floor(grid*vec2(.5,1.))+3.));
     float lintel=1.-smoothstep(.14,.25,abs(fract(row)-.11));
@@ -143,7 +147,11 @@ void main(){
     if(style==9.)c+=accent*evening*.19*wire(row*.26,.05);
     if(abs(n.y)>.87)c=nickel*.52;
  }else if(m==M_ivory || m==M_concrete){
-    c=stone*(m==M_concrete?.7:1.);
+    vec2 block=vec2(panel.x,localP.y)/vec2(1.32,.96);
+    float grainFade=1.-smoothstep(.3,1.6,length(fwidth(block*11.)));
+    float grain=noise(block*vec2(8.3,14.7))*.64+noise(block*vec2(2.1,1.9))*.36;
+    float limestone=.92+.12*noise(block*.49)+grainFade*(grain-.5)*.21;
+    c=stone*limestone*(m==M_concrete?.7:1.);
     c+=warm*evening*(.1+.14*sun);
     c*=1.-.165*max(wire(panel.x/1.32,.009),wire(localP.y/.96,.009));
  }else if(m==M_steel || m==M_black || m==M_gold || m==M_louvre || m==M_cable){
@@ -224,6 +232,7 @@ void main(){
     c+=diode*evening*mix(vec3(.21,.62,1.),warm,.5+.5*sin(panel.y*.076-uClock*.24));
  }
  c*=.84+.16*smoothstep(0.,32.,localP.y);
+ c+=vec3(.25,.026,.089)*uCelebration*uGlow*exp(-max(localP.y,0.)*.078)*(.4+.6*sun);
  c+=vec3(.26,.18,.077)*selected;
  if(dissolve>.001)c+=smoothstep(-.042,0.,cut)*vec3(.9,.62,.24);
  gl_FragColor=vec4(mix(c,air(c),smoothstep(260.,1020.,length(cameraPosition-vP))),1.);

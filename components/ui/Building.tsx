@@ -1,5 +1,6 @@
-import { arrive, leaveArrival } from '@/lib/store/app'
-import { entryGate, interiorsEnabled } from '@/lib/tour'
+import { nationalDay } from '@/data/national-day'
+import { landmarkStories } from '@/data/landmark-stories'
+import { interiorsEnabled } from '@/lib/tour'
 import { useRef, useEffect, useState } from 'react'
 import {
   ArrowRight,
@@ -12,6 +13,7 @@ import {
   Move3d,
   DoorOpen,
   Eye,
+  BookOpen,
   Map as PlanIcon,
   ChevronsUpDown,
   Orbit,
@@ -118,7 +120,6 @@ export function RoomList() {
 }
 function Outside() {
   const { b, k, l, c, t } = useLocation()
-  const ready = useApp((s) => s.ready)
   const shell = useApp((s) => s.shell)
   const mode = (id: Shell) => set({ shell: shell === id ? 'exterior' : id })
   const ix = sites.indexOf(b)
@@ -130,7 +131,7 @@ function Outside() {
           {city.districts[b.district][l]}
         </div>
         <h1>{b.name[l]}</h1>
-        <p>{b.facts.highlights[0][l]}</p>
+        <p>{landmarkStories[b.id]?.overview[l] ?? b.facts.highlights[0][l]}</p>
         <div className="facts">
           <div>
             <small>{c.height}</small>
@@ -163,14 +164,6 @@ function Outside() {
             ))}
           </div>
         )}
-        {entryGate(t) && ready === 'webgl' && (
-          <div className="hero-actions">
-            <button className="primary arrival-action" onClick={arrive}>
-              {c.arrive}
-              <ArrowRight />
-            </button>
-          </div>
-        )}
         {interiorsEnabled && (
           <div className="hero-actions">
             <button className="primary" onClick={() => go(building(b.id, k, 0))}>
@@ -183,6 +176,10 @@ function Outside() {
             </button>
           </div>
         )}
+        <button className="text-link landmark-story" onClick={() => panel('story')}>
+          <BookOpen />
+          {nationalDay[l].details}
+        </button>
         <small className="review">
           {c.factsNote}{' '}
           <a
@@ -305,16 +302,6 @@ function backToFloor() {
 }
 export function Building() {
   const { v, b, l, c, n } = useLocation()
-  const entering = useApp((s) => s.arrival !== null)
-  if (entering)
-    return (
-      <div className="arrival-controls">
-        <button className="secondary glass" autoFocus onClick={leaveArrival}>
-          <ChevronRight />
-          {c.outside}
-        </button>
-      </div>
-    )
   return (
     <>
       <div className="crumbs">

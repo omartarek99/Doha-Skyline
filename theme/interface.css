@@ -1,6 +1,8 @@
 @import './main.css';
 @import './panels.css';
 @import './adapt.css';
+@import './national-day.css';
+@import './keepsake.css';
 @media (max-width: 620px) {
   [dir='rtl'] .cover:not(.baked) {
     top: 41%;

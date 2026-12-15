@@ -21,6 +21,7 @@ export function uniforms() {
     uGlow: { value: 0 },
     uClock: { value: 0 },
     uDay: { value: 1 },
+    uCelebration: { value: 0 },
   }
 }
 export type Sky = ReturnType<typeof uniforms>
@@ -42,7 +43,7 @@ export function light(u: Sky, day: number, elapsed: number) {
 }
 export const common = `
 uniform vec3 uSky,uHorizon,uMid,uSea,uSun,uDir;
-uniform float uDay,uLight,uGlow,uClock;
+uniform float uDay,uLight,uGlow,uClock,uCelebration;
 varying vec3 vP;
 float hash(vec2 p){
  vec3 p3=fract(p.xyx*vec3(.1031,.1030,.0973));
@@ -57,7 +58,8 @@ float clouds(vec2 p){
  return noise(p)*.5+noise(p*2.19)*.25+noise(p*4.43)*.15+noise(p*8.77)*.1;
 }
 vec3 horizon(vec3 v){
-  return uHorizon+uSun*exp(-length(v-uDir)*6.)*.58;
+  return uHorizon+uSun*exp(-length(v-uDir)*6.)*.58
+    +vec3(.16,.018,.061)*uCelebration*uGlow*exp(-max(v.y,0.)*11.);
 }
 vec3 air(vec3 c){
  float d=length(vP-cameraPosition);
@@ -71,6 +73,7 @@ vec3 heaven(vec3 v){
  color=mix(color,uSky,smoothstep(.075,.48,h));
  float r=length(v-uDir);
  color+=uSun*exp(-r*6.)*.58;
+ color+=vec3(.16,.018,.061)*uCelebration*uGlow*exp(-abs(h-.045)*11.);
  color+=vec3(1.,.88,.64)*(1.-smoothstep(.012,.0135,r))*1.4;
  return color;
 }
@@ -141,6 +144,7 @@ void main(){
    energy=smoothstep(.18,.95,max(env.r,max(env.g,env.b)));
  }
  vec3 col=mix(bottom,env,clamp(.19+.71*fresnel+energy*uGlow*.19,0.,.956));
+ col+=vec3(.123,.016,.046)*uCelebration*uGlow*pow(blue,.65)*(.43+.57*b.y);
  float sparkle=pow(clamp(dot(r,uDir),0.,1.),625.);
  float trail=pow(clamp(dot(r,uDir),0.,1.),62.);
  col+=uSun*(sparkle*1.41+trail*.16)*smoothstep(-.1,.048,uDir.y);

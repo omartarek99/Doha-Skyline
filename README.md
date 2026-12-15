@@ -18,9 +18,9 @@ Open [Doha Skyline](http://127.0.0.1:3200). For development, stop the production
 
 ## Explore
 
-- Scroll or swipe along the waterfront. **Play film** runs the 60-second tour. **Explore the city** jumps to the skyline.
-- Select a tower in the scene, the **Buildings** directory or search to reveal its facts. Drag to orbit the exterior, or select **Signature view**.
-- Choose **Enter tower** at [Doha Tower](http://127.0.0.1:3200/b/doha-tower?t=golden) or [Katara Towers](http://127.0.0.1:3200/b/katara-towers?t=night) to ride through waterfront traffic and walk into the entrance hall. **Return outside** or Escape ends the sequence. Reduced motion skips the ride. This feature requires WebGL 2.
+- Scroll or swipe along the waterfront, play the National Day film, or jump to the night finale. **About National Day** opens the bilingual history and flag notes.
+- Select a tower in the scene, directory or search to reveal its facts and architecture story. Drag to orbit, or choose **Signature view**.
+- Choose **Fly a tribute**, enter a name and select a preset or write a message. A 3D plane trails the banner above the skyline. The tribute is displayed in the current browser session. Reduced motion presents a still view.
 - Use the light control to change the time of day. Sound is optional. **Compare** places landmarks on a common height scale. The mobile menu includes language, settings and comparison.
 
 | Shortcut | Action |
@@ -30,14 +30,14 @@ Open [Doha Skyline](http://127.0.0.1:3200). For development, stop the production
 | Space | Play or pause the city film |
 | T | Change light |
 | C | Compare |
-| Esc | Leave the entrance hall, close a panel or return to the city |
+| Esc | Exit the tribute, close a panel or return to the city |
 | ? | Keyboard reference |
 
 See [model and lighting notes](docs/LANDMARKS.md) and the [preview gallery](docs/frames/landmarks.webp).
 
 ## Content and review
 
-- Site parameters and draft bilingual copy live under `data/buildings`. The building facts are unverified seed data. The floor and room generator is disabled pending new examples. Legacy interior links open the selected exterior. The two entrance halls are artistic interpretations.
+- Site parameters and draft bilingual copy live under `data/buildings`. Architecture stories and their references are in `data/landmark-stories.ts`. Legacy interior links open the selected exterior.
 - The reference is the [I Love Qatar skyscraper guide](https://www.iloveqatar.net/guide/places/iconic-skyscrapers-tallest-buildings-landmarks-skyline-doha). Building and operator names are informational. This visualization is independent. No editorial approval or affiliation is implied.
 - [Design decisions](docs/DECISIONS.md) explain the opening illustration, local coordinate system and rendering choices. [Asset register](docs/ASSETS.md) covers licensing. [Review notes](docs/gates/STATUS.md) distinguish checks that ran locally from work requiring release hardware and sign-off.
 - Open the [presentation](docs/presentation.html) locally for a video walkthrough and release notes, or use the [live demo guide](docs/PRESENTATION.md).
@@ -53,9 +53,8 @@ See [model and lighting notes](docs/LANDMARKS.md) and the [preview gallery](docs
 | `npm run assets:stills` | Bake procedural fallback AVIF and WebP views from the running site |
 | `node tests/visual/profile.mjs --native` | Observe Chrome D3D11 readiness, frame callback spacing and WebGL counters on Windows |
 | `node tests/visual/cycle.mjs` | Exercise repeated building visits and record WebGL resource counts |
-| `node tests/visual/arrivals.mjs` | Check the two full entry sequences and their return controls |
 | `node tests/visual/landmarks.mjs` | Render the seven detailed exteriors |
-| `npm run capture -- doha-entry katara-entry` | Record the experience through a local Playwright context and encode an MP4 |
+| `npm run capture -- city` | Record the experience through a local Playwright context and encode an MP4 |
 | `node tests/visual/screening.mjs` | Verify playback, resolution and responsive layout in the offline presentation |
 | `.\scripts\package.ps1` | Create and verify a project archive in PowerShell with the recorded clips and source files |
 
@@ -64,8 +63,8 @@ For browser tests on a new machine install Chromium and the Playwright media too
 ## Source map
 
 - `app/[lang]` contains the persistent layout, static content and route metadata.
-- `components/canvas` owns the camera, site geometry, water reflection, interiors and entrance doors.
-- `lib/procedural` generates landmark geometry in a worker and builds roads, vehicles, planting, water and entrance halls.
+- `components/canvas` owns the camera, site geometry, water reflections, ceremonial lighting and the tribute flight.
+- `lib/procedural` generates landmark geometry in a worker and builds roads, vehicles, planting and water.
 - `lib/data` validates and expands the catalog, indexes destinations and provides the adapter interface.
 - `lib/store`, `lib/url` and `lib/transitions` handle history, preference persistence, flight timing and search sequences.
 - `components/ui` and `theme` hold the English and Arabic controls and responsive layouts.
